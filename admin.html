@@ -75,7 +75,23 @@
     .on { background: #065F46; color: #A7F3D0; }
     .off { background: #7F1D1D; color: #FECACA; }
     .hidden { display: none; }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: #0284C7; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; display: none; z-index: 99; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92vw;
+      background: #0284C7;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
     label { display: block; font-size: 12px; color: #BAE6FD; margin-bottom: 4px; font-weight: 700; }
   </style>
 </head>
@@ -184,20 +200,33 @@
         </div>
       </div>
     </div>
+
+    <!-- OPTIONAL DIRECT SUPABASE FALLBACK CONFIG (IF VERCEL /api HAS 404) -->
+    <div class="card">
+      <div class="sec-head">SERVER CONNECTION (AUTO / DIRECT SUPABASE)</div>
+      <div class="row">
+        <input id="sbUrlInput" type="text" placeholder="Supabase URL (https://xxx.supabase.co)" />
+        <input id="sbKeyInput" type="password" placeholder="Supabase Key (service_role or anon)" />
+        <button class="secondary" onclick="saveDirectDb()">SAVE DB</button>
+      </div>
+      <div id="dbStatusText" class="meta">Mode: Checking Vercel /api routes...</div>
+    </div>
   </div>
 </div>
 <div id="toast" class="toast"></div>
 
 <script>
   let adminSecret = localStorage.getItem("raj_admin_secret") || "raj_admin";
+  let sbUrl = localStorage.getItem("raj_sb_url") || "";
+  let sbKey = localStorage.getItem("raj_sb_key") || "";
   let selectedDays = 7;
 
   function showToast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = msg;
+    t.textContent = String(msg || "Done");
     t.style.display = "block";
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => t.style.display = "none", 2600);
+    window._tt = setTimeout(() => { t.style.display = "none"; }, 3200);
   }
 
   function switchMenuTab(num) {
@@ -214,6 +243,19 @@
     });
   }
 
+  function saveDirectDb() {
+    sbUrl = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
+    sbKey = document.getElementById("sbKeyInput").value.trim();
+    localStorage.setItem("raj_sb_url", sbUrl);
+    localStorage.setItem("raj_sb_key", sbKey);
+    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
+      ? "Mode: Direct Supabase REST active"
+      : "Mode: Vercel /api routes";
+    showToast("Database settings saved");
+    loadKeys();
+    loadConfig();
+  }
+
   function doAdminLogin() {
     const val = document.getElementById("adminSecretInput").value.trim();
     adminSecret = val || "raj_admin";
@@ -224,32 +266,112 @@
   async function openDash() {
     document.getElementById("loginCard").classList.add("hidden");
     document.getElementById("dashWrap").classList.remove("hidden");
+    document.getElementById("sbUrlInput").value = sbUrl;
+    document.getElementById("sbKeyInput").value = sbKey;
+    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
+      ? "Mode: Direct Supabase REST active"
+      : "Mode: Vercel /api routes";
     await Promise.all([loadKeys(), loadConfig()]);
   }
 
-  async function safeJson(res) {
-    const txt = await res.text();
-    try { return JSON.parse(txt); }
-    catch { return { ok: false, message: txt || "Server response error" }; }
+  async function callApiEndpoint(path, method, payload) {
+    try {
+      const opts = {
+        method: method || "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-secret": adminSecret
+        }
+      };
+      if (method !== "GET" && payload !== undefined) {
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(path + (method === "GET" ? (path.includes("?") ? "&" : "?") + "t=" + Date.now() : ""), opts);
+      const text = await res.text();
+      if (text.includes("NOT_FOUND") || text.includes("The page could not be found") || res.status === 404) {
+        return { _notFound: true, ok: false, message: "Route not found: " + path };
+      }
+      try {
+        const parsed = JSON.parse(text);
+        return parsed;
+      } catch {
+        return { ok: false, message: text || "Invalid JSON response" };
+      }
+    } catch (err) {
+      return { _networkError: true, ok: false, message: err.message || "Network fetch failed" };
+    }
+  }
+
+  async function sbRest(tableAndQuery, method, bodyObj) {
+    if (!sbUrl || !sbKey) {
+      return { ok: false, message: "Add Supabase URL & Key below or deploy /api routes on Vercel" };
+    }
+    try {
+      const res = await fetch(`${sbUrl}/rest/v1/${tableAndQuery}`, {
+        method: method || "GET",
+        headers: {
+          "apikey": sbKey,
+          "Authorization": `Bearer ${sbKey}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation"
+        },
+        body: bodyObj !== undefined ? JSON.stringify(bodyObj) : undefined
+      });
+      const txt = await res.text();
+      let data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+      if (!res.ok) {
+        return { ok: false, message: (data && data.message) || txt || ("HTTP " + res.status) };
+      }
+      return { ok: true, data };
+    } catch (e) {
+      return { ok: false, message: e.message || "Supabase connection error" };
+    }
+  }
+
+  function makeRandomKeyCode(prefix) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let p1 = "", p2 = "";
+    for (let i = 0; i < 4; i++) {
+      p1 += chars[Math.floor(Math.random() * chars.length)];
+      p2 += chars[Math.floor(Math.random() * chars.length)];
+    }
+    const yr = new Date().getUTCFullYear();
+    const cleanPrefix = String(prefix || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if (cleanPrefix) {
+      return cleanPrefix.length >= 6 ? cleanPrefix : `${cleanPrefix}-${p1}-${yr}`;
+    }
+    return `RAJ-${p1}-${p2}-${yr}`;
   }
 
   async function generateKey() {
     const limVal = document.getElementById("deviceLimitSelect").value;
     const customCode = document.getElementById("customKeyInput").value.trim();
+    const deviceLimit = limVal === "unlimited" ? 999999 : 1;
     const payload = {
       days: selectedDays,
       unlimited_devices: limVal === "unlimited",
-      device_limit: limVal === "unlimited" ? 999999 : 1
+      device_limit: deviceLimit
     };
     if (customCode) payload.key_code = customCode;
 
-    const r = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
-      body: JSON.stringify(payload)
-    });
-    const j = await safeJson(r);
-    if (!j.ok) return showToast(j.message || "Generate failed");
+    let j = await callApiEndpoint("/api/generate", "POST", payload);
+    if (j._notFound || j._networkError) {
+      const keyCode = makeRandomKeyCode(customCode);
+      const expiresAt = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
+      const dbRes = await sbRest("license_keys", "POST", [{
+        key_code: keyCode,
+        expires_at: expiresAt,
+        device_limit: deviceLimit,
+        bound_devices: [],
+        is_active: true
+      }]);
+      if (!dbRes.ok) return showToast(dbRes.message || "Generate failed");
+      const row = Array.isArray(dbRes.data) ? dbRes.data[0] : dbRes.data;
+      j = { ok: true, key: row };
+    }
+
+    if (!j.ok || !j.key) return showToast(j.message || "Generate failed");
     document.getElementById("generatedResult").textContent = "Generated: " + j.key.key_code + " (" + selectedDays + " Days)";
     document.getElementById("customKeyInput").value = "";
     try { await navigator.clipboard.writeText(j.key.key_code); } catch {}
@@ -257,32 +379,36 @@
     loadKeys();
   }
 
-  async function manageAction(body) {
-    const r = await fetch("/api/manage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
-      body: JSON.stringify(body)
-    });
-    const j = await safeJson(r);
-    if (!j.ok) {
-      showToast(j.message || "Action failed");
-      return null;
-    }
-    return j;
-  }
-
   async function loadKeys() {
-    const j = await manageAction({ action: "list" });
     const listEl = document.getElementById("keysList");
-    if (!j) {
-      listEl.innerHTML = '<div class="meta">Check Vercel SUPABASE_URL &amp; SUPABASE_SERVICE_ROLE_KEY.</div>';
+    let j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
+
+    if (j._notFound || j._networkError) {
+      if (sbUrl && sbKey) {
+        const dbRes = await sbRest("license_keys?select=*&order=id.desc&limit=100", "GET");
+        if (dbRes.ok) {
+          j = { ok: true, keys: Array.isArray(dbRes.data) ? dbRes.data : [] };
+        } else {
+          j = { ok: false, message: dbRes.message };
+        }
+      } else {
+        listEl.innerHTML = '<div class="meta">Vercel /api route not found. Paste Supabase URL &amp; Key in "SERVER CONNECTION" box below.</div>';
+        return;
+      }
+    }
+
+    if (!j.ok) {
+      listEl.innerHTML = `<div class="meta">${j.message || "Failed to load keys"}</div>`;
       return;
     }
-    if (!j.keys || !j.keys.length) {
+
+    const keys = j.keys || [];
+    if (!keys.length) {
       listEl.innerHTML = '<div class="meta">No keys yet. Generate a key above.</div>';
       return;
     }
-    listEl.innerHTML = j.keys.map(k => {
+
+    listEl.innerHTML = keys.map(k => {
       const devArr = Array.isArray(k.bound_devices) ? k.bound_devices : [];
       const limText = Number(k.device_limit) >= 999999 ? "Unlimited" : `${devArr.length}/${k.device_limit}`;
       const expStr = new Date(k.expires_at).toLocaleString();
@@ -309,23 +435,43 @@
   }
 
   async function toggleKey(id, nextState) {
-    const j = await manageAction({ action: "toggle", id, is_active: nextState });
-    if (j) { showToast(nextState ? "Activated" : "Deactivated"); loadKeys(); }
+    let j = await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
+    if (j._notFound || j._networkError) {
+      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { is_active: nextState });
+      j = { ok: dbRes.ok, message: dbRes.message };
+    }
+    if (j.ok) { showToast(nextState ? "Activated" : "Deactivated"); loadKeys(); }
+    else showToast(j.message || "Action failed");
   }
 
   async function resetKeyDevices(id) {
-    const j = await manageAction({ action: "reset_devices", id });
-    if (j) { showToast("Devices reset"); loadKeys(); }
+    let j = await callApiEndpoint("/api/manage", "POST", { action: "reset_devices", id });
+    if (j._notFound || j._networkError) {
+      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { bound_devices: [], device_id: null });
+      j = { ok: dbRes.ok, message: dbRes.message };
+    }
+    if (j.ok) { showToast("Devices reset"); loadKeys(); }
+    else showToast(j.message || "Action failed");
   }
 
   async function deleteKey(id) {
-    const j = await manageAction({ action: "delete", id });
-    if (j) { showToast("Removed"); loadKeys(); }
+    let j = await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
+    if (j._notFound || j._networkError) {
+      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "DELETE");
+      j = { ok: dbRes.ok, message: dbRes.message };
+    }
+    if (j.ok) { showToast("Removed"); loadKeys(); }
+    else showToast(j.message || "Action failed");
   }
 
   async function loadConfig() {
-    const r = await fetch("/api/config?t=" + Date.now());
-    const j = await safeJson(r);
+    let j = await callApiEndpoint("/api/config", "GET");
+    if ((j._notFound || j._networkError) && sbUrl && sbKey) {
+      const dbRes = await sbRest("app_config?id=eq.1&select=*", "GET");
+      if (dbRes.ok && Array.isArray(dbRes.data) && dbRes.data[0]) {
+        j = { ok: true, config: dbRes.data[0] };
+      }
+    }
     if (!j.ok || !j.config) return;
     const c = j.config;
     document.getElementById("cfgApkUrl").value = c.apk_url || "";
@@ -354,12 +500,17 @@
         fast_switch: document.getElementById("btnLabel4").value.trim() || "FAST WEAPON SWITCH"
       }
     };
-    const r = await fetch("/api/config", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
-      body: JSON.stringify(payload)
-    });
-    const j = await safeJson(r);
+
+    let j = await callApiEndpoint("/api/config", "POST", payload);
+    if (j._notFound || j._networkError) {
+      if (sbUrl && sbKey) {
+        const dbRes = await sbRest("app_config", "POST", [{ id: 1, ...payload, updated_at: new Date().toISOString() }]);
+        j = { ok: dbRes.ok, message: dbRes.message };
+      } else {
+        return showToast("Route /api/config not found. Set Supabase URL & Key below.");
+      }
+    }
+
     if (!j.ok) return showToast(j.message || "Update failed");
     showToast("Updated online!");
   }
