@@ -1,11 +1,11 @@
 const { createClient } = require("@supabase/supabase-js");
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
+function getSupabase() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -17,12 +17,12 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const authHeader = req.headers["x-admin-secret"] || "";
-    if (!ADMIN_SECRET || authHeader !== ADMIN_SECRET) {
-      return res.status(401).json({ ok: false, message: "Unauthorized" });
+    const supabase = getSupabase();
+    if (!supabase) {
+      return res.status(500).json({ ok: false, message: "Supabase env variables missing" });
     }
 
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const action = String(body.action || "list");
 
     if (action === "list") {
@@ -84,6 +84,6 @@ module.exports = async (req, res) => {
 
     return res.status(400).json({ ok: false, message: "Unknown action" });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "Server error" });
+    return res.status(500).json({ ok: false, message: err.message || "Server error" });
   }
 };
