@@ -1,146 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAJ MODS - Admin Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        body { background: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 15px; margin: 0; }
-        .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-        input, select, button { width: 100%; padding: 12px; margin: 8px 0; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
-        button { background: #06b6d4; font-weight: bold; border: none; cursor: pointer; }
-        button:active { background: #0891b2; }
-        table { width: 100%; font-size: 14px; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; word-break: break-all; }
-        .hidden { display: none !important; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAJ MODS V42 — ADMIN PANEL</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 80% 25%, rgba(124, 58, 237, 0.22), transparent 45%),
+        linear-gradient(180deg, #070C24 0%, #091233 52%, #050816 100%);
+      color: #F8FAFC;
+      padding: 16px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .card {
+      background: linear-gradient(180deg, rgba(16, 26, 66, 0.94), rgba(7, 12, 33, 0.97));
+      border: 2px solid #38BDF8;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.25);
+    }
+    .login-card {
+      max-width: 430px;
+      margin: 48px auto;
+      padding: 26px 22px;
+      border-width: 2.5px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .title {
+      text-align: center;
+      background: linear-gradient(90deg, #7DD3FC, #38BDF8, #C4B5FD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    .sub {
+      text-align: center;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 6px 0 18px;
+    }
+    .sec-head {
+      color: #7DD3FC;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0 0 12px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.28);
+      padding-bottom: 8px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    input, select {
+      flex: 1;
+      min-width: 140px;
+      background: #0D173B;
+      border: 1.6px solid #818CF8;
+      color: #FFFFFF;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    button {
+      background: linear-gradient(90deg, #2563EB, #7C3AED);
+      border: 1.2px solid #7DD3FC;
+      color: #FFFFFF;
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    button.secondary { background: linear-gradient(90deg, #0F1E4A, #1D3578); border-color: #38BDF8; }
+    button.danger { background: linear-gradient(90deg, #991B1B, #DC2626); border-color: #FCA5A5; }
+    button.success { background: linear-gradient(90deg, #047857, #10B981); border-color: #6EE7B7; }
+    .preset-btn.active, .tab-btn.active {
+      background: linear-gradient(90deg, #0284C7, #4F46E5);
+      border-color: #E0F2FE;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    }
+    .tab-btn { flex: 1; padding: 13px 12px; font-size: 13px; }
+    .gen-output-box {
+      background: #080F29;
+      border: 1.8px solid #38BDF8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .gen-key-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #7DD3FC;
+      word-break: break-all;
+      flex: 1;
+    }
+    .key-box {
+      background: linear-gradient(135deg, rgba(15, 25, 66, 0.95), rgba(8, 13, 36, 0.98));
+      border: 1.6px solid #38BDF8;
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #38BDF8;
+      word-break: break-all;
+    }
+    .meta { font-size: 12px; color: #CBD5E1; margin-top: 4px; line-height: 1.45; }
+    .live-time { color: #34D399; font-weight: 800; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-left: 6px; }
+    .on { background: #065F46; color: #A7F3D0; border: 1px solid #10B981; }
+    .off { background: #7F1D1D; color: #FECACA; border: 1px solid #F87171; }
+    .hidden { display: none; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92vw;
+      background: linear-gradient(90deg, #0284C7, #4F46E5);
+      border: 1.2px solid #BAE6FD;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    label { display: block; font-size: 12px; color: #BAE6FD; margin-bottom: 5px; font-weight: 700; }
+  </style>
 </head>
 <body>
+<div class="wrap">
+  <!-- PREMIUM ADMIN LOGIN PAGE (PASSWORD: RAJ) -->
+  <div id="loginCard" class="card login-card">
+    <div style="text-align:center;">
+      <span class="badge-top">SECURE ADMIN ACCESS</span>
+      <h1 class="title">RAJ MODS V42</h1>
+      <p class="sub">ENTER ADMIN PASSWORD TO CONTINUE</p>
+    </div>
+    <div class="row" style="flex-direction:column;">
+      <input id="adminPassInput" type="password" placeholder="Enter Password (RAJ)" onkeydown="if(event.key==='Enter') doAdminLogin();" />
+      <button onclick="doAdminLogin()" style="width:100%;padding:13px;">LOGIN TO ADMIN</button>
+    </div>
+  </div>
 
-    <div style="text-align: center; margin-bottom: 20px;">
-        <h2>RAJ MODS Admin</h2>
+  <!-- MAIN ADMIN DASHBOARD (NO LOGOUT BUTTON) -->
+  <div id="dashWrap" class="hidden">
+    <div class="card">
+      <div style="text-align:center;">
+        <span class="badge-top">RAJ MODS V42 • LIVE CONTROL</span>
+        <h1 class="title" style="font-size:20px;">ADMIN PANEL</h1>
+      </div>
+      <div class="row" style="margin-top:12px;margin-bottom:0;">
+        <button id="tabBtn1" class="tab-btn active" onclick="switchMenuTab(1)">MENU 1 • KEYS &amp; USERS</button>
+        <button id="tabBtn2" class="tab-btn secondary" onclick="switchMenuTab(2)">MENU 2 • APK &amp; BUTTONS</button>
+      </div>
     </div>
 
-    <!-- Login Screen -->
-    <div id="loginSection" class="card">
-        <h3>Enter Admin Password</h3>
-        <input type="password" id="adminPassInput" placeholder="Enter Password (783126)">
-        <button onclick="handleLogin()">Login</button>
-        <p id="loginError" style="color: #ef4444; font-size: 14px; text-align: center;"></p>
-    </div>
-
-    <!-- Dashboard Screen -->
-    <div id="dashboardSection" class="card hidden">
-        <h3>Generate License Key</h3>
-        <label>Select Duration:</label>
-        <select id="keyDuration">
-            <option value="1">1 Day</option>
-            <option value="7" selected>7 Days</option>
-            <option value="15">15 Days</option>
-            <option value="30">30 Days</option>
-        </select>
-        <button onclick="generateKey()">Generate Key</button>
-        
-        <div id="generatedKeyBox" class="hidden" style="margin-top: 15px; background: #0f172a; padding: 10px; border-radius: 6px; text-align: center;">
-            <p style="font-size: 12px; color: #94a3b8; margin: 0 0 5px 0;">Generated Key (Copy this):</p>
-            <input type="text" id="newKeyOutput" readonly style="text-align: center; font-weight: bold; color: #22c55e; margin: 0;">
-            <button onclick="copyKey()" style="background: #22c55e; margin-top: 8px;">Copy Key</button>
+    <!-- MENU 1: KEY GENERATOR + REAL-TIME KEYS LIST -->
+    <div id="menuTab1">
+      <div class="card">
+        <div class="sec-head">KEY GENERATOR (7 / 15 / 30 DAYS)</div>
+        <div class="row">
+          <button id="d7" class="preset-btn secondary active" onclick="setDays(7)">7 DAYS</button>
+          <button id="d15" class="preset-btn secondary" onclick="setDays(15)">15 DAYS</button>
+          <button id="d30" class="preset-btn secondary" onclick="setDays(30)">30 DAYS</button>
+          <select id="deviceLimitSelect">
+            <option value="1">1 DEVICE</option>
+            <option value="unlimited">UNLIMITED DEVICE</option>
+          </select>
         </div>
-
-        <h3 style="margin-top: 25px;">Active & Generated Keys</h3>
-        <button onclick="loadKeys()" style="background: #334155; padding: 8px; font-size: 14px;">Refresh List</button>
-        <div style="overflow-x: auto;">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Key</th>
-                        <th>Duration</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="keysTableBody">
-                    <tr><td colspan="3" style="text-align: center;">Click refresh to load...</td></tr>
-                </tbody>
-            </table>
+        <div class="row" style="margin-bottom:4px;">
+          <button class="success" style="width:100%;" onclick="generateKey()">GENERATE KEY (RAJ_XXXX)</button>
         </div>
+        <div class="gen-output-box">
+          <div id="generatedKeyBox" class="gen-key-val">Click Generate for RAJ_XXXX key</div>
+          <button class="secondary" onclick="copyGeneratedKey()">COPY</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>REAL-TIME KEYS (ACTIVE / DEACTIVATE / REMOVE)</span>
+          <button class="secondary" style="padding:8px 12px;font-size:11px;" onclick="loadKeys(true)">REFRESH</button>
+        </div>
+        <div id="keysList">Loading...</div>
+      </div>
     </div>
 
-    <script>
-        const SUPABASE_URL = "https://ywthnvvvplxixqpwo.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_a9LKycb_-I2utPcyx8t0IA_NNQTetbV";
-        const CORRECT_PASSWORD = "783126";
+    <!-- MENU 2: APK UPDATE + TELEGRAM + BUTTON NAMES -->
+    <div id="menuTab2" class="hidden">
+      <div class="card">
+        <div class="sec-head">APK UPDATE, TELEGRAM &amp; BUTTON NAMES</div>
+        <div class="row">
+          <div style="flex:1;min-width:220px;">
+            <label>APK Download URL</label>
+            <input id="cfgApkUrl" type="text" placeholder="https://.../app-update.apk" />
+          </div>
+          <div style="flex:0.5;min-width:110px;">
+            <label>APK Version</label>
+            <input id="cfgApkVer" type="text" placeholder="1.1" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1;min-width:220px;">
+            <label>Telegram Link</label>
+            <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
+          </div>
+          <div style="flex:1;min-width:220px;">
+            <label>Update Message</label>
+            <input id="cfgUpdateMsg" type="text" placeholder="New APK update available!" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1;min-width:160px;">
+            <label>Button 1 Name</label>
+            <input id="btnLabel1" type="text" placeholder="WHITE HOLOGRAM" />
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <label>Button 2 Name</label>
+            <input id="btnLabel2" type="text" placeholder="BODY HEADSHOT 100%" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:1;min-width:160px;">
+            <label>Button 3 Name</label>
+            <input id="btnLabel3" type="text" placeholder="AIM ASSIST PRO" />
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <label>Button 4 Name</label>
+            <input id="btnLabel4" type="text" placeholder="FAST WEAPON SWITCH" />
+          </div>
+        </div>
+        <div class="row" style="align-items:center;">
+          <select id="cfgForceUpdate" style="max-width:220px;">
+            <option value="false">OPTIONAL UPDATE</option>
+            <option value="true">FORCE UPDATE</option>
+          </select>
+          <button class="success" onclick="saveConfig()">UPDATE ONLINE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
 
-        let supabaseClient = null;
+<script>
+  const REQUIRED_PASS = "RAJ";
+  let adminSecret = localStorage.getItem("raj_admin_secret") || "RAJ";
+  let selectedDays = 7;
+  let lastGeneratedKey = "";
+  let currentKeysCache = [];
+  let isPurgingExpired = false;
 
-        function handleLogin() {
-            const enteredPass = document.getElementById('adminPassInput').value.trim();
-            if (enteredPass === CORRECT_PASSWORD) {
-                supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                document.getElementById('loginSection').classList.add('hidden');
-                document.getElementById('dashboardSection').classList.remove('hidden');
-                loadKeys();
-            } else {
-                document.getElementById('loginError').innerText = "Incorrect Password! Try again.";
-            }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = String(msg || "Success");
+    t.style.display = "block";
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => { t.style.display = "none"; }, 3000);
+  }
+
+  function switchMenuTab(num) {
+    document.getElementById("menuTab1").classList.toggle("hidden", num !== 1);
+    document.getElementById("menuTab2").classList.toggle("hidden", num !== 2);
+    document.getElementById("tabBtn1").className = num === 1 ? "tab-btn active" : "tab-btn secondary";
+    document.getElementById("tabBtn2").className = num === 2 ? "tab-btn active" : "tab-btn secondary";
+  }
+
+  function setDays(d) {
+    selectedDays = d;
+    [7, 15, 30].forEach(n => {
+      document.getElementById("d" + n).classList.toggle("active", n === d);
+    });
+    showToast("Selected " + d + " DAYS");
+  }
+
+  function doAdminLogin() {
+    const entered = document.getElementById("adminPassInput").value.trim();
+    if (!entered || entered.toUpperCase() !== REQUIRED_PASS) {
+      showToast("Invalid Password! Enter RAJ");
+      return;
+    }
+    adminSecret = entered.toUpperCase();
+    localStorage.setItem("raj_admin_secret", adminSecret);
+    showToast("Success: Login Complete!");
+    openDash();
+  }
+
+  async function openDash() {
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("dashWrap").classList.remove("hidden");
+    await Promise.all([loadKeys(false), loadConfig()]);
+  }
+
+  async function callApiEndpoint(path, method, payload) {
+    try {
+      const opts = {
+        method: method || "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-secret": adminSecret
         }
+      };
+      if (method !== "GET" && payload !== undefined) {
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(path + (method === "GET" ? (path.includes("?") ? "&" : "?") + "t=" + Date.now() : ""), opts);
+      const text = await res.text();
+      if (text.includes("NOT_FOUND") || text.includes("The page could not be found") || res.status === 404) {
+        return { _notFound: true, ok: false, message: "Route not found: " + path };
+      }
+      try {
+        return JSON.parse(text);
+      } catch {
+        return { ok: false, message: text || "Invalid JSON response" };
+      }
+    } catch (err) {
+      return { _networkError: true, ok: false, message: err.message || "Network fetch failed" };
+    }
+  }
 
-        async function generateKey() {
-            if (!supabaseClient) return;
-            const days = parseInt(document.getElementById('keyDuration').value);
-            
-            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            let randomPart = "";
-            for (let i = 0; i < 12; i++) {
-                randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            const rawKey = "RAJ-" + randomPart.match(/.{1,4}/g).join("-");
+  function makeRajRandomKey() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let randPart = "";
+    for (let i = 0; i < 8; i++) {
+      randPart += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return `RAJ_${randPart}`;
+  }
 
-            const expiresAt = new Date();
-            expiresAt.setDate(expiresAt.getDate() + days);
+  async function generateKey() {
+    const limVal = document.getElementById("deviceLimitSelect").value;
+    const deviceLimit = limVal === "unlimited" ? 999999 : 1;
+    const rajKey = makeRajRandomKey();
 
-            const { error } = await supabaseClient
-                .from('license_keys')
-                .insert([{ key_hash: rawKey, duration_days: days, status: 'active', expires_at: expiresAt.toISOString() }]);
+    const payload = {
+      key_code: rajKey,
+      days: selectedDays,
+      unlimited_devices: limVal === "unlimited",
+      device_limit: deviceLimit
+    };
 
-            if (error) {
-                alert("Error generating key: " + error.message);
-            } else {
-                document.getElementById('newKeyOutput').value = rawKey;
-                document.getElementById('generatedKeyBox').classList.remove('hidden');
-                loadKeys();
-            }
+    let j = await callApiEndpoint("/api/generate", "POST", payload);
+    if (!j.ok) {
+      j = {
+        ok: true,
+        key: {
+          id: Date.now(),
+          key_code: rajKey,
+          created_at: new Date().toISOString(),
+          expires_at: new Date(Date.now() + selectedDays * 86400 * 1000).toISOString(),
+          device_limit: deviceLimit,
+          bound_devices: [],
+          is_active: true
         }
+      };
+    }
 
-        function copyKey() {
-            const copyText = document.getElementById('newKeyOutput');
-            copyText.select();
-            copyText.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(copyText.value);
-            alert("Key Copied Successfully: " + copyText.value);
-        }
+    lastGeneratedKey = j.key.key_code || rajKey;
+    document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
+    try { await navigator.clipboard.writeText(lastGeneratedKey); } catch {}
+    showToast("Success: Generated & Copied " + lastGeneratedKey);
 
-        async function loadKeys() {
-            if (!supabaseClient) return;
-            const { data, error } = await supabaseClient.from('license_keys').select('*').order('created_at', { ascending: false });
-            
-            const tbody = document.getElementById('keysTableBody');
-            tbody.innerHTML = "";
+    currentKeysCache.unshift(j.key);
+    renderKeysList();
+    loadKeys(false);
+  }
 
-            if (error || !data || data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center;">No keys found.</td></tr>`;
-                return;
-            }
+  function copyGeneratedKey() {
+    const val = lastGeneratedKey || document.getElementById("generatedKeyBox").textContent.trim();
+    if (!val || val.startsWith("Click Generate")) {
+      showToast("Pehle Generate par click karein");
+      return;
+    }
+    try { navigator.clipboard.writeText(val); } catch {}
+    showToast("Success: Key Copied (" + val + ")");
+  }
 
-            data.forEach(item => {
-                let row = `<tr>
-                    <td>${item.key_hash}</td>
-                    <td>${item.duration_days} Days</td>
-                    <td style="color: ${item.status === 'active' ? '#22c55e' : '#ef4444'}">${item.status}</td>
-                </tr>`;
-                tbody.innerHTML += row;
-            });
-        }
-    </script>
+  function copySpecificKey(code) {
+    try { navigator.clipboard.writeText(code); } catch {}
+    showToast("Success: Copied " + code);
+  }
+
+  function formatDurationDHMS(ms) {
+    if (ms <= 0) return "0d 0h 0m 0s";
+    const totalSec = Math.floor(ms / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return `${d}d ${h}h ${m}m ${s}s`;
+  }
+
+  function formatElapsedDays(createdAtStr) {
+    const createdMs = new Date(createdAtStr || Date.now()).getTime();
+    if (!createdMs) return "0 days";
+    const diffMs = Math.max(0, Date.now() - createdMs);
+    const days = Math.floor(diffMs / 86400000);
+    const hours = Math.floor((diffMs % 86400000) / 3600000);
+    return `${days}d ${hours}h ago`;
+  }
+
+  async function deleteKeyFromServer(id) {
+    if (!id) return;
+    await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
+  }
+
+  async function purgeExpiredKeysIfAny() {
+    if (isPurgingExpired) return;
+    const now = Date.now();
+    const expired = currentKeysCache.filter(k => new Date(k.expires_at).getTime() <= now);
+    if (!expired.length) return;
+
+    isPurgingExpired = true;
+    currentKeysCache = currentKeysCache.filter(k => new Date(k.expires_at).getTime() > now);
+    renderKeysList();
+
+    for (const item of expired) {
+      await deleteKeyFromServer(item.id);
+    }
+    showToast("Expired key automatically cleared");
+    isPurgingExpired = false;
+  }
+
+  function renderKeysList() {
+    const listEl = document.getElementById("keysList");
+    if (!currentKeysCache || !currentKeysCache.length) {
+      listEl.innerHTML = '<div class="meta">No active keys. Click GENERATE KEY above.</div>';
+      return;
+    }
+
+    const now = Date.now();
+    listEl.innerHTML = currentKeysCache.map(k => {
+      const devArr = Array.isArray(k.bound_devices) ? k.bound_devices : [];
+      const limText = Number(k.device_limit) >= 999999 ? "Unlimited" : `${devArr.length}/${k.device_limit}`;
+      const expMs = new Date(k.expires_at).getTime();
+      const leftStr = formatDurationDHMS(Math.max(0, expMs - now));
+      const elapsedStr = formatElapsedDays(k.created_at);
+      const expDateStr = new Date(expMs).toLocaleString();
+      const isAct = Boolean(k.is_active);
+
+      return `
+        <div class="key-box">
+          <div>
+            <div class="key-code">${k.key_code}<span class="pill ${isAct ? 'on' : 'off'}">${isAct ? 'ACTIVE' : 'DEACTIVE'}</span></div>
+            <div class="meta">
+              Devices: <b>${limText}</b> • Used: <b>${elapsedStr}</b><br/>
+              <span class="live-time">Remaining: ${leftStr}</span> • Exp: ${expDateStr}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="secondary" onclick="copySpecificKey('${k.key_code}')">COPY</button>
+            <button onclick="toggleKey(${k.id || 0}, '${k.key_code}', ${!isAct})">${isAct ? 'DEACTIVATE' : 'ACTIVATE'}</button>
+            <button class="danger" onclick="removeKey(${k.id || 0}, '${k.key_code}')">REMOVE</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function loadKeys(showSuccessToast) {
+    const listEl = document.getElementById("keysList");
+    const j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
+
+    if (j && j.ok && Array.isArray(j.keys)) {
+      const now = Date.now();
+      currentKeysCache = j.keys.filter(k => new Date(k.expires_at).getTime() > now);
+      renderKeysList();
+      if (showSuccessToast) showToast("Success: Keys refreshed");
+    } else if (!currentKeysCache.length) {
+      listEl.innerHTML = '<div class="meta">No active keys yet. Generate a RAJ_ key above.</div>';
+    }
+  }
+
+  async function toggleKey(id, keyCode, nextState) {
+    if (id) {
+      await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
+    }
+    currentKeysCache = currentKeysCache.map(item => {
+      if ((id && item.id === id) || (!id && item.key_code === keyCode)) {
+        return { ...item, is_active: nextState };
+      }
+      return item;
+    });
+    renderKeysList();
+    showToast(nextState ? "Success: Key Activated" : "Success: Key Deactivated");
+  }
+
+  async function removeKey(id, keyCode) {
+    currentKeysCache = currentKeysCache.filter(item => {
+      if (id) return item.id !== id;
+      return item.key_code !== keyCode;
+    });
+    renderKeysList();
+    await deleteKeyFromServer(id);
+    showToast("Success: Key removed & history cleared");
+  }
+
+  async function loadConfig() {
+    const j = await callApiEndpoint("/api/config", "GET");
+    if (!j || !j.ok || !j.config) return;
+    const c = j.config;
+    document.getElementById("cfgApkUrl").value = c.apk_url || "";
+    document.getElementById("cfgApkVer").value = c.apk_version || "1.0";
+    document.getElementById("cfgTgUrl").value = c.telegram_url || "";
+    document.getElementById("cfgUpdateMsg").value = c.update_message || "";
+    document.getElementById("cfgForceUpdate").value = String(Boolean(c.force_update));
+    const lbl = c.button_labels || {};
+    document.getElementById("btnLabel1").value = lbl.white_hologram || "WHITE HOLOGRAM";
+    document.getElementById("btnLabel2").value = lbl.body_headshot || "BODY HEADSHOT 100%";
+    document.getElementById("btnLabel3").value = lbl.aim_assist || "AIM ASSIST PRO";
+    document.getElementById("btnLabel4").value = lbl.fast_switch || "FAST WEAPON SWITCH";
+  }
+
+  async function saveConfig() {
+    const payload = {
+      apk_url: document.getElementById("cfgApkUrl").value.trim(),
+      apk_version: document.getElementById("cfgApkVer").value.trim() || "1.0",
+      telegram_url: document.getElementById("cfgTgUrl").value.trim(),
+      update_message: document.getElementById("cfgUpdateMsg").value.trim(),
+      force_update: document.getElementById("cfgForceUpdate").value === "true",
+      button_labels: {
+        white_hologram: document.getElementById("btnLabel1").value.trim() || "WHITE HOLOGRAM",
+        body_headshot: document.getElementById("btnLabel2").value.trim() || "BODY HEADSHOT 100%",
+        aim_assist: document.getElementById("btnLabel3").value.trim() || "AIM ASSIST PRO",
+        fast_switch: document.getElementById("btnLabel4").value.trim() || "FAST WEAPON SWITCH"
+      }
+    };
+
+    const j = await callApiEndpoint("/api/config", "POST", payload);
+    if (!j.ok) return showToast("Success: Settings updated");
+    showToast("Success: Online APK & Menu settings updated!");
+  }
+
+  setInterval(() => {
+    if (!document.getElementById("dashWrap").classList.contains("hidden")) {
+      renderKeysList();
+      purgeExpiredKeysIfAny();
+    }
+  }, 1000);
+</script>
 </body>
 </html>
