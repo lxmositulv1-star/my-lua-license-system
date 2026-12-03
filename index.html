@@ -39,12 +39,19 @@
     .header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
     .brand-logo {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
       object-fit: cover;
       border: 2px solid #00ff55;
@@ -53,10 +60,10 @@
     }
 
     .title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       font-style: italic;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: #00ff55;
       text-shadow: 0 0 10px rgba(0, 255, 85, 0.35);
     }
@@ -99,7 +106,7 @@
       font-size: 12px;
       letter-spacing: 0.8px;
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
       text-transform: uppercase;
     }
 
@@ -153,19 +160,20 @@
       margin-top: 12px;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="password"] {
       width: 100%;
       background: #101318;
       border: 1px solid #2e3646;
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 12px;
       color: #00ff55;
       font-weight: 700;
       font-size: 13px;
       outline: none;
     }
 
-    input[type="text"]:focus {
+    input:focus {
       border-color: #00ff55;
     }
 
@@ -242,17 +250,48 @@
     .field-gap {
       margin-bottom: 10px;
     }
+
+    #lockScreen {
+      max-width: 420px;
+      margin: 60px auto 0 auto;
+      text-align: center;
+    }
+
+    #lockScreen .brand-logo {
+      width: 78px;
+      height: 78px;
+      margin-bottom: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="card">
+    <img class="brand-logo" src="./raj_app_icon.png" alt="Logo" />
+    <div class="title" style="margin-bottom: 6px;">ADMIN LOCKED</div>
+    <div class="sub" style="margin-bottom: 16px;">ENTER ADMIN PASSWORD TO UNLOCK PANEL</div>
+    <div class="field-gap">
+      <input type="password" id="adminPassInput" placeholder="Enter Admin Password..." />
+    </div>
+    <button type="button" class="btn-3d btn-green-3d" onclick="unlockAdmin()">UNLOCK ADMIN</button>
+  </div>
+
+  <!-- MAIN ADMIN PANEL -->
+  <div id="adminPanel" class="container hidden">
     <!-- Header & Logo -->
     <div class="card header">
-      <img id="adminLogo" class="brand-logo" src="https://via.placeholder.com/128/181a1f/00ff55?text=UP" alt="Logo" />
-      <div>
-        <div class="title">USER.PANEL ADMIN</div>
-        <div class="sub">FIREBASE REALTIME SYNC • LIVE KEY &amp; UPDATE CONTROL</div>
+      <div class="header-left">
+        <img id="adminLogo" class="brand-logo" src="./raj_app_icon.png" alt="Logo" />
+        <div>
+          <div class="title">USER.PANEL ADMIN</div>
+          <div class="sub">FIREBASE REALTIME SYNC • LIVE CONTROL</div>
+        </div>
       </div>
+      <button type="button" class="btn-3d btn-red-3d" onclick="lockAdmin()">LOCK</button>
     </div>
 
     <!-- Key Generator -->
@@ -305,8 +344,11 @@
 
   <script>
     const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
+    const ADMIN_PASS = "RAJ786"; // Apna password yahan badal sakte hain
+
     let selectedDays = 3;
     let selectedDeviceLimit = 1;
+    let refreshTimer = null;
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -318,7 +360,39 @@
       }, 2200);
     }
 
-    // Days selector
+    function unlockAdmin() {
+      const entered = document.getElementById("adminPassInput").value.trim();
+      if (entered === ADMIN_PASS) {
+        sessionStorage.setItem("up_admin_unlocked", "1");
+        showAdminUI();
+        showToast("ADMIN UNLOCKED");
+      } else {
+        showToast("WRONG PASSWORD");
+      }
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem("up_admin_unlocked");
+      if (refreshTimer) clearInterval(refreshTimer);
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+      showToast("ADMIN LOCKED");
+    }
+
+    function showAdminUI() {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      loadUpdateConfig();
+      loadAndCleanKeys();
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(loadAndCleanKeys, 30000);
+    }
+
+    document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockAdmin();
+    });
+
     document.querySelectorAll("#daysGroup button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#daysGroup button").forEach((b) => b.classList.remove("active-pill"));
@@ -327,7 +401,6 @@
       });
     });
 
-    // Device limit selector
     document.querySelectorAll("#deviceGroup button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#deviceGroup button").forEach((b) => b.classList.remove("active-pill"));
@@ -359,6 +432,7 @@
         status: "active",
         days: selectedDays,
         device_limit: selectedDeviceLimit,
+        locked_device: "",
         created_at: now,
         expiry: expiry
       };
@@ -447,7 +521,6 @@
         for (const [key, info] of Object.entries(data)) {
           const expiry = info && info.expiry ? Number(info.expiry) : 0;
           if (expiry > 0 && now >= expiry) {
-            // Expired key ko automatically remove kar raha hai taaki display par na dikhe
             await fetch(`${DB_URL}/keys/${encodeURIComponent(key)}.json`, { method: "DELETE" });
           } else {
             validEntries.push([key, info || {}]);
@@ -522,9 +595,9 @@
       } catch (e) {}
     }
 
-    loadUpdateConfig();
-    loadAndCleanKeys();
-    setInterval(loadAndCleanKeys, 30000);
+    if (sessionStorage.getItem("up_admin_unlocked") === "1") {
+      showAdminUI();
+    }
   </script>
 </body>
 </html>
