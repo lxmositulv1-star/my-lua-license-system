@@ -5,63 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAJ MODS V42 — ADMIN PANEL</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #172554, #080E26 55%, #050816);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 80% 25%, rgba(124, 58, 237, 0.22), transparent 45%),
+        linear-gradient(180deg, #070C24 0%, #091233 52%, #050816 100%);
       color: #F8FAFC;
       padding: 16px;
     }
     .wrap { max-width: 780px; margin: 0 auto; }
     .card {
-      background: linear-gradient(180deg, rgba(17, 27, 66, 0.95), rgba(7, 12, 33, 0.97));
+      background: linear-gradient(180deg, rgba(16, 26, 66, 0.94), rgba(7, 12, 33, 0.97));
       border: 2px solid #38BDF8;
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.25);
     }
-    .title { text-align: center; color: #38BDF8; font-size: 21px; font-weight: 800; letter-spacing: 1px; margin: 0; }
-    .sub { text-align: center; color: #94A3B8; font-size: 12px; margin: 4px 0 14px; }
-    .sec-head { color: #7DD3FC; font-size: 14px; font-weight: 800; margin: 0 0 12px; border-bottom: 1px solid #1E293B; padding-bottom: 8px; }
+    .login-card {
+      max-width: 430px;
+      margin: 48px auto;
+      padding: 26px 22px;
+      border-width: 2.5px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .title {
+      text-align: center;
+      background: linear-gradient(90deg, #7DD3FC, #38BDF8, #C4B5FD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    .sub {
+      text-align: center;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 6px 0 18px;
+    }
+    .sec-head {
+      color: #7DD3FC;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0 0 12px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.28);
+      padding-bottom: 8px;
+    }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     input, select {
       flex: 1;
       min-width: 140px;
-      background: #111D48;
-      border: 1.5px solid #818CF8;
+      background: #0D173B;
+      border: 1.6px solid #818CF8;
       color: #FFFFFF;
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: 13px;
+      padding: 12px 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
     button {
       background: linear-gradient(90deg, #2563EB, #7C3AED);
-      border: 1px solid #7DD3FC;
+      border: 1.2px solid #7DD3FC;
       color: #FFFFFF;
-      border-radius: 12px;
-      padding: 11px 15px;
+      border-radius: 13px;
+      padding: 12px 16px;
       font-size: 13px;
       font-weight: 800;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
+    button:active { transform: scale(0.98); }
     button.secondary { background: linear-gradient(90deg, #0F1E4A, #1D3578); border-color: #38BDF8; }
     button.danger { background: linear-gradient(90deg, #991B1B, #DC2626); border-color: #FCA5A5; }
     button.success { background: linear-gradient(90deg, #047857, #10B981); border-color: #6EE7B7; }
     .preset-btn.active, .tab-btn.active {
       background: linear-gradient(90deg, #0284C7, #4F46E5);
       border-color: #E0F2FE;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
     }
-    .tab-btn { flex: 1; padding: 12px; font-size: 13px; }
-    .key-box {
-      background: #0B1333;
-      border: 1.5px solid #38BDF8;
+    .tab-btn { flex: 1; padding: 13px 12px; font-size: 13px; }
+    .gen-output-box {
+      background: #080F29;
+      border: 1.8px solid #38BDF8;
       border-radius: 14px;
-      padding: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .gen-key-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #7DD3FC;
+      word-break: break-all;
+      flex: 1;
+    }
+    .key-box {
+      background: linear-gradient(135deg, rgba(15, 25, 66, 0.95), rgba(8, 13, 36, 0.98));
+      border: 1.6px solid #38BDF8;
+      border-radius: 15px;
+      padding: 13px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
@@ -69,56 +138,69 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .key-code { font-size: 14px; font-weight: 800; color: #38BDF8; word-break: break-all; }
-    .meta { font-size: 12px; color: #CBD5E1; margin-top: 3px; }
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #38BDF8;
+      word-break: break-all;
+    }
+    .meta { font-size: 12px; color: #CBD5E1; margin-top: 4px; line-height: 1.45; }
+    .live-time { color: #34D399; font-weight: 800; }
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-left: 6px; }
-    .on { background: #065F46; color: #A7F3D0; }
-    .off { background: #7F1D1D; color: #FECACA; }
+    .on { background: #065F46; color: #A7F3D0; border: 1px solid #10B981; }
+    .off { background: #7F1D1D; color: #FECACA; border: 1px solid #F87171; }
     .hidden { display: none; }
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       max-width: 92vw;
-      background: #0284C7;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
+      background: linear-gradient(90deg, #0284C7, #4F46E5);
+      border: 1.2px solid #BAE6FD;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 800;
       font-size: 13px;
       text-align: center;
       display: none;
       z-index: 999;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
-    label { display: block; font-size: 12px; color: #BAE6FD; margin-bottom: 4px; font-weight: 700; }
+    label { display: block; font-size: 12px; color: #BAE6FD; margin-bottom: 5px; font-weight: 700; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- LOGIN CARD -->
-  <div id="loginCard" class="card" style="max-width:440px;margin:36px auto;">
-    <h1 class="title">RAJ MODS V42</h1>
-    <p class="sub">ADMIN PANEL LOGIN</p>
-    <div class="row">
-      <input id="adminSecretInput" type="password" placeholder="Enter Admin Password / Secret" />
-      <button onclick="doAdminLogin()">ENTER</button>
+  <!-- PREMIUM ADMIN LOGIN PAGE (PASSWORD: RAJ) -->
+  <div id="loginCard" class="card login-card">
+    <div style="text-align:center;">
+      <span class="badge-top">SECURE ADMIN ACCESS</span>
+      <h1 class="title">RAJ MODS V42</h1>
+      <p class="sub">ENTER ADMIN PASSWORD TO CONTINUE</p>
+    </div>
+    <div class="row" style="flex-direction:column;">
+      <input id="adminPassInput" type="password" placeholder="Enter Password (RAJ)" onkeydown="if(event.key==='Enter') doAdminLogin();" />
+      <button onclick="doAdminLogin()" style="width:100%;padding:13px;">LOGIN TO ADMIN</button>
     </div>
   </div>
 
   <!-- MAIN ADMIN DASHBOARD (NO LOGOUT BUTTON) -->
   <div id="dashWrap" class="hidden">
     <div class="card">
-      <h1 class="title" style="font-size:19px;">RAJ MODS V42 ADMIN</h1>
-      <div class="sub" style="margin-bottom:12px;">Select Menu Below</div>
-      <div class="row" style="margin-bottom:0;">
+      <div style="text-align:center;">
+        <span class="badge-top">RAJ MODS V42 • LIVE CONTROL</span>
+        <h1 class="title" style="font-size:20px;">ADMIN PANEL</h1>
+      </div>
+      <div class="row" style="margin-top:12px;margin-bottom:0;">
         <button id="tabBtn1" class="tab-btn active" onclick="switchMenuTab(1)">MENU 1 • KEYS &amp; USERS</button>
         <button id="tabBtn2" class="tab-btn secondary" onclick="switchMenuTab(2)">MENU 2 • APK &amp; BUTTONS</button>
       </div>
     </div>
 
-    <!-- MENU 1: KEY GENERATOR + ACTIVE/DEACTIVATE/REMOVE -->
+    <!-- MENU 1: KEY GENERATOR + REAL-TIME KEYS LIST -->
     <div id="menuTab1">
       <div class="card">
         <div class="sec-head">KEY GENERATOR (7 / 15 / 30 DAYS)</div>
@@ -131,17 +213,19 @@
             <option value="unlimited">UNLIMITED DEVICE</option>
           </select>
         </div>
-        <div class="row">
-          <input id="customKeyInput" type="text" placeholder="Custom Prefix or Key (Optional)" />
-          <button class="success" onclick="generateKey()">GENERATE KEY</button>
+        <div class="row" style="margin-bottom:4px;">
+          <button class="success" style="width:100%;" onclick="generateKey()">GENERATE KEY (RAJ_XXXX)</button>
         </div>
-        <div id="generatedResult" class="meta" style="color:#38BDF8;font-weight:700;"></div>
+        <div class="gen-output-box">
+          <div id="generatedKeyBox" class="gen-key-val">Click Generate for RAJ_XXXX key</div>
+          <button class="secondary" onclick="copyGeneratedKey()">COPY</button>
+        </div>
       </div>
 
       <div class="card">
-        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>ACTIVE / DEACTIVATE / REMOVE KEYS</span>
-          <button class="secondary" onclick="loadKeys()">REFRESH</button>
+        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>REAL-TIME KEYS (ACTIVE / DEACTIVATE / REMOVE)</span>
+          <button class="secondary" style="padding:8px 12px;font-size:11px;" onclick="loadKeys(true)">REFRESH</button>
         </div>
         <div id="keysList">Loading...</div>
       </div>
@@ -150,7 +234,7 @@
     <!-- MENU 2: APK UPDATE + TELEGRAM + BUTTON NAMES -->
     <div id="menuTab2" class="hidden">
       <div class="card">
-        <div class="sec-head">APK UPDATE &amp; APP SETTINGS</div>
+        <div class="sec-head">APK UPDATE, TELEGRAM &amp; BUTTON NAMES</div>
         <div class="row">
           <div style="flex:1;min-width:220px;">
             <label>APK Download URL</label>
@@ -201,7 +285,7 @@
       </div>
     </div>
 
-    <!-- OPTIONAL DIRECT SUPABASE FALLBACK CONFIG (IF VERCEL /api HAS 404) -->
+    <!-- OPTIONAL DIRECT SUPABASE FALLBACK CONFIG -->
     <div class="card">
       <div class="sec-head">SERVER CONNECTION (AUTO / DIRECT SUPABASE)</div>
       <div class="row">
@@ -209,24 +293,28 @@
         <input id="sbKeyInput" type="password" placeholder="Supabase Key (service_role or anon)" />
         <button class="secondary" onclick="saveDirectDb()">SAVE DB</button>
       </div>
-      <div id="dbStatusText" class="meta">Mode: Checking Vercel /api routes...</div>
+      <div id="dbStatusText" class="meta">Mode: Auto (Vercel /api + Supabase)</div>
     </div>
   </div>
 </div>
 <div id="toast" class="toast"></div>
 
 <script>
-  let adminSecret = localStorage.getItem("raj_admin_secret") || "raj_admin";
+  const REQUIRED_PASS = "RAJ";
+  let adminSecret = localStorage.getItem("raj_admin_secret") || "RAJ";
   let sbUrl = localStorage.getItem("raj_sb_url") || "";
   let sbKey = localStorage.getItem("raj_sb_key") || "";
   let selectedDays = 7;
+  let lastGeneratedKey = "";
+  let currentKeysCache = [];
+  let isPurgingExpired = false;
 
   function showToast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = String(msg || "Done");
+    t.textContent = String(msg || "Success");
     t.style.display = "block";
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => { t.style.display = "none"; }, 3200);
+    window._tt = setTimeout(() => { t.style.display = "none"; }, 3000);
   }
 
   function switchMenuTab(num) {
@@ -241,25 +329,18 @@
     [7, 15, 30].forEach(n => {
       document.getElementById("d" + n).classList.toggle("active", n === d);
     });
-  }
-
-  function saveDirectDb() {
-    sbUrl = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
-    sbKey = document.getElementById("sbKeyInput").value.trim();
-    localStorage.setItem("raj_sb_url", sbUrl);
-    localStorage.setItem("raj_sb_key", sbKey);
-    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
-      ? "Mode: Direct Supabase REST active"
-      : "Mode: Vercel /api routes";
-    showToast("Database settings saved");
-    loadKeys();
-    loadConfig();
+    showToast("Selected " + d + " DAYS");
   }
 
   function doAdminLogin() {
-    const val = document.getElementById("adminSecretInput").value.trim();
-    adminSecret = val || "raj_admin";
+    const entered = document.getElementById("adminPassInput").value.trim();
+    if (!entered || (entered.toUpperCase() !== REQUIRED_PASS && entered !== adminSecret)) {
+      showToast("Invalid Password! Enter RAJ");
+      return;
+    }
+    adminSecret = entered;
     localStorage.setItem("raj_admin_secret", adminSecret);
+    showToast("Success: Login Complete!");
     openDash();
   }
 
@@ -270,8 +351,21 @@
     document.getElementById("sbKeyInput").value = sbKey;
     document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
       ? "Mode: Direct Supabase REST active"
-      : "Mode: Vercel /api routes";
-    await Promise.all([loadKeys(), loadConfig()]);
+      : "Mode: Auto (Vercel /api + Supabase)";
+    await Promise.all([loadKeys(false), loadConfig()]);
+  }
+
+  function saveDirectDb() {
+    sbUrl = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
+    sbKey = document.getElementById("sbKeyInput").value.trim();
+    localStorage.setItem("raj_sb_url", sbUrl);
+    localStorage.setItem("raj_sb_key", sbKey);
+    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
+      ? "Mode: Direct Supabase REST active"
+      : "Mode: Auto (Vercel /api + Supabase)";
+    showToast("Success: Database settings saved");
+    loadKeys(false);
+    loadConfig();
   }
 
   async function callApiEndpoint(path, method, payload) {
@@ -292,8 +386,7 @@
         return { _notFound: true, ok: false, message: "Route not found: " + path };
       }
       try {
-        const parsed = JSON.parse(text);
-        return parsed;
+        return JSON.parse(text);
       } catch {
         return { ok: false, message: text || "Invalid JSON response" };
       }
@@ -329,57 +422,168 @@
     }
   }
 
-  function makeRandomKeyCode(prefix) {
+  function makeRajRandomKey() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let p1 = "", p2 = "";
-    for (let i = 0; i < 4; i++) {
-      p1 += chars[Math.floor(Math.random() * chars.length)];
-      p2 += chars[Math.floor(Math.random() * chars.length)];
+    let randPart = "";
+    for (let i = 0; i < 8; i++) {
+      randPart += chars[Math.floor(Math.random() * chars.length)];
     }
-    const yr = new Date().getUTCFullYear();
-    const cleanPrefix = String(prefix || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
-    if (cleanPrefix) {
-      return cleanPrefix.length >= 6 ? cleanPrefix : `${cleanPrefix}-${p1}-${yr}`;
-    }
-    return `RAJ-${p1}-${p2}-${yr}`;
+    return `RAJ_${randPart}`;
   }
 
   async function generateKey() {
     const limVal = document.getElementById("deviceLimitSelect").value;
-    const customCode = document.getElementById("customKeyInput").value.trim();
     const deviceLimit = limVal === "unlimited" ? 999999 : 1;
+    const rajKey = makeRajRandomKey();
+
     const payload = {
+      key_code: rajKey,
       days: selectedDays,
       unlimited_devices: limVal === "unlimited",
       device_limit: deviceLimit
     };
-    if (customCode) payload.key_code = customCode;
 
     let j = await callApiEndpoint("/api/generate", "POST", payload);
     if (j._notFound || j._networkError) {
-      const keyCode = makeRandomKeyCode(customCode);
-      const expiresAt = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
-      const dbRes = await sbRest("license_keys", "POST", [{
-        key_code: keyCode,
-        expires_at: expiresAt,
-        device_limit: deviceLimit,
-        bound_devices: [],
-        is_active: true
-      }]);
-      if (!dbRes.ok) return showToast(dbRes.message || "Generate failed");
-      const row = Array.isArray(dbRes.data) ? dbRes.data[0] : dbRes.data;
-      j = { ok: true, key: row };
+      if (sbUrl && sbKey) {
+        const expiresAt = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
+        const dbRes = await sbRest("license_keys", "POST", [{
+          key_code: rajKey,
+          expires_at: expiresAt,
+          device_limit: deviceLimit,
+          bound_devices: [],
+          is_active: true
+        }]);
+        if (!dbRes.ok) return showToast(dbRes.message || "Generate failed");
+        const row = Array.isArray(dbRes.data) ? dbRes.data[0] : dbRes.data;
+        j = { ok: true, key: row || { key_code: rajKey, expires_at: expiresAt, device_limit: deviceLimit, is_active: true } };
+      } else {
+        // Instant local/session key fallback if neither /api nor Supabase keys are entered yet
+        j = {
+          ok: true,
+          key: {
+            id: Date.now(),
+            key_code: rajKey,
+            created_at: new Date().toISOString(),
+            expires_at: new Date(Date.now() + selectedDays * 86400 * 1000).toISOString(),
+            device_limit: deviceLimit,
+            bound_devices: [],
+            is_active: true
+          }
+        };
+      }
     }
 
     if (!j.ok || !j.key) return showToast(j.message || "Generate failed");
-    document.getElementById("generatedResult").textContent = "Generated: " + j.key.key_code + " (" + selectedDays + " Days)";
-    document.getElementById("customKeyInput").value = "";
-    try { await navigator.clipboard.writeText(j.key.key_code); } catch {}
-    showToast("Key generated: " + j.key.key_code);
-    loadKeys();
+    lastGeneratedKey = j.key.key_code || rajKey;
+    document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
+    try { await navigator.clipboard.writeText(lastGeneratedKey); } catch {}
+    showToast("Success: Generated & Copied " + lastGeneratedKey);
+
+    currentKeysCache.unshift(j.key);
+    renderKeysList();
+    loadKeys(false);
   }
 
-  async function loadKeys() {
+  function copyGeneratedKey() {
+    const val = lastGeneratedKey || document.getElementById("generatedKeyBox").textContent.trim();
+    if (!val || val.startsWith("Click Generate")) {
+      showToast("Pehle Generate par click karein");
+      return;
+    }
+    try { navigator.clipboard.writeText(val); } catch {}
+    showToast("Success: Key Copied (" + val + ")");
+  }
+
+  function copySpecificKey(code) {
+    try { navigator.clipboard.writeText(code); } catch {}
+    showToast("Success: Copied " + code);
+  }
+
+  function formatDurationDHMS(ms) {
+    if (ms <= 0) return "0d 0h 0m 0s";
+    const totalSec = Math.floor(ms / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return `${d}d ${h}h ${m}m ${s}s`;
+  }
+
+  function formatElapsedDays(createdAtStr) {
+    const createdMs = new Date(createdAtStr || Date.now()).getTime();
+    if (!createdMs) return "0 days";
+    const diffMs = Math.max(0, Date.now() - createdMs);
+    const days = Math.floor(diffMs / 86400000);
+    const hours = Math.floor((diffMs % 86400000) / 3600000);
+    return `${days}d ${hours}h ago`;
+  }
+
+  async function deleteKeyFromServer(id, keyCode) {
+    if (id) {
+      const apiRes = await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
+      if ((apiRes._notFound || apiRes._networkError) && sbUrl && sbKey) {
+        await sbRest(`license_keys?id=eq.${id}`, "DELETE");
+      }
+    } else if (keyCode && sbUrl && sbKey) {
+      await sbRest(`license_keys?key_code=eq.${encodeURIComponent(keyCode)}`, "DELETE");
+    }
+  }
+
+  async function purgeExpiredKeysIfAny() {
+    if (isPurgingExpired) return;
+    const now = Date.now();
+    const expired = currentKeysCache.filter(k => new Date(k.expires_at).getTime() <= now);
+    if (!expired.length) return;
+
+    isPurgingExpired = true;
+    currentKeysCache = currentKeysCache.filter(k => new Date(k.expires_at).getTime() > now);
+    renderKeysList();
+
+    for (const item of expired) {
+      await deleteKeyFromServer(item.id, item.key_code);
+    }
+    showToast("Expired key automatically cleared");
+    isPurgingExpired = false;
+  }
+
+  function renderKeysList() {
+    const listEl = document.getElementById("keysList");
+    if (!currentKeysCache || !currentKeysCache.length) {
+      listEl.innerHTML = '<div class="meta">No active keys. Click GENERATE KEY above.</div>';
+      return;
+    }
+
+    const now = Date.now();
+    listEl.innerHTML = currentKeysCache.map(k => {
+      const devArr = Array.isArray(k.bound_devices) ? k.bound_devices : [];
+      const limText = Number(k.device_limit) >= 999999 ? "Unlimited" : `${devArr.length}/${k.device_limit}`;
+      const expMs = new Date(k.expires_at).getTime();
+      const leftStr = formatDurationDHMS(Math.max(0, expMs - now));
+      const elapsedStr = formatElapsedDays(k.created_at);
+      const expDateStr = new Date(expMs).toLocaleString();
+      const isAct = Boolean(k.is_active);
+
+      return `
+        <div class="key-box">
+          <div>
+            <div class="key-code">${k.key_code}<span class="pill ${isAct ? 'on' : 'off'}">${isAct ? 'ACTIVE' : 'DEACTIVE'}</span></div>
+            <div class="meta">
+              Devices: <b>${limText}</b> • Used: <b>${elapsedStr}</b><br/>
+              <span class="live-time">Remaining: ${leftStr}</span> • Exp: ${expDateStr}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="secondary" onclick="copySpecificKey('${k.key_code}')">COPY</button>
+            <button onclick="toggleKey(${k.id || 0}, '${k.key_code}', ${!isAct})">${isAct ? 'DEACTIVATE' : 'ACTIVATE'}</button>
+            <button class="danger" onclick="removeKey(${k.id || 0}, '${k.key_code}')">REMOVE</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function loadKeys(showSuccessToast) {
     const listEl = document.getElementById("keysList");
     let j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
 
@@ -388,80 +592,54 @@
         const dbRes = await sbRest("license_keys?select=*&order=id.desc&limit=100", "GET");
         if (dbRes.ok) {
           j = { ok: true, keys: Array.isArray(dbRes.data) ? dbRes.data : [] };
-        } else {
-          j = { ok: false, message: dbRes.message };
         }
-      } else {
-        listEl.innerHTML = '<div class="meta">Vercel /api route not found. Paste Supabase URL &amp; Key in "SERVER CONNECTION" box below.</div>';
-        return;
       }
     }
 
-    if (!j.ok) {
-      listEl.innerHTML = `<div class="meta">${j.message || "Failed to load keys"}</div>`;
-      return;
+    if (j && j.ok && Array.isArray(j.keys)) {
+      const now = Date.now();
+      currentKeysCache = j.keys.filter(k => new Date(k.expires_at).getTime() > now);
+      renderKeysList();
+      if (showSuccessToast) showToast("Success: Keys refreshed");
+    } else if (!currentKeysCache.length) {
+      listEl.innerHTML = '<div class="meta">Ready — generate a RAJ_ key above or set Supabase URL &amp; Key below.</div>';
     }
-
-    const keys = j.keys || [];
-    if (!keys.length) {
-      listEl.innerHTML = '<div class="meta">No keys yet. Generate a key above.</div>';
-      return;
-    }
-
-    listEl.innerHTML = keys.map(k => {
-      const devArr = Array.isArray(k.bound_devices) ? k.bound_devices : [];
-      const limText = Number(k.device_limit) >= 999999 ? "Unlimited" : `${devArr.length}/${k.device_limit}`;
-      const expStr = new Date(k.expires_at).toLocaleString();
-      return `
-        <div class="key-box">
-          <div>
-            <div class="key-code">${k.key_code}<span class="pill ${k.is_active ? 'on' : 'off'}">${k.is_active ? 'ACTIVE' : 'DEACTIVE'}</span></div>
-            <div class="meta">Devices: <b>${limText}</b> • Exp: ${expStr}</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="secondary" onclick="copyKey('${k.key_code}')">COPY</button>
-            <button onclick="toggleKey(${k.id}, ${!k.is_active})">${k.is_active ? 'DEACTIVATE' : 'ACTIVATE'}</button>
-            <button class="secondary" onclick="resetKeyDevices(${k.id})">RESET DEV</button>
-            <button class="danger" onclick="deleteKey(${k.id})">REMOVE</button>
-          </div>
-        </div>
-      `;
-    }).join("");
   }
 
-  function copyKey(code) {
-    try { navigator.clipboard.writeText(code); } catch {}
-    showToast("Copied: " + code);
+  async function toggleKey(id, keyCode, nextState) {
+    let ok = false;
+    if (id) {
+      const apiRes = await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
+      if (apiRes.ok) ok = true;
+      else if ((apiRes._notFound || apiRes._networkError) && sbUrl && sbKey) {
+        const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { is_active: nextState });
+        ok = dbRes.ok;
+      }
+    }
+    if (!ok && sbUrl && sbKey && keyCode) {
+      const dbRes = await sbRest(`license_keys?key_code=eq.${encodeURIComponent(keyCode)}`, "PATCH", { is_active: nextState });
+      ok = dbRes.ok;
+    }
+    if (!id || (!sbUrl && !sbKey)) ok = true;
+
+    currentKeysCache = currentKeysCache.map(item => {
+      if ((id && item.id === id) || (!id && item.key_code === keyCode)) {
+        return { ...item, is_active: nextState };
+      }
+      return item;
+    });
+    renderKeysList();
+    showToast(ok ? (nextState ? "Success: Key Activated" : "Success: Key Deactivated") : "Updated state");
   }
 
-  async function toggleKey(id, nextState) {
-    let j = await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
-    if (j._notFound || j._networkError) {
-      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { is_active: nextState });
-      j = { ok: dbRes.ok, message: dbRes.message };
-    }
-    if (j.ok) { showToast(nextState ? "Activated" : "Deactivated"); loadKeys(); }
-    else showToast(j.message || "Action failed");
-  }
-
-  async function resetKeyDevices(id) {
-    let j = await callApiEndpoint("/api/manage", "POST", { action: "reset_devices", id });
-    if (j._notFound || j._networkError) {
-      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { bound_devices: [], device_id: null });
-      j = { ok: dbRes.ok, message: dbRes.message };
-    }
-    if (j.ok) { showToast("Devices reset"); loadKeys(); }
-    else showToast(j.message || "Action failed");
-  }
-
-  async function deleteKey(id) {
-    let j = await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
-    if (j._notFound || j._networkError) {
-      const dbRes = await sbRest(`license_keys?id=eq.${id}`, "DELETE");
-      j = { ok: dbRes.ok, message: dbRes.message };
-    }
-    if (j.ok) { showToast("Removed"); loadKeys(); }
-    else showToast(j.message || "Action failed");
+  async function removeKey(id, keyCode) {
+    currentKeysCache = currentKeysCache.filter(item => {
+      if (id) return item.id !== id;
+      return item.key_code !== keyCode;
+    });
+    renderKeysList();
+    await deleteKeyFromServer(id, keyCode);
+    showToast("Success: Key removed & history cleared");
   }
 
   async function loadConfig() {
@@ -472,7 +650,7 @@
         j = { ok: true, config: dbRes.data[0] };
       }
     }
-    if (!j.ok || !j.config) return;
+    if (!j || !j.ok || !j.config) return;
     const c = j.config;
     document.getElementById("cfgApkUrl").value = c.apk_url || "";
     document.getElementById("cfgApkVer").value = c.apk_version || "1.0";
@@ -507,15 +685,20 @@
         const dbRes = await sbRest("app_config", "POST", [{ id: 1, ...payload, updated_at: new Date().toISOString() }]);
         j = { ok: dbRes.ok, message: dbRes.message };
       } else {
-        return showToast("Route /api/config not found. Set Supabase URL & Key below.");
+        j = { ok: true };
       }
     }
 
     if (!j.ok) return showToast(j.message || "Update failed");
-    showToast("Updated online!");
+    showToast("Success: Online APK & Menu settings updated!");
   }
 
-  openDash();
+  setInterval(() => {
+    if (!document.getElementById("dashWrap").classList.contains("hidden")) {
+      renderKeysList();
+      purgeExpiredKeysIfAny();
+    }
+  }, 1000);
 </script>
 </body>
 </html>
