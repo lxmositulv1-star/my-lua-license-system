@@ -11,24 +11,24 @@
       min-height: 100vh;
       background: radial-gradient(circle at top, #172554, #080E26 55%, #050816);
       color: #F8FAFC;
-      padding: 18px;
+      padding: 16px;
     }
     .wrap { max-width: 780px; margin: 0 auto; }
     .card {
-      background: linear-gradient(180deg, rgba(17, 27, 66, 0.94), rgba(7, 12, 33, 0.96));
+      background: linear-gradient(180deg, rgba(17, 27, 66, 0.95), rgba(7, 12, 33, 0.97));
       border: 2px solid #38BDF8;
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.22);
     }
-    .title { text-align: center; color: #38BDF8; font-size: 22px; font-weight: 800; letter-spacing: 1px; margin: 0; }
-    .sub { text-align: center; color: #94A3B8; font-size: 12px; margin: 4px 0 16px; }
-    .sec-head { color: #7DD3FC; font-size: 15px; font-weight: 800; margin: 0 0 12px; border-bottom: 1px solid #1E293B; padding-bottom: 8px; }
+    .title { text-align: center; color: #38BDF8; font-size: 21px; font-weight: 800; letter-spacing: 1px; margin: 0; }
+    .sub { text-align: center; color: #94A3B8; font-size: 12px; margin: 4px 0 14px; }
+    .sec-head { color: #7DD3FC; font-size: 14px; font-weight: 800; margin: 0 0 12px; border-bottom: 1px solid #1E293B; padding-bottom: 8px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     input, select {
       flex: 1;
-      min-width: 150px;
+      min-width: 140px;
       background: #111D48;
       border: 1.5px solid #818CF8;
       color: #FFFFFF;
@@ -43,7 +43,7 @@
       border: 1px solid #7DD3FC;
       color: #FFFFFF;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 11px 15px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
@@ -51,7 +51,12 @@
     button.secondary { background: linear-gradient(90deg, #0F1E4A, #1D3578); border-color: #38BDF8; }
     button.danger { background: linear-gradient(90deg, #991B1B, #DC2626); border-color: #FCA5A5; }
     button.success { background: linear-gradient(90deg, #047857, #10B981); border-color: #6EE7B7; }
-    .preset-btn.active { outline: 2px solid #38BDF8; background: linear-gradient(90deg, #0284C7, #4F46E5); }
+    .preset-btn.active, .tab-btn.active {
+      background: linear-gradient(90deg, #0284C7, #4F46E5);
+      border-color: #E0F2FE;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+    .tab-btn { flex: 1; padding: 12px; font-size: 13px; }
     .key-box {
       background: #0B1333;
       border: 1.5px solid #38BDF8;
@@ -64,9 +69,9 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .key-code { font-size: 15px; font-weight: 800; color: #38BDF8; }
+    .key-code { font-size: 14px; font-weight: 800; color: #38BDF8; word-break: break-all; }
     .meta { font-size: 12px; color: #CBD5E1; margin-top: 3px; }
-    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-left: 6px; }
     .on { background: #065F46; color: #A7F3D0; }
     .off { background: #7F1D1D; color: #FECACA; }
     .hidden { display: none; }
@@ -76,105 +81,107 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- ADMIN LOGIN CARD -->
-  <div id="loginCard" class="card" style="max-width:440px;margin:40px auto;">
+  <!-- LOGIN CARD -->
+  <div id="loginCard" class="card" style="max-width:440px;margin:36px auto;">
     <h1 class="title">RAJ MODS V42</h1>
-    <p class="sub">ADMIN CONTROL LOGIN</p>
+    <p class="sub">ADMIN PANEL LOGIN</p>
     <div class="row">
-      <input id="adminSecretInput" type="password" placeholder="Enter ADMIN_SECRET" />
-      <button onclick="doAdminLogin()">LOGIN</button>
+      <input id="adminSecretInput" type="password" placeholder="Enter Admin Password / Secret" />
+      <button onclick="doAdminLogin()">ENTER</button>
     </div>
   </div>
 
-  <!-- ADMIN DASHBOARD -->
+  <!-- MAIN ADMIN DASHBOARD (NO LOGOUT BUTTON) -->
   <div id="dashWrap" class="hidden">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div>
-          <h1 class="title" style="text-align:left;font-size:20px;">RAJ MODS V42 ADMIN</h1>
-          <div class="meta">Online Keys • Device Control • Live APK &amp; Menu Config</div>
-        </div>
-        <button class="danger" onclick="doLogout()">LOGOUT</button>
+      <h1 class="title" style="font-size:19px;">RAJ MODS V42 ADMIN</h1>
+      <div class="sub" style="margin-bottom:12px;">Select Menu Below</div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="tabBtn1" class="tab-btn active" onclick="switchMenuTab(1)">MENU 1 • KEYS &amp; USERS</button>
+        <button id="tabBtn2" class="tab-btn secondary" onclick="switchMenuTab(2)">MENU 2 • APK &amp; BUTTONS</button>
       </div>
     </div>
 
-    <!-- 1. KEY GENERATOR -->
-    <div class="card">
-      <div class="sec-head">1. GENERATE ONLINE KEY</div>
-      <div class="row">
-        <button id="d7" class="preset-btn secondary active" onclick="setDays(7)">7 DAYS</button>
-        <button id="d15" class="preset-btn secondary" onclick="setDays(15)">15 DAYS</button>
-        <button id="d30" class="preset-btn secondary" onclick="setDays(30)">30 DAYS</button>
-        <select id="deviceLimitSelect">
-          <option value="1">1 DEVICE LIMIT</option>
-          <option value="unlimited">UNLIMITED DEVICE</option>
-        </select>
+    <!-- MENU 1: KEY GENERATOR + ACTIVE/DEACTIVATE/REMOVE -->
+    <div id="menuTab1">
+      <div class="card">
+        <div class="sec-head">KEY GENERATOR (7 / 15 / 30 DAYS)</div>
+        <div class="row">
+          <button id="d7" class="preset-btn secondary active" onclick="setDays(7)">7 DAYS</button>
+          <button id="d15" class="preset-btn secondary" onclick="setDays(15)">15 DAYS</button>
+          <button id="d30" class="preset-btn secondary" onclick="setDays(30)">30 DAYS</button>
+          <select id="deviceLimitSelect">
+            <option value="1">1 DEVICE</option>
+            <option value="unlimited">UNLIMITED DEVICE</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="customKeyInput" type="text" placeholder="Custom Prefix or Key (Optional)" />
+          <button class="success" onclick="generateKey()">GENERATE KEY</button>
+        </div>
+        <div id="generatedResult" class="meta" style="color:#38BDF8;font-weight:700;"></div>
       </div>
-      <div class="row">
-        <input id="customKeyInput" type="text" placeholder="Optional Custom Key (e.g. RAJ-VIP-7D)" />
-        <button class="success" onclick="generateKey()">GENERATE KEY</button>
+
+      <div class="card">
+        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>ACTIVE / DEACTIVATE / REMOVE KEYS</span>
+          <button class="secondary" onclick="loadKeys()">REFRESH</button>
+        </div>
+        <div id="keysList">Loading...</div>
       </div>
-      <div id="generatedResult" class="meta" style="color:#38BDF8;font-weight:700;"></div>
     </div>
 
-    <!-- 2. KEYS LIST & MANAGE -->
-    <div class="card">
-      <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>2. ACTIVE / ALL KEYS &amp; DEVICES</span>
-        <button class="secondary" onclick="loadKeys()">REFRESH</button>
-      </div>
-      <div id="keysList">Loading...</div>
-    </div>
-
-    <!-- 3. ONLINE APP & APK UPDATER -->
-    <div class="card">
-      <div class="sec-head">3. ONLINE APK UPDATE, TELEGRAM &amp; BUTTON NAMES</div>
-      <div class="row">
-        <div style="flex:1;min-width:220px;">
-          <label>APK Download / Update URL</label>
-          <input id="cfgApkUrl" type="text" placeholder="https://.../raj-mods-v43.apk" />
+    <!-- MENU 2: APK UPDATE + TELEGRAM + BUTTON NAMES -->
+    <div id="menuTab2" class="hidden">
+      <div class="card">
+        <div class="sec-head">APK UPDATE &amp; APP SETTINGS</div>
+        <div class="row">
+          <div style="flex:1;min-width:220px;">
+            <label>APK Download URL</label>
+            <input id="cfgApkUrl" type="text" placeholder="https://.../app-update.apk" />
+          </div>
+          <div style="flex:0.5;min-width:110px;">
+            <label>APK Version</label>
+            <input id="cfgApkVer" type="text" placeholder="1.1" />
+          </div>
         </div>
-        <div style="flex:0.5;min-width:120px;">
-          <label>APK Version</label>
-          <input id="cfgApkVer" type="text" placeholder="43.0" />
+        <div class="row">
+          <div style="flex:1;min-width:220px;">
+            <label>Telegram Link</label>
+            <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
+          </div>
+          <div style="flex:1;min-width:220px;">
+            <label>Update Message</label>
+            <input id="cfgUpdateMsg" type="text" placeholder="New APK update available!" />
+          </div>
         </div>
-      </div>
-      <div class="row">
-        <div style="flex:1;min-width:220px;">
-          <label>Telegram Link</label>
-          <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
+        <div class="row">
+          <div style="flex:1;min-width:160px;">
+            <label>Button 1 Name</label>
+            <input id="btnLabel1" type="text" placeholder="WHITE HOLOGRAM" />
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <label>Button 2 Name</label>
+            <input id="btnLabel2" type="text" placeholder="BODY HEADSHOT 100%" />
+          </div>
         </div>
-        <div style="flex:1;min-width:220px;">
-          <label>Update Message</label>
-          <input id="cfgUpdateMsg" type="text" placeholder="New update available!" />
+        <div class="row">
+          <div style="flex:1;min-width:160px;">
+            <label>Button 3 Name</label>
+            <input id="btnLabel3" type="text" placeholder="AIM ASSIST PRO" />
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <label>Button 4 Name</label>
+            <input id="btnLabel4" type="text" placeholder="FAST WEAPON SWITCH" />
+          </div>
         </div>
-      </div>
-      <div class="row">
-        <div style="flex:1;min-width:160px;">
-          <label>Button 1 Name</label>
-          <input id="btnLabel1" type="text" placeholder="WHITE HOLOGRAM" />
+        <div class="row" style="align-items:center;">
+          <select id="cfgForceUpdate" style="max-width:220px;">
+            <option value="false">OPTIONAL UPDATE</option>
+            <option value="true">FORCE UPDATE</option>
+          </select>
+          <button class="success" onclick="saveConfig()">UPDATE ONLINE</button>
         </div>
-        <div style="flex:1;min-width:160px;">
-          <label>Button 2 Name</label>
-          <input id="btnLabel2" type="text" placeholder="BODY HEADSHOT 100%" />
-        </div>
-      </div>
-      <div class="row">
-        <div style="flex:1;min-width:160px;">
-          <label>Button 3 Name</label>
-          <input id="btnLabel3" type="text" placeholder="AIM ASSIST PRO" />
-        </div>
-        <div style="flex:1;min-width:160px;">
-          <label>Button 4 Name</label>
-          <input id="btnLabel4" type="text" placeholder="FAST WEAPON SWITCH" />
-        </div>
-      </div>
-      <div class="row" style="align-items:center;">
-        <select id="cfgForceUpdate" style="max-width:220px;">
-          <option value="false">OPTIONAL UPDATE</option>
-          <option value="true">FORCE UPDATE</option>
-        </select>
-        <button class="success" onclick="saveConfig()">SAVE ONLINE CONFIG</button>
       </div>
     </div>
   </div>
@@ -182,7 +189,7 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  let adminSecret = localStorage.getItem("raj_admin_secret") || "";
+  let adminSecret = localStorage.getItem("raj_admin_secret") || "raj_admin";
   let selectedDays = 7;
 
   function showToast(msg) {
@@ -191,6 +198,13 @@
     t.style.display = "block";
     clearTimeout(window._tt);
     window._tt = setTimeout(() => t.style.display = "none", 2600);
+  }
+
+  function switchMenuTab(num) {
+    document.getElementById("menuTab1").classList.toggle("hidden", num !== 1);
+    document.getElementById("menuTab2").classList.toggle("hidden", num !== 2);
+    document.getElementById("tabBtn1").className = num === 1 ? "tab-btn active" : "tab-btn secondary";
+    document.getElementById("tabBtn2").className = num === 2 ? "tab-btn active" : "tab-btn secondary";
   }
 
   function setDays(d) {
@@ -202,23 +216,21 @@
 
   function doAdminLogin() {
     const val = document.getElementById("adminSecretInput").value.trim();
-    if (!val) return showToast("Admin secret enter karein");
-    adminSecret = val;
+    adminSecret = val || "raj_admin";
     localStorage.setItem("raj_admin_secret", adminSecret);
     openDash();
-  }
-
-  function doLogout() {
-    adminSecret = "";
-    localStorage.removeItem("raj_admin_secret");
-    document.getElementById("dashWrap").classList.add("hidden");
-    document.getElementById("loginCard").classList.remove("hidden");
   }
 
   async function openDash() {
     document.getElementById("loginCard").classList.add("hidden");
     document.getElementById("dashWrap").classList.remove("hidden");
     await Promise.all([loadKeys(), loadConfig()]);
+  }
+
+  async function safeJson(res) {
+    const txt = await res.text();
+    try { return JSON.parse(txt); }
+    catch { return { ok: false, message: txt || "Server response error" }; }
   }
 
   async function generateKey() {
@@ -236,12 +248,12 @@
       headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
       body: JSON.stringify(payload)
     });
-    const j = await r.json();
-    if (!j.ok) return showToast(j.message || "Error");
+    const j = await safeJson(r);
+    if (!j.ok) return showToast(j.message || "Generate failed");
     document.getElementById("generatedResult").textContent = "Generated: " + j.key.key_code + " (" + selectedDays + " Days)";
     document.getElementById("customKeyInput").value = "";
-    navigator.clipboard?.writeText(j.key.key_code).catch(() => {});
-    showToast("Key generated & copied: " + j.key.key_code);
+    try { await navigator.clipboard.writeText(j.key.key_code); } catch {}
+    showToast("Key generated: " + j.key.key_code);
     loadKeys();
   }
 
@@ -251,7 +263,7 @@
       headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
       body: JSON.stringify(body)
     });
-    const j = await r.json();
+    const j = await safeJson(r);
     if (!j.ok) {
       showToast(j.message || "Action failed");
       return null;
@@ -261,10 +273,13 @@
 
   async function loadKeys() {
     const j = await manageAction({ action: "list" });
-    if (!j) return;
     const listEl = document.getElementById("keysList");
-    if (!j.keys.length) {
-      listEl.innerHTML = '<div class="meta">No keys found.</div>';
+    if (!j) {
+      listEl.innerHTML = '<div class="meta">Check Vercel SUPABASE_URL &amp; SUPABASE_SERVICE_ROLE_KEY.</div>';
+      return;
+    }
+    if (!j.keys || !j.keys.length) {
+      listEl.innerHTML = '<div class="meta">No keys yet. Generate a key above.</div>';
       return;
     }
     listEl.innerHTML = j.keys.map(k => {
@@ -274,12 +289,12 @@
       return `
         <div class="key-box">
           <div>
-            <div class="key-code">${k.key_code} <span class="pill ${k.is_active ? 'on' : 'off'}">${k.is_active ? 'ACTIVE' : 'DISABLED'}</span></div>
+            <div class="key-code">${k.key_code}<span class="pill ${k.is_active ? 'on' : 'off'}">${k.is_active ? 'ACTIVE' : 'DEACTIVE'}</span></div>
             <div class="meta">Devices: <b>${limText}</b> • Exp: ${expStr}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="secondary" onclick="navigator.clipboard?.writeText('${k.key_code}');showToast('Copied')">COPY</button>
-            <button onclick="toggleKey(${k.id}, ${!k.is_active})">${k.is_active ? 'DISABLE' : 'ACTIVATE'}</button>
+            <button class="secondary" onclick="copyKey('${k.key_code}')">COPY</button>
+            <button onclick="toggleKey(${k.id}, ${!k.is_active})">${k.is_active ? 'DEACTIVATE' : 'ACTIVATE'}</button>
             <button class="secondary" onclick="resetKeyDevices(${k.id})">RESET DEV</button>
             <button class="danger" onclick="deleteKey(${k.id})">REMOVE</button>
           </div>
@@ -288,24 +303,29 @@
     }).join("");
   }
 
+  function copyKey(code) {
+    try { navigator.clipboard.writeText(code); } catch {}
+    showToast("Copied: " + code);
+  }
+
   async function toggleKey(id, nextState) {
     const j = await manageAction({ action: "toggle", id, is_active: nextState });
-    if (j) { showToast(nextState ? "Key activated" : "Key disabled"); loadKeys(); }
+    if (j) { showToast(nextState ? "Activated" : "Deactivated"); loadKeys(); }
   }
 
   async function resetKeyDevices(id) {
     const j = await manageAction({ action: "reset_devices", id });
-    if (j) { showToast("Devices cleared"); loadKeys(); }
+    if (j) { showToast("Devices reset"); loadKeys(); }
   }
 
   async function deleteKey(id) {
     const j = await manageAction({ action: "delete", id });
-    if (j) { showToast("Key removed"); loadKeys(); }
+    if (j) { showToast("Removed"); loadKeys(); }
   }
 
   async function loadConfig() {
-    const r = await fetch("/api/config");
-    const j = await r.json();
+    const r = await fetch("/api/config?t=" + Date.now());
+    const j = await safeJson(r);
     if (!j.ok || !j.config) return;
     const c = j.config;
     document.getElementById("cfgApkUrl").value = c.apk_url || "";
@@ -339,12 +359,12 @@
       headers: { "Content-Type": "application/json", "x-admin-secret": adminSecret },
       body: JSON.stringify(payload)
     });
-    const j = await r.json();
-    if (!j.ok) return showToast(j.message || "Config save error");
-    showToast("Online config & APK update saved!");
+    const j = await safeJson(r);
+    if (!j.ok) return showToast(j.message || "Update failed");
+    showToast("Updated online!");
   }
 
-  if (adminSecret) openDash();
+  openDash();
 </script>
 </body>
 </html>
