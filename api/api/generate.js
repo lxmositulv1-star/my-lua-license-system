@@ -1,12 +1,12 @@
 const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
+function getSupabase() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
 
 function makeRandomKey() {
   const part = crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -24,20 +24,20 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const authHeader = req.headers["x-admin-secret"] || "";
-    if (!ADMIN_SECRET || authHeader !== ADMIN_SECRET) {
-      return res.status(401).json({ ok: false, message: "Unauthorized" });
+    const supabase = getSupabase();
+    if (!supabase) {
+      return res.status(500).json({ ok: false, message: "Supabase env variables missing" });
     }
 
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    const allowedDays = [7, 15, 30];
-    const days = Number(body.days || 7);
-    if (!allowedDays.includes(days) && (!Number.isFinite(days) || days <= 0 || days > 3650)) {
-      return res.status(400).json({ ok: false, message: "Invalid days (use 7, 15, 30)" });
-    }
-
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const days = Math.max(1, Math.min(3650, Number(body.days || 7)));
     const deviceLimit = body.unlimited_devices ? 999999 : Math.max(1, Number(body.device_limit || 1));
-    const keyCode = (body.key_code || makeRandomKey()).trim().toUpperCase();
+
+    let rawCustom = String(body.key_code || "").trim().toUpperCase().replace(/\s+/g, "-");
+    if (rawCustom && rawCustom.length < 4) {
+      rawCustom = `${rawCustom}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+    }
+    const keyCode = rawCustom || makeRandomKey();
     const expiresAt = new Date(Date.now() + days * 86400 * 1000).toISOString();
 
     const { data, error } = await supabase
@@ -58,6 +58,6 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({ ok: true, key: data });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "Server error" });
+    return res.status(500).json({ ok: false, message: err.message || "Server error" });
   }
 };
