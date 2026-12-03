@@ -18,6 +18,10 @@ function signToken(payloadObj) {
 }
 
 module.exports = async (req, res) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, message: "Method not allowed" });
   }
@@ -27,41 +31,52 @@ module.exports = async (req, res) => {
     const rawKey = (body.key || "").trim().toUpperCase();
     const deviceId = (body.device_id || "").trim();
 
-    if (!rawKey) {
-      return res.status(400).json({ ok: false, message: "Key required" });
-    }
-    if (!deviceId) {
-      return res.status(400).json({ ok: false, message: "Device ID required" });
-    }
+    if (!rawKey) return res.status(400).json({ ok: false, message: "Key required" });
+    if (!deviceId) return res.status(400).json({ ok: false, message: "Device ID required" });
+
+    const { data: cfgRow } = await supabase
+      .from("app_config")
+      .select("*")
+      .eq("id", 1)
+      .maybeSingle();
 
     const { data: row, error } = await supabase
       .from("license_keys")
-      .select("id, key_code, expires_at, device_id, is_active")
+      .select("*")
       .eq("key_code", rawKey)
       .maybeSingle();
 
     if (error || !row) {
-      return res.status(401).json({ ok: false, message: "Invalid license key" });
+      return res.status(401).json({ ok: false, message: "Invalid online license key" });
     }
-
     if (!row.is_active) {
-      return res.status(403).json({ ok: false, message: "Key is disabled" });
+      return res.status(403).json({ ok: false, message: "Key is disabled by admin" });
     }
 
     const nowMs = Date.now();
     const expMs = new Date(row.expires_at).getTime();
     if (!expMs || expMs <= nowMs) {
-      return res.status(403).json({ ok: false, message: "Key expired" });
+      return res.status(403).json({ ok: false, message: "License key expired" });
     }
 
-    if (row.device_id && row.device_id !== deviceId) {
-      return res.status(403).json({ ok: false, message: "Key bound to another device" });
-    }
+    const devices = Array.isArray(row.bound_devices) ? row.bound_devices.map(String) : [];
+    const limit = Number(row.device_limit || 1);
+    const isUnlimited = limit >= 999999;
 
-    if (!row.device_id) {
+    if (!devices.includes(deviceId)) {
+      if (!isUnlimited && devices.length >= limit) {
+        return res.status(403).json({
+          ok: false,
+          message: `Device limit (${limit}) reached for this key`
+        });
+      }
+      devices.push(deviceId);
       await supabase
         .from("license_keys")
-        .update({ device_id: deviceId })
+        .update({
+          bound_devices: devices,
+          device_id: row.device_id || deviceId
+        })
         .eq("id", row.id);
     }
 
@@ -79,7 +94,10 @@ module.exports = async (req, res) => {
       key_code: row.key_code,
       expires_at: row.expires_at,
       remaining_seconds: remainingSeconds,
+      device_limit: limit,
+      bound_devices: devices,
       session_token: sessionToken,
+      config: cfgRow || {}
     });
   } catch (err) {
     return res.status(500).json({ ok: false, message: "Server error" });
