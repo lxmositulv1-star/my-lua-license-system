@@ -177,7 +177,7 @@
     }
 
     textarea {
-      min-height: 88px;
+      min-height: 98px;
       resize: vertical;
       line-height: 1.45;
     }
@@ -410,39 +410,28 @@
     <div id="tab2Panel" class="hidden">
       <div class="panel-box">
         <div class="panel-head">
-          <span>UPDATE SYSTEM (LOCKED UNTIL UPDATED)</span>
-          <span class="badge badge-active">MANDATORY UPDATE</span>
+          <span>FF MAX UPDATE CONTROL</span>
+          <span id="updateStatusBadge" class="badge badge-inactive">DEACTIVE</span>
         </div>
         <div class="panel-sub">
-          Jab version change hoga, user panel par directly <b>UPDATE</b> option aayega aur jab tak user update link se download/update nahi karega tab tak screen hategi nahi aur login nahi hoga.
+          Yahan se sirf APK update link aur update message set karein. Jab <b>ACTIVATE UPDATE</b> dabayenge toh user panel ke bilkul centre mein warning aayegi aur jab tak aap <b>DEACTIVATE UPDATE</b> ya <b>REMOVE UPDATE</b> nahi karenge tab tak lock band nahi hoga.
         </div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="cfgApkVer">UPDATE VERSION (e.g. 1.1)</label>
-            <input id="cfgApkVer" type="text" value="1.1" placeholder="1.1" />
-          </div>
-          <div>
-            <label class="field-label" for="cfgApkUrl">UPDATE APK DOWNLOAD LINK</label>
-            <input id="cfgApkUrl" type="text" placeholder="https://example.com/raj-mods-v1.1.apk" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="cfgTgUrl">TELEGRAM / BUY LINK</label>
-            <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
-          </div>
-          <div>
-            <label class="field-label" for="cfgBannerText">LIVE FLOATING BANNER TEXT</label>
-            <input id="cfgBannerText" type="text" value="RAJ MODS V42 LIVE • SERVER ACTIVE" placeholder="RAJ MODS V42 LIVE • SERVER ACTIVE" />
-          </div>
-        </div>
+
         <div style="margin-bottom:10px;">
-          <label class="field-label" for="cfgUpdateMsg">HOW TO UPDATE &amp; WHAT'S NEW DESCRIPTION (AUTO-FILLED)</label>
-          <textarea id="cfgUpdateMsg" onblur="ensureDefaultUpdateDescription()">How to update version 1.1:
-A new version is ready with faster performance, bug fixes, and improved stability. Tap UPDATE below to open the download link and install the latest APK. Login stays locked until updated.</textarea>
+          <label class="field-label" for="cfgApkUrl">UPDATE APK LINK</label>
+          <input id="cfgApkUrl" type="text" placeholder="https://example.com/ff-max-panel-update.apk" />
         </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="cfgUpdateMsg">UPDATE MESSAGE (PRE-FILLED)</label>
+          <textarea id="cfgUpdateMsg" onblur="ensureDefaultUpdateMessage()">⚠️ FF MAX PANEL SECURITY &amp; STABILITY UPDATE ⚠️
+Naya FF MAX panel update available hai! Smooth aim &amp; anti-detection stability ke liye turant UPDATE par tap karke naya APK download/update karein. Jab tak update complete nahi hoga tab tak login locked rahega.</textarea>
+        </div>
+
         <div class="actions">
-          <button class="btn-green" type="button" onclick="saveAppConfig()">SAVE &amp; PUSH UPDATE</button>
+          <button class="btn-green" type="button" onclick="setUpdateState('activate')">ACTIVATE UPDATE</button>
+          <button class="btn-red" type="button" onclick="setUpdateState('deactivate')">DEACTIVATE UPDATE</button>
+          <button class="btn-dark" type="button" onclick="setUpdateState('remove')">REMOVE UPDATE</button>
         </div>
       </div>
     </div>
@@ -488,11 +477,12 @@ A new version is ready with faster performance, bug fixes, and improved stabilit
   const DB_BASE = "https://mositul-islam-default-rtdb.firebaseio.com";
   const KEYS_URL = `${DB_BASE}/keys`;
   const APP_CFG_URL = `${DB_BASE}/app_config.json`;
-  const BROADCAST_URL = `${DB_BASE}/user_broadcast.json`;
   const MODS_URL = `${DB_BASE}/mods`;
   const UNLIMITED_DEVICES = 999999;
-  const DEFAULT_UPDATE_DESC =
-    "How to update version 1.1:\nA new version is ready with faster performance, bug fixes, and improved stability. Tap UPDATE below to open the download link and install the latest APK. Login stays locked until updated.";
+
+  const DEFAULT_UPDATE_MSG =
+    "⚠️ FF MAX PANEL SECURITY & STABILITY UPDATE ⚠️\n" +
+    "Naya FF MAX panel update available hai! Smooth aim & anti-detection stability ke liye turant UPDATE par tap karke naya APK download/update karein. Jab tak update complete nahi hoga tab tak login locked rahega.";
 
   let selectedDays = 7;
   let cachedKeys = {};
@@ -516,10 +506,25 @@ A new version is ready with faster performance, bug fixes, and improved stabilit
     showToast("Success: Copied " + str);
   }
 
-  function ensureDefaultUpdateDescription() {
+  function ensureDefaultUpdateMessage() {
     const el = document.getElementById("cfgUpdateMsg");
     if (el && !el.value.trim()) {
-      el.value = DEFAULT_UPDATE_DESC;
+      el.value = DEFAULT_UPDATE_MSG;
+    }
+  }
+
+  function updateBadgeUI(active, removed) {
+    const badge = document.getElementById("updateStatusBadge");
+    if (!badge) return;
+    if (removed) {
+      badge.textContent = "REMOVED";
+      badge.className = "badge badge-inactive";
+    } else if (active) {
+      badge.textContent = "ACTIVE";
+      badge.className = "badge badge-active";
+    } else {
+      badge.textContent = "DEACTIVE";
+      badge.className = "badge badge-inactive";
     }
   }
 
@@ -531,7 +536,7 @@ A new version is ready with faster performance, bug fixes, and improved stabilit
     }
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("mainAdminBox").classList.remove("hidden");
-    ensureDefaultUpdateDescription();
+    ensureDefaultUpdateMessage();
     regenPreviewKey();
     refreshAll(true);
   }
@@ -741,41 +746,59 @@ A new version is ready with faster performance, bug fixes, and improved stabilit
     }).join("");
   }
 
-  async function saveAppConfig() {
-    ensureDefaultUpdateDescription();
-    const apkVer = (document.getElementById("cfgApkVer").value || "1.1").trim();
+  async function setUpdateState(action) {
+    ensureDefaultUpdateMessage();
     const apkUrl = (document.getElementById("cfgApkUrl").value || "").trim();
-    const tgUrl = (document.getElementById("cfgTgUrl").value || "").trim();
-    const updateMsg = (document.getElementById("cfgUpdateMsg").value || DEFAULT_UPDATE_DESC).trim();
-    const bannerText = (document.getElementById("cfgBannerText").value || "RAJ MODS V42 LIVE").trim();
+    const updateMsg = (document.getElementById("cfgUpdateMsg").value || DEFAULT_UPDATE_MSG).trim();
 
-    const mergedCfg = {
-      ...(cachedConfig || {}),
-      apk_version: apkVer,
-      apk_url: apkUrl,
-      telegram_url: tgUrl,
-      update_message: updateMsg,
-      force_update: true,
+    if (action === "activate" && !apkUrl) {
+      showToast("Error: Pehle Update APK Link daalein!");
+      return;
+    }
+
+    let isActive = false;
+    let isRemoved = false;
+    let msgToast = "";
+
+    if (action === "activate") {
+      isActive = true;
+      isRemoved = false;
+      msgToast = "Success: Update Activated!";
+    } else if (action === "deactivate") {
+      isActive = false;
+      isRemoved = false;
+      msgToast = "Success: Update Deactivated!";
+    } else {
+      isActive = false;
+      isRemoved = true;
+      msgToast = "Success: Update Removed!";
+    }
+
+    const patchPayload = {
+      update_active: isActive,
+      update_removed: isRemoved,
+      force_update: isActive,
+      apk_url: isRemoved ? "" : apkUrl,
+      update_message: isRemoved ? DEFAULT_UPDATE_MSG : updateMsg,
       updatedAt: Date.now()
     };
 
     try {
-      await Promise.all([
-        fetch(APP_CFG_URL, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(mergedCfg)
-        }),
-        fetch(BROADCAST_URL, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: bannerText, updatedAt: Date.now() })
-        })
-      ]);
-      cachedConfig = mergedCfg;
-      showToast("Success: Update Pushed to Firebase!");
+      const res = await fetch(APP_CFG_URL, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patchPayload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cachedConfig = { ...(cachedConfig || {}), ...patchPayload };
+      if (isRemoved) {
+        document.getElementById("cfgApkUrl").value = "";
+        document.getElementById("cfgUpdateMsg").value = DEFAULT_UPDATE_MSG;
+      }
+      updateBadgeUI(isActive, isRemoved);
+      showToast(msgToast);
     } catch (e) {
-      showToast("Error: Update Failed!");
+      showToast("Error: Update Action Failed!");
     }
   }
 
@@ -833,56 +856,49 @@ A new version is ready with faster performance, bug fixes, and improved stabilit
     }
   }
 
-  function fillInputsFromFirebase(cfg, broadcast) {
-    if (cfg && typeof cfg === "object") {
-      cachedConfig = cfg;
-      const vEl = document.getElementById("cfgApkVer");
-      const uEl = document.getElementById("cfgApkUrl");
-      const tEl = document.getElementById("cfgTgUrl");
-      const mEl = document.getElementById("cfgUpdateMsg");
+  function fillInputsFromFirebase(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    cachedConfig = cfg;
 
-      if (vEl && document.activeElement !== vEl && cfg.apk_version) vEl.value = cfg.apk_version;
-      if (uEl && document.activeElement !== uEl && cfg.apk_url) uEl.value = cfg.apk_url;
-      if (tEl && document.activeElement !== tEl && cfg.telegram_url) tEl.value = cfg.telegram_url;
-      if (mEl && document.activeElement !== mEl) {
-        mEl.value = (cfg.update_message && String(cfg.update_message).trim()) ? cfg.update_message : DEFAULT_UPDATE_DESC;
-      }
+    const active = Boolean(cfg.update_active);
+    const removed = Boolean(cfg.update_removed);
+    updateBadgeUI(active, removed);
 
-      const lbl = cfg.button_labels || {};
-      const l1 = document.getElementById("lblWhiteHolo");
-      const l2 = document.getElementById("lblBodyHs");
-      const l3 = document.getElementById("lblAimAssist");
-      const l4 = document.getElementById("lblFastSwitch");
+    const uEl = document.getElementById("cfgApkUrl");
+    const mEl = document.getElementById("cfgUpdateMsg");
 
-      if (l1 && document.activeElement !== l1) l1.value = lbl.white_hologram || "WHITE HOLOGRAM";
-      if (l2 && document.activeElement !== l2) l2.value = lbl.body_headshot || "BODY HEADSHOT 100%";
-      if (l3 && document.activeElement !== l3) l3.value = lbl.aim_assist || "AIM ASSIST PRO";
-      if (l4 && document.activeElement !== l4) l4.value = lbl.fast_switch || "FAST WEAPON SWITCH";
+    if (uEl && document.activeElement !== uEl) {
+      uEl.value = removed ? "" : (cfg.apk_url || "");
+    }
+    if (mEl && document.activeElement !== mEl) {
+      mEl.value = (cfg.update_message && String(cfg.update_message).trim()) ? cfg.update_message : DEFAULT_UPDATE_MSG;
     }
 
-    if (broadcast && typeof broadcast === "object") {
-      const bEl = document.getElementById("cfgBannerText");
-      if (bEl && document.activeElement !== bEl && broadcast.message) {
-        bEl.value = broadcast.message;
-      }
-    }
+    const lbl = cfg.button_labels || {};
+    const l1 = document.getElementById("lblWhiteHolo");
+    const l2 = document.getElementById("lblBodyHs");
+    const l3 = document.getElementById("lblAimAssist");
+    const l4 = document.getElementById("lblFastSwitch");
+
+    if (l1 && document.activeElement !== l1) l1.value = lbl.white_hologram || "WHITE HOLOGRAM";
+    if (l2 && document.activeElement !== l2) l2.value = lbl.body_headshot || "BODY HEADSHOT 100%";
+    if (l3 && document.activeElement !== l3) l3.value = lbl.aim_assist || "AIM ASSIST PRO";
+    if (l4 && document.activeElement !== l4) l4.value = lbl.fast_switch || "FAST WEAPON SWITCH";
   }
 
   async function refreshAll(showMsg) {
     try {
-      const [kRes, cRes, bRes] = await Promise.all([
+      const [kRes, cRes] = await Promise.all([
         fetch(`${KEYS_URL}.json?t=${Date.now()}`),
-        fetch(`${APP_CFG_URL}?t=${Date.now()}`),
-        fetch(`${BROADCAST_URL}?t=${Date.now()}`)
+        fetch(`${APP_CFG_URL}?t=${Date.now()}`)
       ]);
-      const [kJson, cJson, bJson] = await Promise.all([
+      const [kJson, cJson] = await Promise.all([
         kRes.json(),
-        cRes.json(),
-        bRes.json()
+        cRes.json()
       ]);
 
       cachedKeys = (kJson && typeof kJson === "object") ? kJson : {};
-      fillInputsFromFirebase(cJson, bJson);
+      fillInputsFromFirebase(cJson);
       await cleanupExpiredKeys(Date.now());
       renderKeys();
       if (showMsg) showToast("Success: Synced with Firebase!");
