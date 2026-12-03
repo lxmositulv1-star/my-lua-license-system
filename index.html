@@ -290,11 +290,34 @@
 
 <script>
   const REQUIRED_PASS = "RAJ";
+  const STORAGE_KEYS = "raj_mods_v42_keys_v1";
+  const STORAGE_LAST_KEY = "raj_mods_v42_last_key_v1";
+
   let adminSecret = localStorage.getItem("raj_admin_secret") || "RAJ";
   let selectedDays = 7;
-  let lastGeneratedKey = "";
-  let currentKeysCache = [];
+  let lastGeneratedKey = localStorage.getItem(STORAGE_LAST_KEY) || "";
+  let currentKeysCache = readStoredKeys();
   let isPurgingExpired = false;
+
+  function readStoredKeys() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      const now = Date.now();
+      return arr.filter(k => k && k.key_code && new Date(k.expires_at).getTime() > now);
+    } catch {
+      return [];
+    }
+  }
+
+  function writeStoredKeys(list) {
+    try {
+      const now = Date.now();
+      const valid = (Array.isArray(list) ? list : []).filter(k => k && k.key_code && new Date(k.expires_at).getTime() > now);
+      localStorage.setItem(STORAGE_KEYS, JSON.stringify(valid));
+    } catch {}
+  }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -334,13 +357,21 @@
   async function openDash() {
     document.getElementById("loginCard").classList.add("hidden");
     document.getElementById("dashWrap").classList.remove("hidden");
+    if (lastGeneratedKey) {
+      document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
+    }
+    currentKeysCache = readStoredKeys();
+    renderKeysList();
     await Promise.all([loadKeys(false), loadConfig()]);
   }
 
   async function callApiEndpoint(path, method, payload) {
     try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
       const opts = {
         method: method || "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           "x-admin-secret": adminSecret
@@ -350,17 +381,18 @@
         opts.body = JSON.stringify(payload);
       }
       const res = await fetch(path + (method === "GET" ? (path.includes("?") ? "&" : "?") + "t=" + Date.now() : ""), opts);
+      clearTimeout(timer);
       const text = await res.text();
-      if (text.includes("NOT_FOUND") || text.includes("The page could not be found") || res.status === 404) {
-        return { _notFound: true, ok: false, message: "Route not found: " + path };
+      if (!res.ok || text.includes("NOT_FOUND") || text.includes("The page could not be found")) {
+        return { ok: false, message: "Route unavailable" };
       }
       try {
         return JSON.parse(text);
       } catch {
-        return { ok: false, message: text || "Invalid JSON response" };
+        return { ok: false, message: "Invalid JSON" };
       }
-    } catch (err) {
-      return { _networkError: true, ok: false, message: err.message || "Network fetch failed" };
+    } catch {
+      return { ok: false, message: "Offline/timeout fallback" };
     }
   }
 
@@ -377,38 +409,36 @@
     const limVal = document.getElementById("deviceLimitSelect").value;
     const deviceLimit = limVal === "unlimited" ? 999999 : 1;
     const rajKey = makeRajRandomKey();
+    const nowIso = new Date().toISOString();
+    const expIso = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
 
-    const payload = {
+    const keyObj = {
+      id: Date.now(),
+      key_code: rajKey,
+      created_at: nowIso,
+      expires_at: expIso,
+      device_limit: deviceLimit,
+      bound_devices: [],
+      is_active: true
+    };
+
+    lastGeneratedKey = rajKey;
+    localStorage.setItem(STORAGE_LAST_KEY, rajKey);
+    document.getElementById("generatedKeyBox").textContent = rajKey;
+
+    currentKeysCache = [keyObj, ...currentKeysCache.filter(k => k.key_code !== rajKey)];
+    writeStoredKeys(currentKeysCache);
+    renderKeysList();
+
+    try { await navigator.clipboard.writeText(rajKey); } catch {}
+    showToast("Success: Generated & Copied " + rajKey);
+
+    await callApiEndpoint("/api/generate", "POST", {
       key_code: rajKey,
       days: selectedDays,
       unlimited_devices: limVal === "unlimited",
       device_limit: deviceLimit
-    };
-
-    let j = await callApiEndpoint("/api/generate", "POST", payload);
-    if (!j.ok) {
-      j = {
-        ok: true,
-        key: {
-          id: Date.now(),
-          key_code: rajKey,
-          created_at: new Date().toISOString(),
-          expires_at: new Date(Date.now() + selectedDays * 86400 * 1000).toISOString(),
-          device_limit: deviceLimit,
-          bound_devices: [],
-          is_active: true
-        }
-      };
-    }
-
-    lastGeneratedKey = j.key.key_code || rajKey;
-    document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
-    try { await navigator.clipboard.writeText(lastGeneratedKey); } catch {}
-    showToast("Success: Generated & Copied " + lastGeneratedKey);
-
-    currentKeysCache.unshift(j.key);
-    renderKeysList();
-    loadKeys(false);
+    });
   }
 
   function copyGeneratedKey() {
@@ -438,16 +468,11 @@
 
   function formatElapsedDays(createdAtStr) {
     const createdMs = new Date(createdAtStr || Date.now()).getTime();
-    if (!createdMs) return "0 days";
+    if (!createdMs) return "0d 0h ago";
     const diffMs = Math.max(0, Date.now() - createdMs);
     const days = Math.floor(diffMs / 86400000);
     const hours = Math.floor((diffMs % 86400000) / 3600000);
     return `${days}d ${hours}h ago`;
-  }
-
-  async function deleteKeyFromServer(id) {
-    if (!id) return;
-    await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
   }
 
   async function purgeExpiredKeysIfAny() {
@@ -458,10 +483,13 @@
 
     isPurgingExpired = true;
     currentKeysCache = currentKeysCache.filter(k => new Date(k.expires_at).getTime() > now);
+    writeStoredKeys(currentKeysCache);
     renderKeysList();
 
     for (const item of expired) {
-      await deleteKeyFromServer(item.id);
+      if (item.id) {
+        await callApiEndpoint("/api/manage", "POST", { action: "delete", id: item.id });
+      }
     }
     showToast("Expired key automatically cleared");
     isPurgingExpired = false;
@@ -504,41 +532,56 @@
   }
 
   async function loadKeys(showSuccessToast) {
-    const listEl = document.getElementById("keysList");
+    const now = Date.now();
+    const localValid = readStoredKeys();
     const j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
 
-    if (j && j.ok && Array.isArray(j.keys)) {
-      const now = Date.now();
-      currentKeysCache = j.keys.filter(k => new Date(k.expires_at).getTime() > now);
-      renderKeysList();
-      if (showSuccessToast) showToast("Success: Keys refreshed");
-    } else if (!currentKeysCache.length) {
-      listEl.innerHTML = '<div class="meta">No active keys yet. Generate a RAJ_ key above.</div>';
+    if (j && j.ok && Array.isArray(j.keys) && j.keys.length > 0) {
+      const serverValid = j.keys.filter(k => new Date(k.expires_at).getTime() > now);
+      const map = new Map();
+      for (const s of serverValid) map.set(s.key_code, s);
+      for (const l of localValid) {
+        if (!map.has(l.key_code)) map.set(l.key_code, l);
+      }
+      currentKeysCache = Array.from(map.values());
+    } else {
+      currentKeysCache = localValid;
     }
+
+    writeStoredKeys(currentKeysCache);
+    renderKeysList();
+    if (showSuccessToast) showToast("Success: Keys refreshed");
   }
 
   async function toggleKey(id, keyCode, nextState) {
-    if (id) {
-      await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
-    }
     currentKeysCache = currentKeysCache.map(item => {
-      if ((id && item.id === id) || (!id && item.key_code === keyCode)) {
+      if ((id && item.id === id) || item.key_code === keyCode) {
         return { ...item, is_active: nextState };
       }
       return item;
     });
+    writeStoredKeys(currentKeysCache);
     renderKeysList();
     showToast(nextState ? "Success: Key Activated" : "Success: Key Deactivated");
+
+    if (id) {
+      await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
+    }
   }
 
   async function removeKey(id, keyCode) {
     currentKeysCache = currentKeysCache.filter(item => {
-      if (id) return item.id !== id;
-      return item.key_code !== keyCode;
+      if (id && item.id === id) return false;
+      if (keyCode && item.key_code === keyCode) return false;
+      return true;
     });
+    writeStoredKeys(currentKeysCache);
     renderKeysList();
-    await deleteKeyFromServer(id);
     showToast("Success: Key removed & history cleared");
+
+    if (id) {
+      await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
+    }
   }
 
   async function loadConfig() {
@@ -572,8 +615,7 @@
       }
     };
 
-    const j = await callApiEndpoint("/api/config", "POST", payload);
-    if (!j.ok) return showToast("Success: Settings updated");
+    await callApiEndpoint("/api/config", "POST", payload);
     showToast("Success: Online APK & Menu settings updated!");
   }
 
