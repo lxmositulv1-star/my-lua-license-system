@@ -163,6 +163,7 @@
 
     input[type="text"],
     input[type="password"],
+    textarea,
     select {
       width: 100%;
       background: var(--surface-2);
@@ -175,7 +176,14 @@
       outline: none;
     }
 
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
     input:focus,
+    textarea:focus,
     select:focus {
       border-color: var(--cyan);
     }
@@ -361,7 +369,7 @@
 
     <div class="tabs-bar">
       <button id="tab1Btn" class="tab-btn active" type="button" onclick="switchTab(1)">1 • KEYS &amp; ACCESS</button>
-      <button id="tab2Btn" class="tab-btn" type="button" onclick="switchTab(2)">2 • APP UPDATE</button>
+      <button id="tab2Btn" class="tab-btn" type="button" onclick="switchTab(2)">2 • UPDATE</button>
       <button id="tab3Btn" class="tab-btn" type="button" onclick="switchTab(3)">3 • BUTTON NAMES</button>
     </div>
 
@@ -369,7 +377,6 @@
       <div class="panel-box">
         <div class="panel-head">GENERATE NEW KEY (RAJ_XXXX)</div>
         <div class="preset-row">
-          <button id="p1" class="preset-btn" type="button" onclick="selectDays(1)">1 DAY</button>
           <button id="p7" class="preset-btn active" type="button" onclick="selectDays(7)">7 DAYS</button>
           <button id="p15" class="preset-btn" type="button" onclick="selectDays(15)">15 DAYS</button>
           <button id="p30" class="preset-btn" type="button" onclick="selectDays(30)">30 DAYS</button>
@@ -402,39 +409,37 @@
 
     <div id="tab2Panel" class="hidden">
       <div class="panel-box">
-        <div class="panel-head">APP UPDATE, BANNER &amp; LINKS (PUSH TO FIREBASE)</div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="cfgApkVer">NEW APK VERSION</label>
-            <input id="cfgApkVer" type="text" placeholder="1.1" />
-          </div>
-          <div>
-            <label class="field-label" for="cfgForceUpdate">UPDATE MODE</label>
-            <select id="cfgForceUpdate">
-              <option value="false">OPTIONAL UPDATE</option>
-              <option value="true">FORCE UPDATE</option>
-            </select>
-          </div>
+        <div class="panel-head">
+          <span>UPDATE SYSTEM (LOCKED UNTIL UPDATED)</span>
+          <span class="badge badge-active">MANDATORY UPDATE</span>
+        </div>
+        <div class="panel-sub">
+          Jab version change hoga, user panel par directly <b>UPDATE</b> option aayega aur jab tak user update link se download/update nahi karega tab tak screen hategi nahi aur login nahi hoga.
         </div>
         <div class="grid-2">
           <div>
-            <label class="field-label" for="cfgApkUrl">APK DOWNLOAD URL</label>
-            <input id="cfgApkUrl" type="text" placeholder="https://example.com/update.apk" />
+            <label class="field-label" for="cfgApkVer">UPDATE VERSION (e.g. 1.1)</label>
+            <input id="cfgApkVer" type="text" value="1.1" placeholder="1.1" />
           </div>
+          <div>
+            <label class="field-label" for="cfgApkUrl">UPDATE APK DOWNLOAD LINK</label>
+            <input id="cfgApkUrl" type="text" placeholder="https://example.com/raj-mods-v1.1.apk" />
+          </div>
+        </div>
+        <div class="grid-2">
           <div>
             <label class="field-label" for="cfgTgUrl">TELEGRAM / BUY LINK</label>
             <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
           </div>
-        </div>
-        <div class="grid-2">
           <div>
             <label class="field-label" for="cfgBannerText">LIVE FLOATING BANNER TEXT</label>
-            <input id="cfgBannerText" type="text" placeholder="RAJ MODS V42 LIVE • SERVER ACTIVE" />
+            <input id="cfgBannerText" type="text" value="RAJ MODS V42 LIVE • SERVER ACTIVE" placeholder="RAJ MODS V42 LIVE • SERVER ACTIVE" />
           </div>
-          <div>
-            <label class="field-label" for="cfgUpdateMsg">UPDATE DIALOG MESSAGE</label>
-            <input id="cfgUpdateMsg" type="text" placeholder="New APK update available! Download now." />
-          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="cfgUpdateMsg">HOW TO UPDATE &amp; WHAT'S NEW DESCRIPTION (AUTO-FILLED)</label>
+          <textarea id="cfgUpdateMsg" onblur="ensureDefaultUpdateDescription()">How to update version 1.1:
+A new version is ready with faster performance, bug fixes, and improved stability. Tap UPDATE below to open the download link and install the latest APK. Login stays locked until updated.</textarea>
         </div>
         <div class="actions">
           <button class="btn-green" type="button" onclick="saveAppConfig()">SAVE &amp; PUSH UPDATE</button>
@@ -486,6 +491,8 @@
   const BROADCAST_URL = `${DB_BASE}/user_broadcast.json`;
   const MODS_URL = `${DB_BASE}/mods`;
   const UNLIMITED_DEVICES = 999999;
+  const DEFAULT_UPDATE_DESC =
+    "How to update version 1.1:\nA new version is ready with faster performance, bug fixes, and improved stability. Tap UPDATE below to open the download link and install the latest APK. Login stays locked until updated.";
 
   let selectedDays = 7;
   let cachedKeys = {};
@@ -494,29 +501,37 @@
 
   function showToast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = String(msg || "Done");
+    t.textContent = String(msg || "Success");
     t.style.display = "block";
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2300);
   }
 
   function copyText(val) {
     const str = String(val || "").trim();
     if (!str) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(str).then(() => showToast("Copied: " + str)).catch(() => {});
+      navigator.clipboard.writeText(str).then(() => showToast("Success: Copied " + str)).catch(() => {});
     }
-    showToast("Copied: " + str);
+    showToast("Success: Copied " + str);
+  }
+
+  function ensureDefaultUpdateDescription() {
+    const el = document.getElementById("cfgUpdateMsg");
+    if (el && !el.value.trim()) {
+      el.value = DEFAULT_UPDATE_DESC;
+    }
   }
 
   function loginAdmin() {
     const pass = (document.getElementById("adminPassInput").value || "").trim().toUpperCase();
     if (pass !== ADMIN_PASS) {
-      showToast("Wrong Password! Enter RAJ");
+      showToast("Error: Wrong Password! Enter RAJ");
       return;
     }
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("mainAdminBox").classList.remove("hidden");
+    ensureDefaultUpdateDescription();
     regenPreviewKey();
     refreshAll(true);
   }
@@ -530,10 +545,10 @@
 
   function selectDays(d) {
     selectedDays = d;
-    [1, 7, 15, 30].forEach((n) => {
+    [7, 15, 30].forEach((n) => {
       document.getElementById(`p${n}`).classList.toggle("active", n === d);
     });
-    showToast("Selected " + d + " DAYS");
+    showToast("Success: Selected " + d + " DAYS");
   }
 
   function randomRajKey() {
@@ -598,11 +613,11 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       cachedKeys[keyCode] = payload;
       copyText(keyCode);
-      showToast("Key Created & Saved: " + keyCode);
+      showToast("Success: Key Generated & Saved (" + keyCode + ")");
       regenPreviewKey();
       renderKeys();
     } catch (e) {
-      showToast("Save Error: " + e.message);
+      showToast("Error: Key Save Failed (" + e.message + ")");
     }
   }
 
@@ -616,10 +631,10 @@
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       if (cachedKeys[keyCode]) cachedKeys[keyCode].status = nextStatus;
-      showToast(keyCode + " -> " + nextStatus.toUpperCase());
+      showToast(nextStatus === "active" ? "Success: Key Activated (" + keyCode + ")" : "Success: Key Deactivated (" + keyCode + ")");
       renderKeys();
     } catch (e) {
-      showToast("Status Update Failed!");
+      showToast("Error: Status Update Failed!");
     }
   }
 
@@ -631,10 +646,10 @@
         body: JSON.stringify({ devices: {} })
       });
       if (cachedKeys[keyCode]) cachedKeys[keyCode].devices = {};
-      showToast("Device Reset: " + keyCode);
+      showToast("Success: Device Reset (" + keyCode + ")");
       renderKeys();
     } catch (e) {
-      showToast("Reset Failed!");
+      showToast("Error: Reset Failed!");
     }
   }
 
@@ -649,7 +664,7 @@
       });
       if (cachedKeys[code]) cachedKeys[code].devices = {};
     }
-    showToast("All Key Devices Reset!");
+    showToast("Success: All Key Devices Reset!");
     renderKeys();
   }
 
@@ -659,10 +674,10 @@
         method: "DELETE"
       });
       delete cachedKeys[keyCode];
-      showToast("Removed Key: " + keyCode);
+      showToast("Success: Key Removed (" + keyCode + ")");
       renderKeys();
     } catch (e) {
-      showToast("Remove Failed!");
+      showToast("Error: Remove Failed!");
     }
   }
 
@@ -727,12 +742,12 @@
   }
 
   async function saveAppConfig() {
-    const apkVer = (document.getElementById("cfgApkVer").value || "1.0").trim();
+    ensureDefaultUpdateDescription();
+    const apkVer = (document.getElementById("cfgApkVer").value || "1.1").trim();
     const apkUrl = (document.getElementById("cfgApkUrl").value || "").trim();
     const tgUrl = (document.getElementById("cfgTgUrl").value || "").trim();
-    const updateMsg = (document.getElementById("cfgUpdateMsg").value || "New APK update available!").trim();
+    const updateMsg = (document.getElementById("cfgUpdateMsg").value || DEFAULT_UPDATE_DESC).trim();
     const bannerText = (document.getElementById("cfgBannerText").value || "RAJ MODS V42 LIVE").trim();
-    const forceUpdate = document.getElementById("cfgForceUpdate").value === "true";
 
     const mergedCfg = {
       ...(cachedConfig || {}),
@@ -740,7 +755,7 @@
       apk_url: apkUrl,
       telegram_url: tgUrl,
       update_message: updateMsg,
-      force_update: forceUpdate,
+      force_update: true,
       updatedAt: Date.now()
     };
 
@@ -758,9 +773,9 @@
         })
       ]);
       cachedConfig = mergedCfg;
-      showToast("App Update & Banner Pushed to Firebase!");
+      showToast("Success: Update Pushed to Firebase!");
     } catch (e) {
-      showToast("Update Failed!");
+      showToast("Error: Update Failed!");
     }
   }
 
@@ -812,9 +827,9 @@
         })
       ]);
       cachedConfig = mergedCfg;
-      showToast("Button Names Saved to Firebase!");
+      showToast("Success: Button Names Saved!");
     } catch (e) {
-      showToast("Failed to Save Button Names!");
+      showToast("Error: Failed to Save Button Names!");
     }
   }
 
@@ -825,14 +840,12 @@
       const uEl = document.getElementById("cfgApkUrl");
       const tEl = document.getElementById("cfgTgUrl");
       const mEl = document.getElementById("cfgUpdateMsg");
-      const fEl = document.getElementById("cfgForceUpdate");
 
       if (vEl && document.activeElement !== vEl && cfg.apk_version) vEl.value = cfg.apk_version;
       if (uEl && document.activeElement !== uEl && cfg.apk_url) uEl.value = cfg.apk_url;
       if (tEl && document.activeElement !== tEl && cfg.telegram_url) tEl.value = cfg.telegram_url;
-      if (mEl && document.activeElement !== mEl && cfg.update_message) mEl.value = cfg.update_message;
-      if (fEl && document.activeElement !== fEl && cfg.force_update !== undefined) {
-        fEl.value = String(Boolean(cfg.force_update));
+      if (mEl && document.activeElement !== mEl) {
+        mEl.value = (cfg.update_message && String(cfg.update_message).trim()) ? cfg.update_message : DEFAULT_UPDATE_DESC;
       }
 
       const lbl = cfg.button_labels || {};
@@ -872,7 +885,7 @@
       fillInputsFromFirebase(cJson, bJson);
       await cleanupExpiredKeys(Date.now());
       renderKeys();
-      if (showMsg) showToast("Synced with Firebase!");
+      if (showMsg) showToast("Success: Synced with Firebase!");
     } catch (e) {}
   }
 
