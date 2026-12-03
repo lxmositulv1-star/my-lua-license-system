@@ -3,551 +3,897 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAJ MODS V42 — ADMIN PANEL</title>
+  <title>RAJ MODS V42 • FIREBASE REAL-TIME ADMIN</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
+    :root {
+      --bg: #050814;
+      --surface: #0b1124;
+      --surface-2: #111b38;
+      --border: rgba(56, 189, 248, 0.35);
+      --cyan: #38bdf8;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --crimson: #ef4444;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
-        radial-gradient(circle at 80% 25%, rgba(124, 58, 237, 0.22), transparent 45%),
-        linear-gradient(180deg, #070C24 0%, #091233 52%, #050816 100%);
-      color: #F8FAFC;
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.22), transparent 45%),
+        linear-gradient(180deg, #050816 0%, #09122e 55%, #040712 100%);
+      color: var(--text);
       padding: 16px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .card {
-      background: linear-gradient(180deg, rgba(16, 26, 66, 0.94), rgba(7, 12, 33, 0.97));
-      border: 2px solid #38BDF8;
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(15, 25, 62, 0.96) 0%, rgba(7, 12, 30, 0.98) 100%);
+      border: 2px solid var(--cyan);
       border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.25);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.22);
     }
-    .login-card {
-      max-width: 430px;
-      margin: 48px auto;
-      padding: 26px 22px;
-      border-width: 2.5px;
-    }
-    .badge-top {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(124, 58, 237, 0.22));
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      color: #7DD3FC;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .title {
-      text-align: center;
-      background: linear-gradient(90deg, #7DD3FC, #38BDF8, #C4B5FD);
+
+    .hero-title {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #7dd3fc, #38bdf8, #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      margin: 0;
+      margin-bottom: 6px;
     }
-    .sub {
-      text-align: center;
-      color: #94A3B8;
-      font-size: 12px;
-      font-weight: 600;
-      margin: 6px 0 18px;
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .sec-head {
-      color: #7DD3FC;
-      font-size: 14px;
+
+    .pill-live {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--emerald);
+      color: #6ee7b7;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      margin: 0 0 12px;
-      border-bottom: 1px solid rgba(129, 140, 248, 0.28);
-      padding-bottom: 8px;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, select {
-      flex: 1;
-      min-width: 140px;
-      background: #0D173B;
-      border: 1.6px solid #818CF8;
-      color: #FFFFFF;
-      border-radius: 13px;
-      padding: 12px 14px;
+
+    .pill-db {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #bae6fd;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1.5px solid rgba(129, 140, 248, 0.4);
+      color: #e2e8f0;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-color: #bae6fd;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .panel-box {
+      background: linear-gradient(180deg, rgba(13, 22, 54, 0.95), rgba(7, 12, 29, 0.98));
+      border: 1.8px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .panel-head {
+      font-size: 14px;
+      font-weight: 900;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #bae6fd;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      color: #ffffff;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 11px 13px;
       font-size: 13px;
       font-weight: 700;
       outline: none;
     }
-    input:focus, select:focus {
-      border-color: #38BDF8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+
+    input:focus,
+    select:focus {
+      border-color: var(--cyan);
     }
+
     button {
-      background: linear-gradient(90deg, #2563EB, #7C3AED);
-      border: 1.2px solid #7DD3FC;
-      color: #FFFFFF;
-      border-radius: 13px;
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
+      color: #ffffff;
+      letter-spacing: 0.3px;
     }
-    button:active { transform: scale(0.98); }
-    button.secondary { background: linear-gradient(90deg, #0F1E4A, #1D3578); border-color: #38BDF8; }
-    button.danger { background: linear-gradient(90deg, #991B1B, #DC2626); border-color: #FCA5A5; }
-    button.success { background: linear-gradient(90deg, #047857, #10B981); border-color: #6EE7B7; }
-    .preset-btn.active, .tab-btn.active {
-      background: linear-gradient(90deg, #0284C7, #4F46E5);
-      border-color: #E0F2FE;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+
+    button:active {
+      transform: scale(0.98);
     }
-    .tab-btn { flex: 1; padding: 13px 12px; font-size: 13px; }
-    .gen-output-box {
-      background: #080F29;
-      border: 1.8px solid #38BDF8;
-      border-radius: 14px;
-      padding: 12px 14px;
+
+    .btn-green { background: linear-gradient(90deg, #059669, #10b981); }
+    .btn-red { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+    .btn-amber { background: linear-gradient(90deg, #d97706, #f59e0b); color: #111827; }
+    .btn-sky { background: linear-gradient(90deg, #0284c7, #38bdf8); color: #061326; }
+    .btn-violet { background: linear-gradient(90deg, #4f46e5, #7c3aed); }
+    .btn-dark { background: #1e293b; color: #e2e8f0; }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      background: #132048;
+      border: 1.5px solid #475569;
+      color: #e2e8f0;
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .gen-box {
+      background: #060b1d;
+      border: 1.6px solid var(--cyan);
+      border-radius: 13px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-top: 8px;
     }
-    .gen-key-val {
+
+    .gen-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 15px;
       font-weight: 800;
-      color: #7DD3FC;
+      color: #7dd3fc;
       word-break: break-all;
-      flex: 1;
     }
-    .key-box {
-      background: linear-gradient(135deg, rgba(15, 25, 66, 0.95), rgba(8, 13, 36, 0.98));
-      border: 1.6px solid #38BDF8;
+
+    .cards-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-item {
+      background: var(--surface-2);
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
       border-radius: 15px;
       padding: 13px;
-      margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-top {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .key-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14px;
-      font-weight: 800;
-      color: #38BDF8;
-      word-break: break-all;
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
     }
-    .meta { font-size: 12px; color: #CBD5E1; margin-top: 4px; line-height: 1.45; }
-    .live-time { color: #34D399; font-weight: 800; }
-    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-left: 6px; }
-    .on { background: #065F46; color: #A7F3D0; border: 1px solid #10B981; }
-    .off { background: #7F1D1D; color: #FECACA; border: 1px solid #F87171; }
-    .hidden { display: none; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .badge-active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald);
+    }
+
+    .badge-inactive {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid var(--crimson);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-grid strong {
+      color: #f1f5f9;
+    }
+
+    .timer-live {
+      color: #6ee7b7;
+      font-weight: 900;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      max-width: 92vw;
-      background: linear-gradient(90deg, #0284C7, #4F46E5);
-      border: 1.2px solid #BAE6FD;
-      color: #FFFFFF;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      border: 1.5px solid #bae6fd;
+      color: #ffffff;
       padding: 11px 18px;
-      border-radius: 14px;
-      font-weight: 800;
+      border-radius: 13px;
       font-size: 13px;
-      text-align: center;
+      font-weight: 800;
       display: none;
-      z-index: 999;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
-    label { display: block; font-size: 12px; color: #BAE6FD; margin-bottom: 5px; font-weight: 700; }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="loginCard" class="card login-card">
-    <div style="text-align:center;">
-      <span class="badge-top">SECURE ADMIN ACCESS</span>
-      <h1 class="title">RAJ MODS V42</h1>
-      <p class="sub">ENTER ADMIN PASSWORD TO CONTINUE</p>
-    </div>
-    <div class="row" style="flex-direction:column;">
-      <input id="adminPassInput" type="password" placeholder="Enter Password (RAJ)" onkeydown="if(event.key==='Enter') doAdminLogin();" />
-      <button onclick="doAdminLogin()" style="width:100%;padding:13px;">LOGIN TO ADMIN</button>
-    </div>
+<div class="container">
+  <div id="loginBox" class="panel-box" style="max-width:420px;margin:48px auto;text-align:center;">
+    <div class="pill-db" style="display:inline-block;margin-bottom:10px;">FIREBASE REAL-TIME ADMIN</div>
+    <div class="hero-title" style="margin-bottom:14px;">RAJ MODS V42</div>
+    <input id="adminPassInput" type="password" placeholder="Enter Admin Password (RAJ)" onkeydown="if(event.key==='Enter') loginAdmin();" style="margin-bottom:10px;" />
+    <button class="btn-violet" type="button" style="width:100%;padding:12px;" onclick="loginAdmin()">UNLOCK ADMIN PANEL</button>
   </div>
 
-  <div id="dashWrap" class="hidden">
-    <div class="card">
-      <div style="text-align:center;">
-        <span class="badge-top">RAJ MODS V42 • LIVE CONTROL</span>
-        <h1 class="title" style="font-size:20px;">ADMIN PANEL</h1>
+  <div id="mainAdminBox" class="hidden">
+    <div class="hero-card">
+      <div>
+        <div class="hero-title">RAJ MODS V42 • REAL-TIME ADMIN</div>
+        <div class="status-row">
+          <span class="pill-live">● FIREBASE LIVE SYNC</span>
+          <span class="pill-db">mositul-islam-default-rtdb</span>
+        </div>
       </div>
-      <div class="row" style="margin-top:12px;margin-bottom:0;">
-        <button id="tabBtn1" class="tab-btn active" onclick="switchMenuTab(1)">MENU 1 • KEYS &amp; USERS</button>
-        <button id="tabBtn2" class="tab-btn secondary" onclick="switchMenuTab(2)">MENU 2 • APK &amp; BUTTONS</button>
+      <div class="actions">
+        <button class="btn-sky" type="button" onclick="refreshAll(true)">SYNC NOW</button>
+        <button class="btn-amber" type="button" onclick="resetAllDevices()">RESET DEVICES</button>
       </div>
     </div>
 
-    <div id="menuTab1">
-      <div class="card">
-        <div class="sec-head">KEY GENERATOR (7 / 15 / 30 DAYS)</div>
-        <div class="row">
-          <button id="d7" class="preset-btn secondary active" onclick="setDays(7)">7 DAYS</button>
-          <button id="d15" class="preset-btn secondary" onclick="setDays(15)">15 DAYS</button>
-          <button id="d30" class="preset-btn secondary" onclick="setDays(30)">30 DAYS</button>
-          <select id="deviceLimitSelect">
+    <div class="tabs-bar">
+      <button id="tab1Btn" class="tab-btn active" type="button" onclick="switchTab(1)">1 • KEYS &amp; ACCESS</button>
+      <button id="tab2Btn" class="tab-btn" type="button" onclick="switchTab(2)">2 • APP UPDATE</button>
+      <button id="tab3Btn" class="tab-btn" type="button" onclick="switchTab(3)">3 • BUTTON NAMES</button>
+    </div>
+
+    <div id="tab1Panel">
+      <div class="panel-box">
+        <div class="panel-head">GENERATE NEW KEY (RAJ_XXXX)</div>
+        <div class="preset-row">
+          <button id="p1" class="preset-btn" type="button" onclick="selectDays(1)">1 DAY</button>
+          <button id="p7" class="preset-btn active" type="button" onclick="selectDays(7)">7 DAYS</button>
+          <button id="p15" class="preset-btn" type="button" onclick="selectDays(15)">15 DAYS</button>
+          <button id="p30" class="preset-btn" type="button" onclick="selectDays(30)">30 DAYS</button>
+          <select id="devLimitSelect" style="max-width:190px;">
             <option value="1">1 DEVICE</option>
-            <option value="unlimited">UNLIMITED DEVICE</option>
+            <option value="999999">UNLIMITED DEVICE</option>
           </select>
         </div>
-        <div class="row" style="margin-bottom:4px;">
-          <button class="success" style="width:100%;" onclick="generateKey()">GENERATE KEY (RAJ_XXXX)</button>
+        <div class="actions">
+          <button class="btn-green" type="button" style="flex:1;" onclick="generateAndSaveKey()">GENERATE &amp; SAVE TO FIREBASE</button>
+          <button class="btn-sky" type="button" onclick="regenPreviewKey()">NEW CODE</button>
         </div>
-        <div class="gen-output-box">
-          <div id="generatedKeyBox" class="gen-key-val">Click Generate for RAJ_XXXX key</div>
-          <button class="secondary" onclick="copyGeneratedKey()">COPY</button>
+        <div class="gen-box">
+          <span id="previewKeyText" class="gen-val">RAJ_XXXXXX</span>
+          <button class="btn-violet" type="button" onclick="copyText(document.getElementById('previewKeyText').textContent)">COPY</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="sec-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span>REAL-TIME KEYS (ACTIVE / DEACTIVATE / REMOVE)</span>
-          <button class="secondary" style="padding:8px 12px;font-size:11px;" onclick="loadKeys(true)">REFRESH</button>
+      <div class="panel-box">
+        <div class="panel-head">
+          <span>ALL KEYS (ACTIVE / DEACTIVATE / REMOVE / AUTO-EXPIRE)</span>
+          <span id="keysCountBadge" class="badge badge-active">0 Keys</span>
         </div>
-        <div id="keysList">Loading...</div>
+        <div class="panel-sub">
+          Deactivate karte hi user login block hoga • Remove karte hi key delete hogi • Expiry hote hi automatically remove ho jayegi.
+        </div>
+        <div id="keysContainer" class="cards-stack"></div>
       </div>
     </div>
 
-    <div id="menuTab2" class="hidden">
-      <div class="card">
-        <div class="sec-head">APK UPDATE, TELEGRAM &amp; BUTTON NAMES</div>
-        <div class="row">
-          <div style="flex:1;min-width:220px;">
-            <label>APK Download URL</label>
-            <input id="cfgApkUrl" type="text" placeholder="https://.../app-update.apk" />
-          </div>
-          <div style="flex:0.5;min-width:110px;">
-            <label>APK Version</label>
+    <div id="tab2Panel" class="hidden">
+      <div class="panel-box">
+        <div class="panel-head">APP UPDATE, BANNER &amp; LINKS (PUSH TO FIREBASE)</div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="cfgApkVer">NEW APK VERSION</label>
             <input id="cfgApkVer" type="text" placeholder="1.1" />
           </div>
+          <div>
+            <label class="field-label" for="cfgForceUpdate">UPDATE MODE</label>
+            <select id="cfgForceUpdate">
+              <option value="false">OPTIONAL UPDATE</option>
+              <option value="true">FORCE UPDATE</option>
+            </select>
+          </div>
         </div>
-        <div class="row">
-          <div style="flex:1;min-width:220px;">
-            <label>Telegram Link</label>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="cfgApkUrl">APK DOWNLOAD URL</label>
+            <input id="cfgApkUrl" type="text" placeholder="https://example.com/update.apk" />
+          </div>
+          <div>
+            <label class="field-label" for="cfgTgUrl">TELEGRAM / BUY LINK</label>
             <input id="cfgTgUrl" type="text" placeholder="https://t.me/your_channel" />
           </div>
-          <div style="flex:1;min-width:220px;">
-            <label>Update Message</label>
-            <input id="cfgUpdateMsg" type="text" placeholder="New APK update available!" />
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="cfgBannerText">LIVE FLOATING BANNER TEXT</label>
+            <input id="cfgBannerText" type="text" placeholder="RAJ MODS V42 LIVE • SERVER ACTIVE" />
+          </div>
+          <div>
+            <label class="field-label" for="cfgUpdateMsg">UPDATE DIALOG MESSAGE</label>
+            <input id="cfgUpdateMsg" type="text" placeholder="New APK update available! Download now." />
           </div>
         </div>
-        <div class="row">
-          <div style="flex:1;min-width:160px;">
-            <label>Button 1 Name</label>
-            <input id="btnLabel1" type="text" placeholder="WHITE HOLOGRAM" />
+        <div class="actions">
+          <button class="btn-green" type="button" onclick="saveAppConfig()">SAVE &amp; PUSH UPDATE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab3Panel" class="hidden">
+      <div class="panel-box">
+        <div class="panel-head">CUSTOMIZE FLOATING MENU BUTTON NAMES</div>
+        <div class="panel-sub">
+          Yahan se button ke naam change karke save karein—Firebase ke `/mods` aur `/app_config/button_labels` mein real-time save hoga.
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="lblWhiteHolo">BUTTON 1 NAME</label>
+            <input id="lblWhiteHolo" type="text" placeholder="WHITE HOLOGRAM" />
           </div>
-          <div style="flex:1;min-width:160px;">
-            <label>Button 2 Name</label>
-            <input id="btnLabel2" type="text" placeholder="BODY HEADSHOT 100%" />
+          <div>
+            <label class="field-label" for="lblBodyHs">BUTTON 2 NAME</label>
+            <input id="lblBodyHs" type="text" placeholder="BODY HEADSHOT 100%" />
           </div>
         </div>
-        <div class="row">
-          <div style="flex:1;min-width:160px;">
-            <label>Button 3 Name</label>
-            <input id="btnLabel3" type="text" placeholder="AIM ASSIST PRO" />
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="lblAimAssist">BUTTON 3 NAME</label>
+            <input id="lblAimAssist" type="text" placeholder="AIM ASSIST PRO" />
           </div>
-          <div style="flex:1;min-width:160px;">
-            <label>Button 4 Name</label>
-            <input id="btnLabel4" type="text" placeholder="FAST WEAPON SWITCH" />
+          <div>
+            <label class="field-label" for="lblFastSwitch">BUTTON 4 NAME</label>
+            <input id="lblFastSwitch" type="text" placeholder="FAST WEAPON SWITCH" />
           </div>
         </div>
-        <div class="row" style="align-items:center;">
-          <select id="cfgForceUpdate" style="max-width:220px;">
-            <option value="false">OPTIONAL UPDATE</option>
-            <option value="true">FORCE UPDATE</option>
-          </select>
-          <button class="success" onclick="saveConfig()">UPDATE ONLINE</button>
+        <div class="actions">
+          <button class="btn-green" type="button" onclick="saveButtonNames()">SAVE BUTTON NAMES</button>
         </div>
       </div>
     </div>
   </div>
 </div>
+
 <div id="toast" class="toast"></div>
 
 <script>
-  const REQUIRED_PASS = "RAJ";
-  const STORAGE_KEYS = "raj_mods_v42_keys_v1";
-  const STORAGE_LAST_KEY = "raj_mods_v42_last_key_v1";
-  const STORAGE_CFG = "raj_mods_v42_cfg_v1";
+  const ADMIN_PASS = "RAJ";
+  const DB_BASE = "https://mositul-islam-default-rtdb.firebaseio.com";
+  const KEYS_URL = `${DB_BASE}/keys`;
+  const APP_CFG_URL = `${DB_BASE}/app_config.json`;
+  const BROADCAST_URL = `${DB_BASE}/user_broadcast.json`;
+  const MODS_URL = `${DB_BASE}/mods`;
+  const UNLIMITED_DEVICES = 999999;
 
   let selectedDays = 7;
-  let lastGeneratedKey = localStorage.getItem(STORAGE_LAST_KEY) || "";
-  let currentKeysCache = readStoredKeys();
-  let lastMutationAt = 0;
-
-  function readStoredKeys() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS);
-      const arr = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(arr)) return [];
-      const now = Date.now();
-      return arr.filter(k => k && k.key_code && new Date(k.expires_at).getTime() > now);
-    } catch {
-      return [];
-    }
-  }
-
-  function writeStoredKeys(list) {
-    try {
-      const now = Date.now();
-      const valid = (Array.isArray(list) ? list : []).filter(k => k && k.key_code && new Date(k.expires_at).getTime() > now);
-      localStorage.setItem(STORAGE_KEYS, JSON.stringify(valid));
-    } catch {}
-  }
+  let cachedKeys = {};
+  let cachedConfig = {};
+  let isCleaningExpired = false;
 
   function showToast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = String(msg || "Success");
+    t.textContent = String(msg || "Done");
     t.style.display = "block";
-    clearTimeout(window._tt);
-    window._tt = setTimeout(() => { t.style.display = "none"; }, 2000);
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
   }
 
-  function switchMenuTab(num) {
-    document.getElementById("menuTab1").classList.toggle("hidden", num !== 1);
-    document.getElementById("menuTab2").classList.toggle("hidden", num !== 2);
-    document.getElementById("tabBtn1").className = num === 1 ? "tab-btn active" : "tab-btn secondary";
-    document.getElementById("tabBtn2").className = num === 2 ? "tab-btn active" : "tab-btn secondary";
+  function copyText(val) {
+    const str = String(val || "").trim();
+    if (!str) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(() => showToast("Copied: " + str)).catch(() => {});
+    }
+    showToast("Copied: " + str);
   }
 
-  function setDays(d) {
+  function loginAdmin() {
+    const pass = (document.getElementById("adminPassInput").value || "").trim().toUpperCase();
+    if (pass !== ADMIN_PASS) {
+      showToast("Wrong Password! Enter RAJ");
+      return;
+    }
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("mainAdminBox").classList.remove("hidden");
+    regenPreviewKey();
+    refreshAll(true);
+  }
+
+  function switchTab(num) {
+    [1, 2, 3].forEach((n) => {
+      document.getElementById(`tab${n}Panel`).classList.toggle("hidden", n !== num);
+      document.getElementById(`tab${n}Btn`).classList.toggle("active", n === num);
+    });
+  }
+
+  function selectDays(d) {
     selectedDays = d;
-    [7, 15, 30].forEach(n => {
-      document.getElementById("d" + n).classList.toggle("active", n === d);
+    [1, 7, 15, 30].forEach((n) => {
+      document.getElementById(`p${n}`).classList.toggle("active", n === d);
     });
     showToast("Selected " + d + " DAYS");
   }
 
-  function doAdminLogin() {
-    const entered = document.getElementById("adminPassInput").value.trim();
-    if (!entered || entered.toUpperCase() !== REQUIRED_PASS) {
-      showToast("Invalid Password! Enter RAJ");
-      return;
-    }
-    showToast("Success: Login Complete!");
-    openDash();
-  }
-
-  function openDash() {
-    document.getElementById("loginCard").classList.add("hidden");
-    document.getElementById("dashWrap").classList.remove("hidden");
-    if (lastGeneratedKey) {
-      document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
-    }
-    currentKeysCache = readStoredKeys();
-    renderKeysList();
-    loadConfigFromStorage();
-  }
-
-  function makeRajRandomKey() {
+  function randomRajKey() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let randPart = "";
-    for (let i = 0; i < 8; i++) {
-      randPart += chars[Math.floor(Math.random() * chars.length)];
+    let out = "RAJ_";
+    for (let i = 0; i < 6; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
     }
-    return `RAJ_${randPart}`;
+    return out;
   }
 
-  function generateKey() {
-    lastMutationAt = Date.now();
-    const limVal = document.getElementById("deviceLimitSelect").value;
-    const deviceLimit = limVal === "unlimited" ? 999999 : 1;
-    const rajKey = makeRajRandomKey();
-    const nowIso = new Date().toISOString();
-    const expIso = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
-
-    const keyObj = {
-      id: Date.now(),
-      key_code: rajKey,
-      created_at: nowIso,
-      expires_at: expIso,
-      device_limit: deviceLimit,
-      bound_devices: [],
-      is_active: true
-    };
-
-    lastGeneratedKey = rajKey;
-    localStorage.setItem(STORAGE_LAST_KEY, rajKey);
-    document.getElementById("generatedKeyBox").textContent = rajKey;
-
-    currentKeysCache = [keyObj, ...currentKeysCache.filter(k => k.key_code !== rajKey)];
-    writeStoredKeys(currentKeysCache);
-    renderKeysList();
-
-    try { navigator.clipboard.writeText(rajKey).catch(() => {}); } catch {}
-    showToast("Success: Generated & Copied " + rajKey);
+  function regenPreviewKey() {
+    document.getElementById("previewKeyText").textContent = randomRajKey();
   }
 
-  function copyGeneratedKey() {
-    const val = lastGeneratedKey || document.getElementById("generatedKeyBox").textContent.trim();
-    if (!val || val.startsWith("Click Generate")) {
-      showToast("Pehle Generate par click karein");
-      return;
-    }
-    try { navigator.clipboard.writeText(val).catch(() => {}); } catch {}
-    showToast("Success: Key Copied (" + val + ")");
-  }
-
-  function copySpecificKey(code) {
-    try { navigator.clipboard.writeText(code).catch(() => {}); } catch {}
-    showToast("Success: Copied " + code);
-  }
-
-  function formatDurationDHMS(ms) {
-    if (ms <= 0) return "0d 0h 0m 0s";
-    const totalSec = Math.floor(ms / 1000);
-    const d = Math.floor(totalSec / 86400);
-    const h = Math.floor((totalSec % 86400) / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
+  function formatRemaining(expiry, now) {
+    const exp = Number(expiry || 0);
+    if (!exp || exp <= now) return "EXPIRED";
+    const sec = Math.floor((exp - now) / 1000);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
     return `${d}d ${h}h ${m}m ${s}s`;
   }
 
-  function formatElapsedDays(createdAtStr) {
-    const createdMs = new Date(createdAtStr || Date.now()).getTime();
-    if (!createdMs) return "0d 0h ago";
-    const diffMs = Math.max(0, Date.now() - createdMs);
-    const days = Math.floor(diffMs / 86400000);
-    const hours = Math.floor((diffMs % 86400000) / 3600000);
-    return `${days}d ${hours}h ago`;
+  function isExpired(item, now) {
+    if (!item) return false;
+    const exp = Number(item.expiry || 0);
+    return exp > 0 && exp <= now;
   }
 
-  function purgeExpiredKeysIfAny() {
+  function getBoundCount(item) {
+    if (!item || !item.devices) return 0;
+    if (Array.isArray(item.devices)) return item.devices.length;
+    if (typeof item.devices === "object") return Object.keys(item.devices).length;
+    return 0;
+  }
+
+  async function generateAndSaveKey() {
+    const preview = (document.getElementById("previewKeyText").textContent || "").trim().toUpperCase();
+    const keyCode = /^RAJ_[A-Z0-9]{4,12}$/.test(preview) ? preview : randomRajKey();
+    const limit = parseInt(document.getElementById("devLimitSelect").value || "1", 10) >= UNLIMITED_DEVICES ? UNLIMITED_DEVICES : 1;
     const now = Date.now();
-    const filtered = currentKeysCache.filter(k => new Date(k.expires_at).getTime() > now);
-    if (filtered.length !== currentKeysCache.length) {
-      currentKeysCache = filtered;
-      writeStoredKeys(currentKeysCache);
-      renderKeysList();
+    const expiry = now + selectedDays * 86400000;
+
+    const payload = {
+      key: keyCode,
+      status: "active",
+      createdAt: now,
+      expiry: expiry,
+      deviceLimit: limit,
+      devices: {}
+    };
+
+    try {
+      const res = await fetch(`${KEYS_URL}/${encodeURIComponent(keyCode)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cachedKeys[keyCode] = payload;
+      copyText(keyCode);
+      showToast("Key Created & Saved: " + keyCode);
+      regenPreviewKey();
+      renderKeys();
+    } catch (e) {
+      showToast("Save Error: " + e.message);
     }
   }
 
-  function renderKeysList() {
-    const listEl = document.getElementById("keysList");
-    if (!currentKeysCache || !currentKeysCache.length) {
-      listEl.innerHTML = '<div class="meta">No active keys. Click GENERATE KEY above.</div>';
+  async function toggleStatus(keyCode, currentStatus) {
+    const nextStatus = String(currentStatus || "active").toLowerCase() === "active" ? "inactive" : "active";
+    try {
+      const res = await fetch(`${KEYS_URL}/${encodeURIComponent(keyCode)}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: nextStatus })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (cachedKeys[keyCode]) cachedKeys[keyCode].status = nextStatus;
+      showToast(keyCode + " -> " + nextStatus.toUpperCase());
+      renderKeys();
+    } catch (e) {
+      showToast("Status Update Failed!");
+    }
+  }
+
+  async function resetKeyDevice(keyCode) {
+    try {
+      await fetch(`${KEYS_URL}/${encodeURIComponent(keyCode)}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ devices: {} })
+      });
+      if (cachedKeys[keyCode]) cachedKeys[keyCode].devices = {};
+      showToast("Device Reset: " + keyCode);
+      renderKeys();
+    } catch (e) {
+      showToast("Reset Failed!");
+    }
+  }
+
+  async function resetAllDevices() {
+    const entries = Object.entries(cachedKeys);
+    for (const [k, v] of entries) {
+      const code = (v && v.key) ? v.key : k;
+      await fetch(`${KEYS_URL}/${encodeURIComponent(code)}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ devices: {} })
+      });
+      if (cachedKeys[code]) cachedKeys[code].devices = {};
+    }
+    showToast("All Key Devices Reset!");
+    renderKeys();
+  }
+
+  async function removeKey(keyCode) {
+    try {
+      await fetch(`${KEYS_URL}/${encodeURIComponent(keyCode)}.json`, {
+        method: "DELETE"
+      });
+      delete cachedKeys[keyCode];
+      showToast("Removed Key: " + keyCode);
+      renderKeys();
+    } catch (e) {
+      showToast("Remove Failed!");
+    }
+  }
+
+  async function cleanupExpiredKeys(now) {
+    if (isCleaningExpired) return;
+    isCleaningExpired = true;
+    try {
+      const toDelete = [];
+      for (const [k, v] of Object.entries(cachedKeys)) {
+        if (v && isExpired(v, now)) {
+          toDelete.push((v.key || k).toUpperCase());
+        }
+      }
+      for (const code of toDelete) {
+        await fetch(`${KEYS_URL}/${encodeURIComponent(code)}.json`, { method: "DELETE" });
+        delete cachedKeys[code];
+      }
+    } finally {
+      isCleaningExpired = false;
+    }
+  }
+
+  function renderKeys() {
+    const now = Date.now();
+    const listEl = document.getElementById("keysContainer");
+    const entries = Object.entries(cachedKeys).filter(([, v]) => v && !isExpired(v, now));
+    document.getElementById("keysCountBadge").textContent = `${entries.length} Keys`;
+
+    if (entries.length === 0) {
+      listEl.innerHTML = `<div class="panel-sub">No active keys in Firebase. Generate one above.</div>`;
       return;
     }
 
-    const now = Date.now();
-    listEl.innerHTML = currentKeysCache.map((k, idx) => {
-      const devArr = Array.isArray(k.bound_devices) ? k.bound_devices : [];
-      const limText = Number(k.device_limit) >= 999999 ? "Unlimited" : `${devArr.length}/${k.device_limit}`;
-      const expMs = new Date(k.expires_at).getTime();
-      const leftStr = formatDurationDHMS(Math.max(0, expMs - now));
-      const elapsedStr = formatElapsedDays(k.created_at);
-      const expDateStr = new Date(expMs).toLocaleString();
-      const isAct = Boolean(k.is_active);
-      const safeCode = String(k.key_code).replace(/'/g, "");
-
+    entries.sort((a, b) => Number(b[1].createdAt || 0) - Number(a[1].createdAt || 0));
+    listEl.innerHTML = entries.map(([k, v]) => {
+      const code = String(v.key || k).toUpperCase();
+      const safe = code.replace(/'/g, "\\'");
+      const status = String(v.status || "active").toLowerCase();
+      const active = status === "active";
+      const limit = Number(v.deviceLimit || 1);
+      const bound = getBoundCount(v);
       return `
-        <div class="key-box">
-          <div>
-            <div class="key-code">${safeCode}<span class="pill ${isAct ? 'on' : 'off'}">${isAct ? 'ACTIVE' : 'DEACTIVE'}</span></div>
-            <div class="meta">
-              Devices: <b>${limText}</b> • Used: <b>${elapsedStr}</b><br/>
-              <span class="live-time">Remaining: ${leftStr}</span> • Exp: ${expDateStr}
-            </div>
+        <div class="card-item">
+          <div class="card-top">
+            <div class="card-title">${code}</div>
+            <span class="badge ${active ? "badge-active" : "badge-inactive"}">${active ? "ACTIVE" : "DEACTIVE"}</span>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="secondary" onclick="copySpecificKey('${safeCode}')">COPY</button>
-            <button onclick="toggleKeyAt(${idx})">${isAct ? 'DEACTIVATE' : 'ACTIVATE'}</button>
-            <button class="danger" onclick="removeKeyAt(${idx})">REMOVE</button>
+          <div class="meta-grid">
+            <div><strong>Remaining:</strong> <span class="timer-live" data-expiry="${v.expiry || 0}">${formatRemaining(v.expiry, now)}</span></div>
+            <div><strong>Devices:</strong> ${bound} / ${limit >= UNLIMITED_DEVICES ? "∞" : limit}</div>
+            <div><strong>Expires:</strong> ${v.expiry ? new Date(Number(v.expiry)).toLocaleString() : "N/A"}</div>
+          </div>
+          <div class="actions">
+            <button class="btn-sky" type="button" onclick="copyText('${safe}')">COPY</button>
+            <button class="${active ? "btn-red" : "btn-green"}" type="button" onclick="toggleStatus('${safe}', '${status}')">${active ? "DEACTIVATE" : "ACTIVATE"}</button>
+            <button class="btn-amber" type="button" onclick="resetKeyDevice('${safe}')">RESET DEVICE</button>
+            <button class="btn-dark" type="button" onclick="removeKey('${safe}')">REMOVE</button>
           </div>
         </div>
       `;
     }).join("");
   }
 
-  function loadKeys(showSuccessToast) {
-    currentKeysCache = readStoredKeys();
-    renderKeysList();
-    if (showSuccessToast) showToast("Success: Keys refreshed");
-  }
+  async function saveAppConfig() {
+    const apkVer = (document.getElementById("cfgApkVer").value || "1.0").trim();
+    const apkUrl = (document.getElementById("cfgApkUrl").value || "").trim();
+    const tgUrl = (document.getElementById("cfgTgUrl").value || "").trim();
+    const updateMsg = (document.getElementById("cfgUpdateMsg").value || "New APK update available!").trim();
+    const bannerText = (document.getElementById("cfgBannerText").value || "RAJ MODS V42 LIVE").trim();
+    const forceUpdate = document.getElementById("cfgForceUpdate").value === "true";
 
-  function toggleKeyAt(index) {
-    if (index < 0 || index >= currentKeysCache.length) return;
-    lastMutationAt = Date.now();
-    const target = currentKeysCache[index];
-    const nextState = !Boolean(target.is_active);
-    currentKeysCache[index] = { ...target, is_active: nextState };
-    writeStoredKeys(currentKeysCache);
-    renderKeysList();
-    showToast(nextState ? "Success: Key Activated" : "Success: Key Deactivated");
-  }
-
-  function removeKeyAt(index) {
-    if (index < 0 || index >= currentKeysCache.length) return;
-    lastMutationAt = Date.now();
-    currentKeysCache.splice(index, 1);
-    writeStoredKeys(currentKeysCache);
-    renderKeysList();
-    showToast("Success: Key removed");
-  }
-
-  function loadConfigFromStorage() {
-    try {
-      const raw = localStorage.getItem(STORAGE_CFG);
-      if (!raw) return;
-      const c = JSON.parse(raw);
-      document.getElementById("cfgApkUrl").value = c.apk_url || "";
-      document.getElementById("cfgApkVer").value = c.apk_version || "1.0";
-      document.getElementById("cfgTgUrl").value = c.telegram_url || "";
-      document.getElementById("cfgUpdateMsg").value = c.update_message || "";
-      document.getElementById("cfgForceUpdate").value = String(Boolean(c.force_update));
-      const lbl = c.button_labels || {};
-      document.getElementById("btnLabel1").value = lbl.white_hologram || "WHITE HOLOGRAM";
-      document.getElementById("btnLabel2").value = lbl.body_headshot || "BODY HEADSHOT 100%";
-      document.getElementById("btnLabel3").value = lbl.aim_assist || "AIM ASSIST PRO";
-      document.getElementById("btnLabel4").value = lbl.fast_switch || "FAST WEAPON SWITCH";
-    } catch {}
-  }
-
-  function saveConfig() {
-    const payload = {
-      apk_url: document.getElementById("cfgApkUrl").value.trim(),
-      apk_version: document.getElementById("cfgApkVer").value.trim() || "1.0",
-      telegram_url: document.getElementById("cfgTgUrl").value.trim(),
-      update_message: document.getElementById("cfgUpdateMsg").value.trim(),
-      force_update: document.getElementById("cfgForceUpdate").value === "true",
-      button_labels: {
-        white_hologram: document.getElementById("btnLabel1").value.trim() || "WHITE HOLOGRAM",
-        body_headshot: document.getElementById("btnLabel2").value.trim() || "BODY HEADSHOT 100%",
-        aim_assist: document.getElementById("btnLabel3").value.trim() || "AIM ASSIST PRO",
-        fast_switch: document.getElementById("btnLabel4").value.trim() || "FAST WEAPON SWITCH"
-      }
+    const mergedCfg = {
+      ...(cachedConfig || {}),
+      apk_version: apkVer,
+      apk_url: apkUrl,
+      telegram_url: tgUrl,
+      update_message: updateMsg,
+      force_update: forceUpdate,
+      updatedAt: Date.now()
     };
-    try { localStorage.setItem(STORAGE_CFG, JSON.stringify(payload)); } catch {}
-    showToast("Success: Settings updated!");
+
+    try {
+      await Promise.all([
+        fetch(APP_CFG_URL, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(mergedCfg)
+        }),
+        fetch(BROADCAST_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: bannerText, updatedAt: Date.now() })
+        })
+      ]);
+      cachedConfig = mergedCfg;
+      showToast("App Update & Banner Pushed to Firebase!");
+    } catch (e) {
+      showToast("Update Failed!");
+    }
+  }
+
+  async function saveButtonNames() {
+    const b1 = (document.getElementById("lblWhiteHolo").value || "WHITE HOLOGRAM").trim();
+    const b2 = (document.getElementById("lblBodyHs").value || "BODY HEADSHOT 100%").trim();
+    const b3 = (document.getElementById("lblAimAssist").value || "AIM ASSIST PRO").trim();
+    const b4 = (document.getElementById("lblFastSwitch").value || "FAST WEAPON SWITCH").trim();
+
+    const buttonLabels = {
+      white_hologram: b1,
+      body_headshot: b2,
+      aim_assist: b3,
+      fast_switch: b4
+    };
+
+    const mergedCfg = {
+      ...(cachedConfig || {}),
+      button_labels: buttonLabels,
+      updatedAt: Date.now()
+    };
+
+    try {
+      await Promise.all([
+        fetch(APP_CFG_URL, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(mergedCfg)
+        }),
+        fetch(`${MODS_URL}/white_hologram.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: b1, updatedAt: Date.now() })
+        }),
+        fetch(`${MODS_URL}/body_headshot.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: b2, updatedAt: Date.now() })
+        }),
+        fetch(`${MODS_URL}/aim_assist.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: b3, updatedAt: Date.now() })
+        }),
+        fetch(`${MODS_URL}/fast_switch.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: b4, updatedAt: Date.now() })
+        })
+      ]);
+      cachedConfig = mergedCfg;
+      showToast("Button Names Saved to Firebase!");
+    } catch (e) {
+      showToast("Failed to Save Button Names!");
+    }
+  }
+
+  function fillInputsFromFirebase(cfg, broadcast) {
+    if (cfg && typeof cfg === "object") {
+      cachedConfig = cfg;
+      const vEl = document.getElementById("cfgApkVer");
+      const uEl = document.getElementById("cfgApkUrl");
+      const tEl = document.getElementById("cfgTgUrl");
+      const mEl = document.getElementById("cfgUpdateMsg");
+      const fEl = document.getElementById("cfgForceUpdate");
+
+      if (vEl && document.activeElement !== vEl && cfg.apk_version) vEl.value = cfg.apk_version;
+      if (uEl && document.activeElement !== uEl && cfg.apk_url) uEl.value = cfg.apk_url;
+      if (tEl && document.activeElement !== tEl && cfg.telegram_url) tEl.value = cfg.telegram_url;
+      if (mEl && document.activeElement !== mEl && cfg.update_message) mEl.value = cfg.update_message;
+      if (fEl && document.activeElement !== fEl && cfg.force_update !== undefined) {
+        fEl.value = String(Boolean(cfg.force_update));
+      }
+
+      const lbl = cfg.button_labels || {};
+      const l1 = document.getElementById("lblWhiteHolo");
+      const l2 = document.getElementById("lblBodyHs");
+      const l3 = document.getElementById("lblAimAssist");
+      const l4 = document.getElementById("lblFastSwitch");
+
+      if (l1 && document.activeElement !== l1) l1.value = lbl.white_hologram || "WHITE HOLOGRAM";
+      if (l2 && document.activeElement !== l2) l2.value = lbl.body_headshot || "BODY HEADSHOT 100%";
+      if (l3 && document.activeElement !== l3) l3.value = lbl.aim_assist || "AIM ASSIST PRO";
+      if (l4 && document.activeElement !== l4) l4.value = lbl.fast_switch || "FAST WEAPON SWITCH";
+    }
+
+    if (broadcast && typeof broadcast === "object") {
+      const bEl = document.getElementById("cfgBannerText");
+      if (bEl && document.activeElement !== bEl && broadcast.message) {
+        bEl.value = broadcast.message;
+      }
+    }
+  }
+
+  async function refreshAll(showMsg) {
+    try {
+      const [kRes, cRes, bRes] = await Promise.all([
+        fetch(`${KEYS_URL}.json?t=${Date.now()}`),
+        fetch(`${APP_CFG_URL}?t=${Date.now()}`),
+        fetch(`${BROADCAST_URL}?t=${Date.now()}`)
+      ]);
+      const [kJson, cJson, bJson] = await Promise.all([
+        kRes.json(),
+        cRes.json(),
+        bRes.json()
+      ]);
+
+      cachedKeys = (kJson && typeof kJson === "object") ? kJson : {};
+      fillInputsFromFirebase(cJson, bJson);
+      await cleanupExpiredKeys(Date.now());
+      renderKeys();
+      if (showMsg) showToast("Synced with Firebase!");
+    } catch (e) {}
   }
 
   setInterval(() => {
-    if (!document.getElementById("dashWrap").classList.contains("hidden")) {
-      if (Date.now() - lastMutationAt < 400) return;
-      renderKeysList();
-      purgeExpiredKeysIfAny();
+    const now = Date.now();
+    let anyExpired = false;
+    document.querySelectorAll(".timer-live").forEach((el) => {
+      const exp = Number(el.getAttribute("data-expiry") || 0);
+      el.textContent = formatRemaining(exp, now);
+      if (exp > 0 && exp <= now) anyExpired = true;
+    });
+    if (anyExpired) {
+      cleanupExpiredKeys(now).then(() => renderKeys());
     }
   }, 1000);
+
+  setInterval(() => {
+    if (!document.getElementById("mainAdminBox").classList.contains("hidden")) {
+      refreshAll(false);
+    }
+  }, 2000);
 </script>
 </body>
 </html>
