@@ -1,20 +1,12 @@
-const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-const TOKEN_SECRET = process.env.TOKEN_SECRET || "change-this-secret";
-
-function signToken(payloadObj) {
-  const data = Buffer.from(JSON.stringify(payloadObj)).toString("base64url");
-  const sig = crypto
-    .createHmac("sha256", TOKEN_SECRET)
-    .update(data)
-    .digest("base64url");
-  return `${data}.${sig}`;
+function getSupabase() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
 }
 
 module.exports = async (req, res) => {
@@ -27,79 +19,65 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    const rawKey = (body.key || "").trim().toUpperCase();
-    const deviceId = (body.device_id || "").trim();
+    const supabase = getSupabase();
+    if (!supabase) {
+      return res.status(500).json({ ok: false, message: "Supabase env missing" });
+    }
 
-    if (!rawKey) return res.status(400).json({ ok: false, message: "Key required" });
-    if (!deviceId) return res.status(400).json({ ok: false, message: "Device ID required" });
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const keyCode = String(body.key || "").trim().toUpperCase();
+    const deviceId = String(body.device_id || "unknown_device").trim();
 
-    const { data: cfgRow } = await supabase
-      .from("app_config")
-      .select("*")
-      .eq("id", 1)
-      .maybeSingle();
+    if (!keyCode) {
+      return res.status(400).json({ ok: false, message: "Key required" });
+    }
 
     const { data: row, error } = await supabase
       .from("license_keys")
       .select("*")
-      .eq("key_code", rawKey)
+      .eq("key_code", keyCode)
       .maybeSingle();
 
-    if (error || !row) {
-      return res.status(401).json({ ok: false, message: "Invalid online license key" });
+    if (error) {
+      return res.status(400).json({ ok: false, message: error.message });
     }
+
+    if (!row) {
+      return res.status(404).json({ ok: false, message: "Invalid Key" });
+    }
+
     if (!row.is_active) {
-      return res.status(403).json({ ok: false, message: "Key is disabled by admin" });
+      return res.status(403).json({ ok: false, message: "Key is Deactivated" });
     }
 
-    const nowMs = Date.now();
     const expMs = new Date(row.expires_at).getTime();
+    const nowMs = Date.now();
     if (!expMs || expMs <= nowMs) {
-      return res.status(403).json({ ok: false, message: "License key expired" });
+      return res.status(403).json({ ok: false, message: "Key Expired" });
     }
 
-    const devices = Array.isArray(row.bound_devices) ? row.bound_devices.map(String) : [];
     const limit = Number(row.device_limit || 1);
-    const isUnlimited = limit >= 999999;
+    const devices = Array.isArray(row.bound_devices) ? row.bound_devices.slice() : [];
 
-    if (!devices.includes(deviceId)) {
-      if (!isUnlimited && devices.length >= limit) {
-        return res.status(403).json({
-          ok: false,
-          message: `Device limit (${limit}) reached for this key`
-        });
+    if (limit < 999999 && !devices.includes(deviceId)) {
+      if (devices.length >= limit) {
+        return res.status(403).json({ ok: false, message: "Device limit reached" });
       }
       devices.push(deviceId);
       await supabase
         .from("license_keys")
-        .update({
-          bound_devices: devices,
-          device_id: row.device_id || deviceId
-        })
+        .update({ bound_devices: devices, device_id: deviceId })
         .eq("id", row.id);
     }
 
     const remainingSeconds = Math.max(0, Math.floor((expMs - nowMs) / 1000));
-    const sessionToken = signToken({
-      key_code: row.key_code,
-      device_id: deviceId,
-      exp: expMs,
-      iat: nowMs,
-    });
 
     return res.status(200).json({
       ok: true,
-      message: "Success: Verified",
-      key_code: row.key_code,
-      expires_at: row.expires_at,
-      remaining_seconds: remainingSeconds,
-      device_limit: limit,
-      bound_devices: devices,
-      session_token: sessionToken,
-      config: cfgRow || {}
+      message: "Success: Login Complete",
+      remaining_seconds: remainingSeconds
     });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "Server error" });
+    return res.status(500).json({ ok: false, message: err.message || "Server error" });
   }
 };
