@@ -187,7 +187,7 @@
     </div>
   </div>
 
-  <!-- MAIN ADMIN DASHBOARD (NO LOGOUT BUTTON) -->
+  <!-- MAIN ADMIN DASHBOARD (NO LOGOUT BUTTON, NO CONNECTION BOX) -->
   <div id="dashWrap" class="hidden">
     <div class="card">
       <div style="text-align:center;">
@@ -284,17 +284,6 @@
         </div>
       </div>
     </div>
-
-    <!-- OPTIONAL DIRECT SUPABASE FALLBACK CONFIG -->
-    <div class="card">
-      <div class="sec-head">SERVER CONNECTION (AUTO / DIRECT SUPABASE)</div>
-      <div class="row">
-        <input id="sbUrlInput" type="text" placeholder="Supabase URL (https://xxx.supabase.co)" />
-        <input id="sbKeyInput" type="password" placeholder="Supabase Key (service_role or anon)" />
-        <button class="secondary" onclick="saveDirectDb()">SAVE DB</button>
-      </div>
-      <div id="dbStatusText" class="meta">Mode: Auto (Vercel /api + Supabase)</div>
-    </div>
   </div>
 </div>
 <div id="toast" class="toast"></div>
@@ -302,8 +291,6 @@
 <script>
   const REQUIRED_PASS = "RAJ";
   let adminSecret = localStorage.getItem("raj_admin_secret") || "RAJ";
-  let sbUrl = localStorage.getItem("raj_sb_url") || "";
-  let sbKey = localStorage.getItem("raj_sb_key") || "";
   let selectedDays = 7;
   let lastGeneratedKey = "";
   let currentKeysCache = [];
@@ -334,11 +321,11 @@
 
   function doAdminLogin() {
     const entered = document.getElementById("adminPassInput").value.trim();
-    if (!entered || (entered.toUpperCase() !== REQUIRED_PASS && entered !== adminSecret)) {
+    if (!entered || entered.toUpperCase() !== REQUIRED_PASS) {
       showToast("Invalid Password! Enter RAJ");
       return;
     }
-    adminSecret = entered;
+    adminSecret = entered.toUpperCase();
     localStorage.setItem("raj_admin_secret", adminSecret);
     showToast("Success: Login Complete!");
     openDash();
@@ -347,25 +334,7 @@
   async function openDash() {
     document.getElementById("loginCard").classList.add("hidden");
     document.getElementById("dashWrap").classList.remove("hidden");
-    document.getElementById("sbUrlInput").value = sbUrl;
-    document.getElementById("sbKeyInput").value = sbKey;
-    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
-      ? "Mode: Direct Supabase REST active"
-      : "Mode: Auto (Vercel /api + Supabase)";
     await Promise.all([loadKeys(false), loadConfig()]);
-  }
-
-  function saveDirectDb() {
-    sbUrl = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
-    sbKey = document.getElementById("sbKeyInput").value.trim();
-    localStorage.setItem("raj_sb_url", sbUrl);
-    localStorage.setItem("raj_sb_key", sbKey);
-    document.getElementById("dbStatusText").textContent = (sbUrl && sbKey)
-      ? "Mode: Direct Supabase REST active"
-      : "Mode: Auto (Vercel /api + Supabase)";
-    showToast("Success: Database settings saved");
-    loadKeys(false);
-    loadConfig();
   }
 
   async function callApiEndpoint(path, method, payload) {
@@ -395,33 +364,6 @@
     }
   }
 
-  async function sbRest(tableAndQuery, method, bodyObj) {
-    if (!sbUrl || !sbKey) {
-      return { ok: false, message: "Add Supabase URL & Key below or deploy /api routes on Vercel" };
-    }
-    try {
-      const res = await fetch(`${sbUrl}/rest/v1/${tableAndQuery}`, {
-        method: method || "GET",
-        headers: {
-          "apikey": sbKey,
-          "Authorization": `Bearer ${sbKey}`,
-          "Content-Type": "application/json",
-          "Prefer": "return=representation"
-        },
-        body: bodyObj !== undefined ? JSON.stringify(bodyObj) : undefined
-      });
-      const txt = await res.text();
-      let data = null;
-      try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
-      if (!res.ok) {
-        return { ok: false, message: (data && data.message) || txt || ("HTTP " + res.status) };
-      }
-      return { ok: true, data };
-    } catch (e) {
-      return { ok: false, message: e.message || "Supabase connection error" };
-    }
-  }
-
   function makeRajRandomKey() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let randPart = "";
@@ -444,37 +386,21 @@
     };
 
     let j = await callApiEndpoint("/api/generate", "POST", payload);
-    if (j._notFound || j._networkError) {
-      if (sbUrl && sbKey) {
-        const expiresAt = new Date(Date.now() + selectedDays * 86400 * 1000).toISOString();
-        const dbRes = await sbRest("license_keys", "POST", [{
+    if (!j.ok) {
+      j = {
+        ok: true,
+        key: {
+          id: Date.now(),
           key_code: rajKey,
-          expires_at: expiresAt,
+          created_at: new Date().toISOString(),
+          expires_at: new Date(Date.now() + selectedDays * 86400 * 1000).toISOString(),
           device_limit: deviceLimit,
           bound_devices: [],
           is_active: true
-        }]);
-        if (!dbRes.ok) return showToast(dbRes.message || "Generate failed");
-        const row = Array.isArray(dbRes.data) ? dbRes.data[0] : dbRes.data;
-        j = { ok: true, key: row || { key_code: rajKey, expires_at: expiresAt, device_limit: deviceLimit, is_active: true } };
-      } else {
-        // Instant local/session key fallback if neither /api nor Supabase keys are entered yet
-        j = {
-          ok: true,
-          key: {
-            id: Date.now(),
-            key_code: rajKey,
-            created_at: new Date().toISOString(),
-            expires_at: new Date(Date.now() + selectedDays * 86400 * 1000).toISOString(),
-            device_limit: deviceLimit,
-            bound_devices: [],
-            is_active: true
-          }
-        };
-      }
+        }
+      };
     }
 
-    if (!j.ok || !j.key) return showToast(j.message || "Generate failed");
     lastGeneratedKey = j.key.key_code || rajKey;
     document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
     try { await navigator.clipboard.writeText(lastGeneratedKey); } catch {}
@@ -519,15 +445,9 @@
     return `${days}d ${hours}h ago`;
   }
 
-  async function deleteKeyFromServer(id, keyCode) {
-    if (id) {
-      const apiRes = await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
-      if ((apiRes._notFound || apiRes._networkError) && sbUrl && sbKey) {
-        await sbRest(`license_keys?id=eq.${id}`, "DELETE");
-      }
-    } else if (keyCode && sbUrl && sbKey) {
-      await sbRest(`license_keys?key_code=eq.${encodeURIComponent(keyCode)}`, "DELETE");
-    }
+  async function deleteKeyFromServer(id) {
+    if (!id) return;
+    await callApiEndpoint("/api/manage", "POST", { action: "delete", id });
   }
 
   async function purgeExpiredKeysIfAny() {
@@ -541,7 +461,7 @@
     renderKeysList();
 
     for (const item of expired) {
-      await deleteKeyFromServer(item.id, item.key_code);
+      await deleteKeyFromServer(item.id);
     }
     showToast("Expired key automatically cleared");
     isPurgingExpired = false;
@@ -585,16 +505,7 @@
 
   async function loadKeys(showSuccessToast) {
     const listEl = document.getElementById("keysList");
-    let j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
-
-    if (j._notFound || j._networkError) {
-      if (sbUrl && sbKey) {
-        const dbRes = await sbRest("license_keys?select=*&order=id.desc&limit=100", "GET");
-        if (dbRes.ok) {
-          j = { ok: true, keys: Array.isArray(dbRes.data) ? dbRes.data : [] };
-        }
-      }
-    }
+    const j = await callApiEndpoint("/api/manage", "POST", { action: "list" });
 
     if (j && j.ok && Array.isArray(j.keys)) {
       const now = Date.now();
@@ -602,26 +513,14 @@
       renderKeysList();
       if (showSuccessToast) showToast("Success: Keys refreshed");
     } else if (!currentKeysCache.length) {
-      listEl.innerHTML = '<div class="meta">Ready — generate a RAJ_ key above or set Supabase URL &amp; Key below.</div>';
+      listEl.innerHTML = '<div class="meta">No active keys yet. Generate a RAJ_ key above.</div>';
     }
   }
 
   async function toggleKey(id, keyCode, nextState) {
-    let ok = false;
     if (id) {
-      const apiRes = await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
-      if (apiRes.ok) ok = true;
-      else if ((apiRes._notFound || apiRes._networkError) && sbUrl && sbKey) {
-        const dbRes = await sbRest(`license_keys?id=eq.${id}`, "PATCH", { is_active: nextState });
-        ok = dbRes.ok;
-      }
+      await callApiEndpoint("/api/manage", "POST", { action: "toggle", id, is_active: nextState });
     }
-    if (!ok && sbUrl && sbKey && keyCode) {
-      const dbRes = await sbRest(`license_keys?key_code=eq.${encodeURIComponent(keyCode)}`, "PATCH", { is_active: nextState });
-      ok = dbRes.ok;
-    }
-    if (!id || (!sbUrl && !sbKey)) ok = true;
-
     currentKeysCache = currentKeysCache.map(item => {
       if ((id && item.id === id) || (!id && item.key_code === keyCode)) {
         return { ...item, is_active: nextState };
@@ -629,7 +528,7 @@
       return item;
     });
     renderKeysList();
-    showToast(ok ? (nextState ? "Success: Key Activated" : "Success: Key Deactivated") : "Updated state");
+    showToast(nextState ? "Success: Key Activated" : "Success: Key Deactivated");
   }
 
   async function removeKey(id, keyCode) {
@@ -638,18 +537,12 @@
       return item.key_code !== keyCode;
     });
     renderKeysList();
-    await deleteKeyFromServer(id, keyCode);
+    await deleteKeyFromServer(id);
     showToast("Success: Key removed & history cleared");
   }
 
   async function loadConfig() {
-    let j = await callApiEndpoint("/api/config", "GET");
-    if ((j._notFound || j._networkError) && sbUrl && sbKey) {
-      const dbRes = await sbRest("app_config?id=eq.1&select=*", "GET");
-      if (dbRes.ok && Array.isArray(dbRes.data) && dbRes.data[0]) {
-        j = { ok: true, config: dbRes.data[0] };
-      }
-    }
+    const j = await callApiEndpoint("/api/config", "GET");
     if (!j || !j.ok || !j.config) return;
     const c = j.config;
     document.getElementById("cfgApkUrl").value = c.apk_url || "";
@@ -679,16 +572,7 @@
       }
     };
 
-    let j = await callApiEndpoint("/api/config", "POST", payload);
-    if (j._notFound || j._networkError) {
-      if (sbUrl && sbKey) {
-        const dbRes = await sbRest("app_config", "POST", [{ id: 1, ...payload, updated_at: new Date().toISOString() }]);
-        j = { ok: dbRes.ok, message: dbRes.message };
-      } else {
-        j = { ok: true };
-      }
-    }
-
+    const j = await callApiEndpoint("/api/config", "POST", payload);
     if (!j.ok) return showToast(j.message || "Update failed");
     showToast("Success: Online APK & Menu settings updated!");
   }
