@@ -1,603 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USER.PANEL — ADMIN</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Courier New", Courier, monospace;
-    }
-
-    body {
-      background: #12151b;
-      color: #ffffff;
-      min-height: 100vh;
-      padding: 16px;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 255, 85, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(0, 230, 77, 0.10), transparent 40%);
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: #181c24;
-      border: 1px solid rgba(0, 255, 85, 0.28);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid #00ff55;
-      box-shadow: 0 0 14px rgba(0, 255, 85, 0.45);
-      background: #101318;
-    }
-
-    .title {
-      font-size: 19px;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 1.5px;
-      color: #00ff55;
-      text-shadow: 0 0 10px rgba(0, 255, 85, 0.35);
-    }
-
-    .sub {
-      font-size: 11px;
-      color: #9aa4b2;
-      margin-top: 3px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #00ff55;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .row-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    /* 3D Neon Buttons */
-    .btn-3d {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.12s ease;
-      text-transform: uppercase;
-    }
-
-    .btn-3d:active {
-      transform: translateY(3px);
-    }
-
-    .btn-dark-3d {
-      background: linear-gradient(180deg, #2b313d, #1c2029);
-      color: #d8dee9;
-      border: 1px solid #384050;
-      box-shadow: 0 4px 0 #0e1116, 0 6px 14px rgba(0, 0, 0, 0.45);
-    }
-
-    .btn-dark-3d.active-pill {
-      background: linear-gradient(180deg, #00ff55, #00c844);
-      color: #09110c;
-      border-color: #7dffaa;
-      box-shadow: 0 4px 0 #007a29, 0 0 16px rgba(0, 255, 85, 0.45);
-    }
-
-    .btn-green-3d {
-      width: 100%;
-      background: linear-gradient(180deg, #1aff66, #00d647);
-      color: #07100a;
-      box-shadow: 0 5px 0 #007d2a, 0 8px 18px rgba(0, 255, 85, 0.35);
-      font-size: 13px;
-    }
-
-    .btn-blue-3d {
-      background: linear-gradient(180deg, #29b6f6, #0288d1);
-      color: #ffffff;
-      box-shadow: 0 4px 0 #01579b;
-    }
-
-    .btn-amber-3d {
-      background: linear-gradient(180deg, #ffca28, #f57c00);
-      color: #141008;
-      box-shadow: 0 4px 0 #a04f00;
-    }
-
-    .btn-red-3d {
-      background: linear-gradient(180deg, #ff5252, #d32f2f);
-      color: #ffffff;
-      box-shadow: 0 4px 0 #7f1d1d;
-    }
-
-    .generated-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      background: #101318;
-      border: 1px solid #2e3646;
-      border-radius: 10px;
-      padding: 12px;
-      color: #00ff55;
-      font-weight: 700;
-      font-size: 13px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #00ff55;
-    }
-
-    .key-item {
-      background: #12161d;
-      border: 1px solid #262d3b;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .key-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .key-code {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      word-break: break-all;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .badge-on {
-      background: rgba(0, 255, 85, 0.16);
-      color: #00ff55;
-      border: 1px solid #00ff55;
-    }
-
-    .badge-off {
-      background: rgba(255, 82, 82, 0.16);
-      color: #ff6b6b;
-      border: 1px solid #ff5252;
-    }
-
-    .key-meta {
-      font-size: 11px;
-      color: #9aa4b2;
-      margin-bottom: 10px;
-    }
-
-    .key-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #00ff55;
-      color: #08120c;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0, 255, 85, 0.45);
-      display: none;
-      z-index: 999;
-    }
-
-    .field-gap {
-      margin-bottom: 10px;
-    }
-
-    #lockScreen {
-      max-width: 420px;
-      margin: 60px auto 0 auto;
-      text-align: center;
-    }
-
-    #lockScreen .brand-logo {
-      width: 78px;
-      height: 78px;
-      margin-bottom: 12px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<title>USER.PANEL — ADMIN</title>
+<style>
+:root{
+  --bg:#0d1219;--panel:#171e28;--panel2:#101720;--line:#293747;
+  --green:#19f477;--green2:#00c95a;--text:#f3f7fb;--muted:#9aa9b9;
+  --red:#ff525d;--amber:#ffb52e;--blue:#25b9ff;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;padding:16px 12px 34px;color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(ellipse at 10% 0%,rgba(0,255,100,.12),transparent 35%),
+             radial-gradient(ellipse at 100% 80%,rgba(0,180,100,.09),transparent 38%),var(--bg);
+}
+button,input{font:inherit}
+.container{width:100%;max-width:720px;margin:0 auto}
+.card{
+  background:linear-gradient(145deg,#1a222d,#141b24);
+  border:1px solid rgba(25,244,119,.28);border-radius:18px;padding:17px;
+  margin:0 0 16px;box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.045);
+}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:15px;
+  border:2px solid var(--green);background:#0b1118;box-shadow:0 0 16px #00e65b55
+}
+.title{font-size:clamp(18px,4.5vw,23px);font-weight:900;font-style:italic;letter-spacing:1.2px;color:var(--green);overflow-wrap:anywhere}
+.sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:1px;margin-top:5px}
+.section-title{font-size:15px;font-weight:900;letter-spacing:1.3px;color:var(--green);margin:0 0 14px;text-transform:uppercase}
+.grid{display:grid;gap:10px}
+.days{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.devices{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:13px}
+.btn{
+  min-width:0;min-height:48px;padding:12px 10px;border:1px solid transparent;border-radius:13px;
+  font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;
+  transition:transform .12s ease,filter .12s ease;touch-action:manipulation;
+  box-shadow:0 4px 0 rgba(0,0,0,.38),0 8px 16px rgba(0,0,0,.18)
+}
+.btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn-green{background:linear-gradient(180deg,#27ff83,#00c95a);color:#07150c;border-color:#70ffad}
+.btn-blue{background:linear-gradient(180deg,#35c5ff,#078bd7);color:white;border-color:#76d9ff}
+.btn-red{background:linear-gradient(180deg,#ff626b,#d92c3b);color:white;border-color:#ff9298}
+.btn-amber{background:linear-gradient(180deg,#ffd04b,#f18a08);color:#241700;border-color:#ffe18a}
+.btn-dark{background:linear-gradient(180deg,#303a49,#202936);color:#e5edf7;border-color:#455164}
+.btn-dark.selected{background:linear-gradient(180deg,#22f47a,#00bf53);color:#06140b;border-color:#8affb6}
+.btn-full{width:100%}
+.field{width:100%;min-width:0;background:#0d141d;border:1px solid #344153;border-radius:12px;padding:14px;color:var(--text);font-size:14px;outline:none}
+.field::placeholder{color:#788697}
+.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #00ef6420}
+.field-gap{margin-bottom:11px}
+.generated{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
+.key-item{background:linear-gradient(145deg,#111923,#151d27);border:1px solid #303c4c;border-radius:15px;padding:14px;margin-top:12px;min-width:0}
+.key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.key-code{font-size:15px;font-weight:900;letter-spacing:.7px;overflow-wrap:anywhere;line-height:1.5}
+.badge{flex:0 0 auto;padding:5px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.badge-on{color:#35ff8a;background:#00e85b1c;border:1px solid #13e86a}
+.badge-off{color:#ff8b91;background:#ff52551c;border:1px solid #ff525d}
+.meta{font-size:11px;color:var(--muted);line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
+.timer{
+  background:#0b121a;border:1px solid #293748;border-radius:11px;padding:10px 11px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px
+}
+.timer-label{display:block;color:#8fa0b2;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
+.timer-value{display:block;color:#f1f7ff;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere}
+.timer .remaining .timer-value{color:var(--green)}
+.key-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.key-actions .btn{min-height:44px;font-size:11px;padding:10px 6px}
+.limit-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.limit-label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.8px}
+.limit-controls{display:flex;gap:6px}
+.limit-controls .btn{min-height:34px;padding:7px 10px;font-size:9px}
+.empty,.loading{color:var(--muted);font-size:13px;padding:10px 2px}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+.notice{font-size:10px;line-height:1.5;color:#a8b5c4;margin-top:10px}
+@media(min-width:560px){
+  body{padding:22px 18px 40px}.card{padding:21px;margin-bottom:18px}
+  .key-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .key-actions .btn{font-size:10px}
+}
+@media(max-width:360px){
+  body{padding:10px 8px 25px}.card{padding:13px;border-radius:15px}
+  .days{gap:6px}.days .btn{font-size:10px;padding:10px 4px}
+  .btn{font-size:11px}.key-actions{gap:7px}.key-actions .btn{font-size:9px}
+  .logo{width:49px;height:49px;flex-basis:49px}
+  .timer{grid-template-columns:1fr}
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:99;max-width:calc(100vw - 28px);padding:12px 18px;border-radius:999px;
+  background:var(--green);color:#06140b;font-size:12px;font-weight:900;text-align:center;
+  box-shadow:0 8px 24px #00e65b55;display:none
+}
+</style>
 </head>
 <body>
-  <!-- LOCK SCREEN -->
-  <div id="lockScreen" class="card">
-    <img class="brand-logo" src="./raj_app_icon.png" alt="Logo" />
-    <div class="title" style="margin-bottom: 6px;">ADMIN LOCKED</div>
-    <div class="sub" style="margin-bottom: 16px;">ENTER ADMIN PASSWORD TO UNLOCK PANEL</div>
-    <div class="field-gap">
-      <input type="password" id="adminPassInput" placeholder="Enter Admin Password..." />
+<main class="container">
+  <section class="card header">
+    <div class="brand">
+      <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <div class="title">USER.PANEL ADMIN</div>
+        <div class="sub">FIREBASE REALTIME SYNC • LIVE CONTROL</div>
+      </div>
     </div>
-    <button type="button" class="btn-3d btn-green-3d" onclick="unlockAdmin()">UNLOCK ADMIN</button>
-  </div>
+    <span class="badge badge-on">ONLINE PANEL</span>
+  </section>
 
-  <!-- MAIN ADMIN PANEL -->
-  <div id="adminPanel" class="container hidden">
-    <!-- Header & Logo -->
-    <div class="card header">
-      <div class="header-left">
-        <img id="adminLogo" class="brand-logo" src="./raj_app_icon.png" alt="Logo" />
-        <div>
-          <div class="title">USER.PANEL ADMIN</div>
-          <div class="sub">FIREBASE REALTIME SYNC • LIVE CONTROL</div>
+  <section class="card">
+    <h2 class="section-title">Generate Key</h2>
+    <div class="grid days" id="daysGroup">
+      <button class="btn btn-dark selected" data-days="3">3 DAYS</button>
+      <button class="btn btn-dark" data-days="7">7 DAYS</button>
+      <button class="btn btn-dark" data-days="15">15 DAYS</button>
+      <button class="btn btn-dark" data-days="30">30 DAYS</button>
+    </div>
+    <div class="grid devices" id="deviceGroup">
+      <button class="btn btn-dark selected" data-limit="1">1 DEVICE</button>
+      <button class="btn btn-dark" data-limit="0">UNLIMITED</button>
+    </div>
+    <button class="btn btn-green btn-full" id="generateBtn">GENERATE KEY</button>
+    <div class="generated">
+      <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
+      <button class="btn btn-blue" id="copyGeneratedBtn">COPY</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">APK Force Update</h2>
+    <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
+    <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
+    <div class="grid devices">
+      <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
+      <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
+    </div>
+    <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Keys (Auto-removes expired)</h2>
+    <div id="keysList" class="loading">Loading keys...</div>
+    <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY TIMER</span><span id="lastRefresh">Waiting for sync</span></div>
+    <p class="notice">Remaining time and elapsed time refresh every second. Device reset clears the saved device binding for that key.</p>
+  </section>
+</main>
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
+let selectedDays = 3;
+let selectedDeviceLimit = 1;
+let refreshTimer = null;
+let clockTimer = null;
+let toastTimer = null;
+let keyCache = {};
+const pendingDeletes = new Set();
+
+const $ = id => document.getElementById(id);
+function showToast(message){
+  const box=$("toastBox"); box.textContent=message; box.style.display="block";
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.style.display="none",2300);
+}
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function selectGroup(group,attribute,value){
+  document.querySelectorAll(`#${group} button`).forEach(button=>{
+    button.classList.toggle("selected",Number(button.dataset[attribute])===value);
+  });
+}
+$("daysGroup").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-days]"); if(!button)return;
+  selectedDays=Number(button.dataset.days); selectGroup("daysGroup","days",selectedDays);
+});
+$("deviceGroup").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-limit]"); if(!button)return;
+  selectedDeviceLimit=Number(button.dataset.limit); selectGroup("deviceGroup","limit",selectedDeviceLimit);
+});
+
+function randomKeyString(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+  const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
+  return `UP-${selectedDays}D-${part(0)}-${part(4)}`;
+}
+async function db(path,method="GET",body){
+  const options={method,headers:{"Content-Type":"application/json"}};
+  if(body!==undefined) options.body=JSON.stringify(body);
+  const response=await fetch(`${DB_URL}/${path}.json`,options);
+  if(!response.ok) throw new Error(`Firebase HTTP ${response.status}`);
+  return response.status===204?null:response.json();
+}
+async function generateAndSaveKey(){
+  const button=$("generateBtn"); button.disabled=true; button.textContent="SAVING...";
+  try{
+    let key=randomKeyString();
+    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString();
+    const now=Date.now(), expiry=now+selectedDays*86400000;
+    await db(`keys/${encodeURIComponent(key)}`,"PUT",{
+      key,active:true,status:"active",days:selectedDays,device_limit:selectedDeviceLimit,
+      locked_device:"",created_at:now,expiry
+    });
+    $("generatedKeyOutput").value=key; showToast("KEY GENERATED SUCCESSFULLY");
+    await loadAndCleanKeys();
+  }catch(error){console.error(error);showToast("KEY SAVE FAILED — CHECK FIREBASE RULES");}
+  finally{button.disabled=false;button.textContent="GENERATE KEY";}
+}
+async function copyText(value){
+  if(!value){showToast("KEY NOT FOUND");return;}
+  try{
+    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+    else{
+      const temp=document.createElement("textarea");temp.value=value;temp.style.position="fixed";temp.style.opacity="0";
+      document.body.appendChild(temp);temp.select();
+      if(!document.execCommand("copy")) throw new Error("Copy failed");
+      temp.remove();
+    }
+    showToast("KEY COPIED");
+  }catch(error){showToast("COPY FAILED — SELECT KEY MANUALLY");}
+}
+$("generateBtn").addEventListener("click",generateAndSaveKey);
+$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value));
+
+async function saveForceUpdate(enabled){
+  const url=$("updateUrlInput").value.trim();
+  const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
+  if(enabled && !/^https:\/\/\S+/i.test(url)){showToast("VALID HTTPS APK LINK DAALEIN");return;}
+  try{
+    await db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:Date.now()});
+    $("updateState").textContent=enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
+    showToast(enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED");
+  }catch(error){console.error(error);showToast("UPDATE SAVE FAILED");}
+}
+$("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
+$("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
+async function loadUpdateConfig(){
+  try{
+    const data=await db("app_update");
+    if(data){
+      $("updateUrlInput").value=data.apk_url||"";
+      $("updateMsgInput").value=data.message||"";
+      $("updateState").textContent=data.force_update?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
+    }else $("updateState").textContent="NO UPDATE CONFIG";
+  }catch(error){$("updateState").textContent="UPDATE CONFIG LOAD FAILED";console.error(error);}
+}
+function duration(ms){
+  if(ms<=0)return "0d 0h 0m 0s";
+  let seconds=Math.floor(ms/1000);
+  const days=Math.floor(seconds/86400);seconds%=86400;
+  const hours=Math.floor(seconds/3600);seconds%=3600;
+  const minutes=Math.floor(seconds/60);seconds%=60;
+  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+function dateText(timestamp){
+  if(!timestamp)return "Not recorded";
+  return new Date(Number(timestamp)).toLocaleString();
+}
+function renderKeys(){
+  const container=$("keysList"), now=Date.now();
+  // Hide expired keys immediately in the UI and permanently delete them from Firebase.
+  const entries=Object.entries(keyCache).filter(([key,info])=>{
+    const expiry=Number(info?.expiry)||0;
+    if(expiry>0 && now>=expiry){
+      deleteExpiredKey(key);
+      return false;
+    }
+    return true;
+  });
+  if(!entries.length){container.innerHTML='<div class="empty">No keys found.</div>';return;}
+  container.innerHTML=entries.map(([key,info])=>{
+    const active=info.active!==false && info.status!=="disabled";
+    const created=Number(info.created_at)||0, expiry=Number(info.expiry)||0;
+    const hasExpiry=expiry>0;
+    const remaining=hasExpiry?duration(expiry-now):"NO EXPIRY";
+    const elapsed=created?duration(Math.max(0,now-created)):"UNKNOWN";
+    const deviceLimit=Number(info.device_limit)===0?0:1;
+    const deviceText=deviceLimit===0?"UNLIMITED":"1 DEVICE";
+    const encoded=encodeURIComponent(key);
+    return `<article class="key-item">
+      <div class="key-top">
+        <div class="key-code">${safeText(key)}</div>
+        <span class="badge ${active?"badge-on":"badge-off"}">${active?"ACTIVE":"DISABLED"}</span>
+      </div>
+      <div class="meta">${deviceText} &nbsp;•&nbsp; Created: ${safeText(dateText(created))}<br>Expires: ${hasExpiry?safeText(dateText(expiry)):"Never"}</div>
+      <div class="timer">
+        <div class="remaining"><span class="timer-label">TIME REMAINING</span><span class="timer-value">${remaining}</span></div>
+        <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value">${elapsed}</span></div>
+      </div>
+      <div class="limit-row">
+        <span class="limit-label">DEVICE LIMIT</span>
+        <div class="limit-controls">
+          <button class="btn btn-dark ${deviceLimit===1?"selected":""}" data-action="limit" data-limit="1" data-key="${safeText(encoded)}">1 DEVICE</button>
+          <button class="btn btn-dark ${deviceLimit===0?"selected":""}" data-action="limit" data-limit="0" data-key="${safeText(encoded)}">UNLIMITED</button>
         </div>
       </div>
-      <button type="button" class="btn-3d btn-red-3d" onclick="lockAdmin()">LOCK</button>
-    </div>
-
-    <!-- Key Generator -->
-    <div class="card">
-      <div class="section-title">Generate Key</div>
-
-      <div class="days-grid" id="daysGroup">
-        <button type="button" class="btn-3d btn-dark-3d active-pill" data-days="3">3 DAYS</button>
-        <button type="button" class="btn-3d btn-dark-3d" data-days="7">7 DAYS</button>
-        <button type="button" class="btn-3d btn-dark-3d" data-days="15">15 DAYS</button>
-        <button type="button" class="btn-3d btn-dark-3d" data-days="30">30 DAYS</button>
+      <div class="key-actions">
+        <button class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
+        <button class="btn btn-amber" data-action="reset" data-key="${safeText(encoded)}">RESET DEVICE</button>
+        <button class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">${active?"ACTIVATE":"ACTIVATE"}</button>
+        <button class="btn btn-amber" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
+        <button class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
       </div>
-
-      <div class="row-grid" id="deviceGroup">
-        <button type="button" class="btn-3d btn-dark-3d active-pill" data-limit="1">1 DEVICE</button>
-        <button type="button" class="btn-3d btn-dark-3d" data-limit="0">UNLIMITED</button>
-      </div>
-
-      <button type="button" class="btn-3d btn-green-3d" onclick="generateAndSaveKey()">GENERATE KEY</button>
-
-      <div class="generated-box">
-        <input type="text" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi..." />
-        <button type="button" class="btn-3d btn-blue-3d" onclick="copyGeneratedKey()">COPY</button>
-      </div>
-    </div>
-
-    <!-- Force APK Update -->
-    <div class="card">
-      <div class="section-title">APK Force Update</div>
-      <div class="field-gap">
-        <input type="text" id="updateUrlInput" placeholder="New APK Download Link (https://...)" />
-      </div>
-      <div class="field-gap">
-        <input type="text" id="updateMsgInput" placeholder="Update Message (e.g. New version available, download to continue)" />
-      </div>
-      <div class="row-grid">
-        <button type="button" class="btn-3d btn-green-3d" onclick="saveForceUpdate(true)">ENABLE UPDATE</button>
-        <button type="button" class="btn-3d btn-red-3d" onclick="saveForceUpdate(false)">DISABLE UPDATE</button>
-      </div>
-    </div>
-
-    <!-- Active Keys List -->
-    <div class="card">
-      <div class="section-title">Active Keys (Auto-Removes Expired)</div>
-      <div id="keysList">Loading...</div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastBox"></div>
-
-  <script>
-    const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
-    const ADMIN_PASS = "RAJ786"; // Apna password yahan badal sakte hain
-
-    let selectedDays = 3;
-    let selectedDeviceLimit = 1;
-    let refreshTimer = null;
-
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.style.display = "none";
-      }, 2200);
+    </article>`;
+  }).join("");
+}
+async function deleteExpiredKey(key){
+  if(pendingDeletes.has(key)) return;
+  pendingDeletes.add(key);
+  try{
+    // DELETE removes the complete /keys/{key} record, not just its active flag.
+    await db(`keys/${encodeURIComponent(key)}`,"DELETE");
+    delete keyCache[key];
+    renderKeys();
+  }catch(error){
+    console.error("Expired key deletion failed:",key,error);
+    $("lastRefresh").textContent="Delete failed — check Firebase Rules";
+  }finally{
+    pendingDeletes.delete(key);
+  }
+}
+async function loadAndCleanKeys(){
+  try{
+    const data=await db("keys");
+    if(!data){keyCache={};renderKeys();$("lastRefresh").textContent="Synced just now";return;}
+    const now=Date.now(), keep={};
+    for(const [key,info] of Object.entries(data)){
+      const expiry=Number(info?.expiry)||0;
+      if(expiry>0 && now>=expiry){
+        // Delete the entire Firebase node; never retain an expired key in local cache.
+        await deleteExpiredKey(key);
+      }else keep[key]=info||{};
     }
-
-    function unlockAdmin() {
-      const entered = document.getElementById("adminPassInput").value.trim();
-      if (entered === ADMIN_PASS) {
-        sessionStorage.setItem("up_admin_unlocked", "1");
-        showAdminUI();
-        showToast("ADMIN UNLOCKED");
-      } else {
-        showToast("WRONG PASSWORD");
+    keyCache=keep;renderKeys();$("lastRefresh").textContent="Synced "+new Date().toLocaleTimeString();
+  }catch(error){
+    console.error(error);$("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
+  }
+}
+async function keyAction(action,key,button){
+  const path=`keys/${encodeURIComponent(key)}`;
+  try{
+    if(action==="copy"){await copyText(key);return;}
+    // Do not allow any management action on a key that has already expired.
+    if(action!=="remove"){
+      const current=await db(path);
+      if(!current){delete keyCache[key];renderKeys();showToast("KEY DOES NOT EXIST — REMOVED");return;}
+      const expiry=Number(current.expiry)||0;
+      if(expiry>0 && Date.now()>=expiry){
+        await deleteExpiredKey(key);showToast("KEY EXPIRED AND DELETED");return;
       }
     }
-
-    function lockAdmin() {
-      sessionStorage.removeItem("up_admin_unlocked");
-      if (refreshTimer) clearInterval(refreshTimer);
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("adminPanel").classList.add("hidden");
-      document.getElementById("lockScreen").classList.remove("hidden");
-      showToast("ADMIN LOCKED");
+    if(action==="reset"){
+      if(!confirm(`Reset device binding for ${key}?`))return;
+      await db(path,"PATCH",{locked_device:"",device_id:"",bound_device:""});
+      showToast("DEVICE BINDING RESET");
+    }else if(action==="activate"){
+      await db(path,"PATCH",{active:true,status:"active"});showToast("KEY ACTIVATED");
+    }else if(action==="deactivate"){
+      await db(path,"PATCH",{active:false,status:"disabled"});showToast("KEY DEACTIVATED");
+    }else if(action==="remove"){
+      if(!confirm(`Permanently remove key ${key}? This deletes its complete Firebase record.`))return;
+      await db(path,"DELETE");
+      delete keyCache[key];
+      renderKeys();
+      showToast("KEY PERMANENTLY DELETED");
+    }else if(action==="limit"){
+      const limit=Number(button.dataset.limit);
+      await db(path,"PATCH",{device_limit:limit});
+      showToast(limit===0?"DEVICE LIMIT: UNLIMITED":"DEVICE LIMIT: 1 DEVICE");
     }
-
-    function showAdminUI() {
-      document.getElementById("lockScreen").classList.add("hidden");
-      document.getElementById("adminPanel").classList.remove("hidden");
-      loadUpdateConfig();
-      loadAndCleanKeys();
-      if (refreshTimer) clearInterval(refreshTimer);
-      refreshTimer = setInterval(loadAndCleanKeys, 30000);
-    }
-
-    document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlockAdmin();
-    });
-
-    document.querySelectorAll("#daysGroup button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#daysGroup button").forEach((b) => b.classList.remove("active-pill"));
-        btn.classList.add("active-pill");
-        selectedDays = parseInt(btn.dataset.days, 10);
-      });
-    });
-
-    document.querySelectorAll("#deviceGroup button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#deviceGroup button").forEach((b) => b.classList.remove("active-pill"));
-        btn.classList.add("active-pill");
-        selectedDeviceLimit = parseInt(btn.dataset.limit, 10);
-      });
-    });
-
-    function randomKeyString() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const part = (len) => {
-        let out = "";
-        for (let i = 0; i < len; i++) {
-          out += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return out;
-      };
-      return "UP-" + selectedDays + "D-" + part(4) + "-" + part(4);
-    }
-
-    async function generateAndSaveKey() {
-      const key = randomKeyString();
-      const now = Date.now();
-      const expiry = now + selectedDays * 24 * 60 * 60 * 1000;
-
-      const payload = {
-        key: key,
-        active: true,
-        status: "active",
-        days: selectedDays,
-        device_limit: selectedDeviceLimit,
-        locked_device: "",
-        created_at: now,
-        expiry: expiry
-      };
-
-      try {
-        const res = await fetch(`${DB_URL}/keys/${encodeURIComponent(key)}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("DB Error");
-        document.getElementById("generatedKeyOutput").value = key;
-        showToast("SUCCESS: KEY GENERATED");
-        loadAndCleanKeys();
-      } catch (e) {
-        showToast("FAILED TO SAVE KEY");
-      }
-    }
-
-    function copyGeneratedKey() {
-      const input = document.getElementById("generatedKeyOutput");
-      if (!input.value) {
-        showToast("PEHLE KEY GENERATE KAREIN");
-        return;
-      }
-      navigator.clipboard.writeText(input.value).then(() => {
-        showToast("COPIED TO CLIPBOARD");
-      }).catch(() => {
-        input.select();
-        document.execCommand("copy");
-        showToast("COPIED");
-      });
-    }
-
-    async function setKeyActive(key, active) {
-      try {
-        await fetch(`${DB_URL}/keys/${encodeURIComponent(key)}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            active: active,
-            status: active ? "active" : "disabled"
-          })
-        });
-        showToast(active ? "KEY ACTIVATED" : "KEY DEACTIVATED");
-        loadAndCleanKeys();
-      } catch (e) {
-        showToast("UPDATE FAILED");
-      }
-    }
-
-    async function removeKey(key) {
-      try {
-        await fetch(`${DB_URL}/keys/${encodeURIComponent(key)}.json`, {
-          method: "DELETE"
-        });
-        showToast("KEY REMOVED");
-        loadAndCleanKeys();
-      } catch (e) {
-        showToast("REMOVE FAILED");
-      }
-    }
-
-    function formatRemaining(expiry) {
-      const diff = expiry - Date.now();
-      if (diff <= 0) return "EXPIRED";
-      const hrs = Math.floor(diff / (1000 * 60 * 60));
-      const days = Math.floor(hrs / 24);
-      const remHrs = hrs % 24;
-      return days > 0 ? `${days}d ${remHrs}h left` : `${remHrs}h left`;
-    }
-
-    async function loadAndCleanKeys() {
-      const container = document.getElementById("keysList");
-      try {
-        const res = await fetch(`${DB_URL}/keys.json`);
-        const data = await res.json();
-        if (!data) {
-          container.innerHTML = `<div class="sub">Koi active key nahi hai.</div>`;
-          return;
-        }
-
-        const now = Date.now();
-        const validEntries = [];
-
-        for (const [key, info] of Object.entries(data)) {
-          const expiry = info && info.expiry ? Number(info.expiry) : 0;
-          if (expiry > 0 && now >= expiry) {
-            await fetch(`${DB_URL}/keys/${encodeURIComponent(key)}.json`, { method: "DELETE" });
-          } else {
-            validEntries.push([key, info || {}]);
-          }
-        }
-
-        if (validEntries.length === 0) {
-          container.innerHTML = `<div class="sub">Koi active key nahi hai.</div>`;
-          return;
-        }
-
-        container.innerHTML = validEntries.map(([key, info]) => {
-          const isActive = info.active !== false && info.status !== "disabled";
-          const limitText = Number(info.device_limit) === 0 ? "UNLIMITED DEVICE" : "1 DEVICE";
-          const timeText = info.expiry ? formatRemaining(Number(info.expiry)) : "NO EXPIRY";
-          const safeKey = key.replace(/'/g, "\\'");
-
-          return `
-            <div class="key-item">
-              <div class="key-top">
-                <div class="key-code">${key}</div>
-                <span class="badge ${isActive ? "badge-on" : "badge-off"}">${isActive ? "ACTIVE" : "DISABLED"}</span>
-              </div>
-              <div class="key-meta">${limitText} • ${timeText}</div>
-              <div class="key-actions">
-                <button type="button" class="btn-3d btn-green-3d" onclick="setKeyActive('${safeKey}', true)">ACTIVATE</button>
-                <button type="button" class="btn-3d btn-amber-3d" onclick="setKeyActive('${safeKey}', false)">DEACTIVATE</button>
-                <button type="button" class="btn-3d btn-red-3d" onclick="removeKey('${safeKey}')">REMOVE</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } catch (e) {
-        container.innerHTML = `<div class="sub">Keys load karne mein error aaya.</div>`;
-      }
-    }
-
-    async function saveForceUpdate(enabled) {
-      const url = document.getElementById("updateUrlInput").value.trim();
-      const msg = document.getElementById("updateMsgInput").value.trim() || "New update available. Download to continue.";
-
-      if (enabled && !url) {
-        showToast("APK UPDATE LINK DAALEIN");
-        return;
-      }
-
-      try {
-        await fetch(`${DB_URL}/app_update.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            force_update: enabled,
-            apk_url: url,
-            message: msg,
-            updated_at: Date.now()
-          })
-        });
-        showToast(enabled ? "FORCE UPDATE ENABLED" : "FORCE UPDATE DISABLED");
-      } catch (e) {
-        showToast("SAVE FAILED");
-      }
-    }
-
-    async function loadUpdateConfig() {
-      try {
-        const res = await fetch(`${DB_URL}/app_update.json`);
-        const data = await res.json();
-        if (data) {
-          if (data.apk_url) document.getElementById("updateUrlInput").value = data.apk_url;
-          if (data.message) document.getElementById("updateMsgInput").value = data.message;
-        }
-      } catch (e) {}
-    }
-
-    if (sessionStorage.getItem("up_admin_unlocked") === "1") {
-      showAdminUI();
-    }
-  </script>
+    await loadAndCleanKeys();
+  }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES");}
+}
+$("keysList").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-action]");if(!button)return;
+  const key=decodeURIComponent(button.dataset.key);
+  keyAction(button.dataset.action,key,button);
+});
+async function startPanel(){
+  await Promise.all([loadUpdateConfig(),loadAndCleanKeys()]);
+  clearInterval(refreshTimer);clearInterval(clockTimer);
+  refreshTimer=setInterval(loadAndCleanKeys,30000);
+  clockTimer=setInterval(renderKeys,1000);
+}
+startPanel();
+</script>
 </body>
 </html>
