@@ -3,155 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090716">
-<title>USER.PANEL — PRO ADMIN</title>
+<meta name="theme-color" content="#14040b">
+<title>USER.PANEL — PRO 3D RUBY ADMIN</title>
 <style>
 :root{
-  --bg:#090716;--panel:#15102b;--panel2:#0e0b1f;--line:#2d2252;
-  --cyan:#22d3ee;--pink:#ec4899;--purple:#a855f7;--green:#22f47a;
-  --text:#f5f7ff;--muted:#a49ec4;--red:#ff525d;--amber:#ffb52e;--blue:#38bdf8;
+  --bg:#09040b;--panel:#240814;--panel2:#09152b;--line:#fb7185;
+  --rose:#fb7185;--crimson:#e11d48;--ruby:#9f1239;--blue:#2563eb;--cyan:#38bdf8;
+  --ice:#ffe4e6;--green:#10b981;--text:#fff1f2;--muted:#fda4af;--red:#ff525d;--amber:#fbbf24;
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{
   margin:0;min-height:100vh;padding:16px 12px 38px;color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  background:radial-gradient(ellipse at 12% 0%,rgba(236,72,153,.16),transparent 38%),
-             radial-gradient(ellipse at 92% 15%,rgba(34,211,238,.14),transparent 40%),
-             radial-gradient(ellipse at 50% 100%,rgba(168,85,247,.14),transparent 42%),var(--bg);
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(ellipse at 12% 0%,rgba(225,29,72,.28),transparent 42%),
+             radial-gradient(ellipse at 90% 14%,rgba(37,99,235,.22),transparent 44%),
+             radial-gradient(ellipse at 50% 100%,rgba(159,18,57,.22),transparent 48%),var(--bg);
 }
 button,input,label{font:inherit}
 .container{width:100%;max-width:740px;margin:0 auto}
 .card{
-  background:linear-gradient(150deg,rgba(28,18,58,.92),rgba(13,10,28,.95));
-  border:1px solid rgba(232,121,249,.32);border-radius:20px;padding:18px;
-  margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);
+  background:linear-gradient(150deg,rgba(84,11,34,.92),rgba(7,21,46,.96));
+  border:1.5px solid rgba(251,113,133,.55);border-radius:22px;padding:18px;
+  margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.55),inset 0 1px rgba(255,228,230,.16);
 }
-.header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(34,211,238,.38)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(251,113,133,.68)}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}
 .logo{
   width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
-  border:2px solid var(--cyan);background:#0b081a;box-shadow:0 0 18px rgba(34,211,238,.35)
+  border:2px solid var(--rose);background:#1b0711;box-shadow:0 0 18px rgba(251,113,133,.42)
 }
-.title{font-size:clamp(18px,4.5vw,23px);font-weight:900;font-style:italic;letter-spacing:1.2px;color:var(--cyan);overflow-wrap:anywhere}
-.sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.9px;margin-top:4px}
+.title{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:clamp(19px,4.6vw,24px);font-weight:900;font-style:italic;letter-spacing:1.1px;
+  color:#ffe4e6;overflow-wrap:anywhere
+}
+.sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.7px;margin-top:4px;font-weight:700}
 
 .menu-tabs{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
   margin:0 0 16px;
 }
 .menu-tab{
-  min-height:52px;padding:10px 8px;border-radius:15px;cursor:pointer;
-  border:1px solid #3c2d6b;background:linear-gradient(180deg,#1a1336,#100c24);
-  color:#cfc9eb;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  min-height:52px;padding:9px 6px;border-radius:15px;cursor:pointer;
+  border:1.5px solid rgba(251,113,133,.38);background:linear-gradient(180deg,#2b0814,#08152b);
+  color:#ffe4e6;font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  box-shadow:0 4px 0 rgba(0,0,0,.42);transition:transform .12s ease,border-color .15s ease;
+  box-shadow:0 4px 0 rgba(0,0,0,.48);transition:transform .12s ease,border-color .15s ease;
 }
-.menu-tab span.tab-sub{font-size:9px;font-weight:700;letter-spacing:.4px;color:#9890bd}
+.menu-tab span.tab-sub{font-family:system-ui,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#fda4af}
 .menu-tab.active{
-  background:linear-gradient(135deg,#ec4899,#7c3aed,#06b6d4);
-  color:#ffffff;border-color:#f5d0fe;
-  box-shadow:0 6px 18px rgba(168,85,247,.38);
+  background:linear-gradient(135deg,#e11d48,#be123c,#1d4ed8);
+  color:#ffffff;border-color:#fda4af;
+  box-shadow:0 6px 18px rgba(225,29,72,.45);
 }
-.menu-tab.active span.tab-sub{color:#f0f9ff}
+.menu-tab.active span.tab-sub{color:#fff1f2}
 .menu-panel{display:none}
 .menu-panel.active{display:block}
 
-.section-title{font-size:15px;font-weight:900;letter-spacing:1.2px;color:#f0abfc;margin:0 0 12px;text-transform:uppercase}
+.section-title{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:16px;font-weight:900;letter-spacing:.9px;color:#ffe4e6;margin:0 0 12px;text-transform:uppercase
+}
 .grid{display:grid;gap:10px}
 .days{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
 .two-col{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
 .btn{
-  min-width:0;min-height:46px;padding:11px 8px;border:1px solid transparent;border-radius:13px;
-  font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;
+  min-width:0;min-height:46px;padding:11px 8px;border:1.4px solid transparent;border-radius:14px;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;
   transition:transform .12s ease,filter .12s ease;touch-action:manipulation;
-  box-shadow:0 4px 0 rgba(0,0,0,.42),0 8px 16px rgba(0,0,0,.22);
+  box-shadow:0 4px 0 rgba(0,0,0,.48),0 8px 16px rgba(0,0,0,.28);
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
 }
-.btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.45)}
-.btn-green{background:linear-gradient(180deg,#2bff88,#00c458);color:#06160c;border-color:#86ffb8}
-.btn-cyan{background:linear-gradient(180deg,#38e8ff,#0891b2);color:#05141a;border-color:#a5f3fc}
-.btn-pink{background:linear-gradient(180deg,#f472b6,#c026d3);color:white;border-color:#fbcfe8}
-.btn-blue{background:linear-gradient(180deg,#38bdf8,#1d4ed8);color:white;border-color:#bae6fd}
-.btn-red{background:linear-gradient(180deg,#ff626b,#d92c3b);color:white;border-color:#ff9298}
-.btn-amber{background:linear-gradient(180deg,#ffd04b,#f18a08);color:#241700;border-color:#ffe18a}
-.btn-dark{background:linear-gradient(180deg,#2a2147,#19132e);color:#ece9ff;border-color:#443573}
-.btn-dark.selected{background:linear-gradient(180deg,#ec4899,#7c3aed);color:white;border-color:#f5d0fe}
+.btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.48)}
+.btn-green{background:linear-gradient(180deg,#10b981,#047857);color:#ffffff;border-color:#a7f3d0}
+.btn-cyan{background:linear-gradient(135deg,#e11d48,#be123c,#1d4ed8);color:#ffffff;border-color:#fda4af}
+.btn-blue{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;border-color:#93c5fd}
+.btn-red{background:linear-gradient(180deg,#f43f5e,#9f1239);color:#ffffff;border-color:#fda4af}
+.btn-amber{background:linear-gradient(180deg,#f59e0b,#b45309);color:#ffffff;border-color:#fde68a}
+.btn-dark{background:linear-gradient(180deg,#240814,#08152b);color:#ffe4e6;border-color:rgba(251,113,133,.36)}
+.btn-dark.selected{
+  background:linear-gradient(135deg,#881337,#132e5c);color:#ffffff;border-color:#fb7185;
+  box-shadow:0 0 12px rgba(251,113,133,.35)
+}
 .btn-full{width:100%}
 .field{
-  width:100%;min-width:0;background:#0a0817;border:1px solid #392c63;border-radius:12px;
-  padding:12px 14px;color:var(--text);font-size:13px;outline:none
+  width:100%;min-width:0;background:#14050d;border:1.5px solid rgba(251,113,133,.45);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;font-weight:700;outline:none
 }
-.field::placeholder{color:#7c769c}
-.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.field::placeholder{color:#fda4af}
+.field:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(251,113,133,.22)}
 .field-gap{margin-bottom:10px}
-.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.8px;color:#b8b2d8;margin-bottom:5px;text-transform:uppercase}
+.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:#fda4af;margin-bottom:5px;text-transform:uppercase}
 .generated{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
 .mod-box{
-  background:linear-gradient(145deg,rgba(16,12,34,.92),rgba(10,8,22,.96));
-  border:1px solid #352761;border-radius:15px;padding:14px;margin-bottom:13px
+  background:linear-gradient(145deg,rgba(46,8,21,.92),rgba(7,21,46,.95));
+  border:1.4px solid rgba(251,113,133,.4);border-radius:16px;padding:14px;margin-bottom:13px
 }
 .mod-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.mod-name{font-size:13px;font-weight:900;color:#67e8f9;letter-spacing:.7px}
-.mod-tag{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;background:#241547;color:#f5d0fe;border:1px solid #c084fc}
+.mod-name{font-family:"Arial Narrow","Roboto Condensed",sans-serif;font-size:14px;font-weight:900;color:#ffe4e6;letter-spacing:.6px}
+.mod-tag{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;background:#2b0814;color:#fda4af;border:1px solid #fb7185}
 .step-box{
-  background:#0b081a;border:1px solid #2e2254;border-radius:12px;padding:10px;margin-bottom:10px
+  background:#12050c;border:1px solid rgba(251,113,133,.32);border-radius:12px;padding:10px;margin-bottom:10px
 }
-.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#f0abfc;margin-bottom:8px;display:block}
+.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#fda4af;margin-bottom:8px;display:block}
 .zip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
-.zip-slot{background:#0c091c;border:1px dashed #4b3882;border-radius:12px;padding:10px}
+.zip-slot{background:#12050c;border:1px dashed rgba(251,113,133,.5);border-radius:12px;padding:10px}
 .zip-slot-title{font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:7px;display:block}
 .zip-on-title{color:#34d399}
 .zip-off-title{color:#fbbf24}
-.zip-info{font-size:10px;color:#b4aecf;margin-top:7px;word-break:break-all;line-height:1.4}
-.key-item{background:linear-gradient(145deg,#130f29,#191336);border:1px solid #362961;border-radius:16px;padding:14px;margin-top:12px;min-width:0}
+.zip-info{font-size:10px;color:#fecdd3;margin-top:7px;word-break:break-all;line-height:1.4}
+.key-item{
+  background:linear-gradient(145deg,rgba(43,8,20,.94),rgba(8,21,43,.96));
+  border:1.5px solid rgba(251,113,133,.45);border-radius:16px;padding:14px;margin-top:12px;min-width:0
+}
 .key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.key-code{font-size:15px;font-weight:900;letter-spacing:.7px;overflow-wrap:anywhere;line-height:1.5}
+.key-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;font-weight:900;letter-spacing:.6px;overflow-wrap:anywhere;line-height:1.5;color:#ffffff
+}
 .badge{flex:0 0 auto;padding:5px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.5px}
-.badge-on{color:#35ff8a;background:#00e85b1c;border:1px solid #13e86a}
-.badge-off{color:#ff8b91;background:#ff52551c;border:1px solid #ff525d}
+.badge-on{color:#a7f3d0;background:#065f4655;border:1px solid #10b981}
+.badge-pending{color:#fecdd3;background:#88133766;border:1px solid #fb7185}
+.badge-off{color:#ffe4e6;background:#9f123966;border:1px solid #f43f5e}
 .id-box{
-  background:#0a0817;border:1px solid #352761;border-radius:12px;padding:9px 11px;
-  font-size:11px;color:#67e8f9;font-weight:800;line-height:1.6;margin:8px 0;overflow-wrap:anywhere
+  background:#12050c;border:1px solid rgba(251,113,133,.36);border-radius:12px;padding:10px 12px;
+  font-size:11px;color:#ffe4e6;font-weight:700;line-height:1.65;margin:8px 0;overflow-wrap:anywhere
+}
+.detail-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 0;border-bottom:1px solid rgba(251,113,133,.16)
+}
+.detail-row:last-child{border-bottom:none}
+.detail-copy-btn{
+  flex:0 0 auto;padding:5px 9px;border-radius:8px;border:1px solid #fda4af;
+  background:linear-gradient(90deg,#e11d48,#1d4ed8);color:#ffffff;
+  font-size:9.5px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-transform:uppercase
 }
 .meta{font-size:11px;color:var(--muted);line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
 .timer{
-  background:#090715;border:1px solid #2d2252;border-radius:12px;padding:10px 11px;
+  background:#12050c;border:1px solid rgba(251,113,133,.34);border-radius:12px;padding:10px 11px;
   display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px
 }
-.timer-label{display:block;color:#9892b8;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
-.timer-value{display:block;color:#f5f7ff;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere}
-.timer .remaining .timer-value{color:var(--cyan)}
+.timer-label{display:block;color:#fda4af;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
+.timer-value{
+  display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#fff1f2;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere
+}
+.timer .remaining .timer-value{color:#38bdf8}
 .key-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .key-actions .btn{min-height:40px;font-size:10px;padding:8px 6px}
+.req-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .empty,.loading{color:var(--muted);font-size:13px;padding:10px 2px}
-.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:6px;box-shadow:0 0 8px var(--cyan)}
-.notice{font-size:11px;line-height:1.55;color:#b2accf;margin-top:8px}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px;font-weight:700}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fb7185;margin-right:6px;box-shadow:0 0 8px #fb7185}
+.notice{font-size:11px;line-height:1.55;color:#fecdd3;margin-top:8px}
 @media(min-width:560px){
   body{padding:22px 18px 42px}.card{padding:21px;margin-bottom:18px}
   .key-actions{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .menu-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
   .days{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:460px){
   .zip-grid{grid-template-columns:1fr}
-  .menu-tabs{gap:7px}
-  .menu-tab{font-size:10px;padding:9px 5px}
-}
-@media(max-width:360px){
-  body{padding:10px 8px 25px}.card{padding:14px;border-radius:16px}
-  .days{gap:6px}.days .btn{font-size:9px;padding:10px 4px}
-  .btn{font-size:10px}.key-actions{gap:6px}
-  .logo{width:49px;height:49px;flex-basis:49px}
-  .timer{grid-template-columns:1fr}
 }
 .toast{
   position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
   z-index:99;max-width:calc(100vw - 28px);padding:12px 18px;border-radius:999px;
-  background:linear-gradient(90deg,#22d3ee,#e879f9);color:#080614;font-size:12px;font-weight:900;text-align:center;
-  box-shadow:0 8px 24px rgba(232,121,249,.4);display:none
+  background:linear-gradient(90deg,#e11d48,#be123c,#1d4ed8);color:#ffffff;
+  border:1px solid #fda4af;font-size:12px;font-weight:900;text-align:center;
+  box-shadow:0 8px 24px rgba(225,29,72,.45);display:none
 }
 </style>
 </head>
@@ -161,8 +189,8 @@ button,input,label{font:inherit}
     <div class="brand">
       <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
       <div>
-        <div class="title">USER.PANEL 3D ADMIN</div>
-        <div class="sub">REALTIME FIREBASE SYNC • ONE-DEVICE ID BINDING</div>
+        <div class="title">USER.PANEL 3D RUBY ADMIN</div>
+        <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
       </div>
     </div>
     <span class="badge badge-on">LIVE SYNC</span>
@@ -176,6 +204,10 @@ button,input,label{font:inherit}
     <button type="button" class="menu-tab" data-menu="menu2">
       MENU 2
       <span class="tab-sub">KEYS &amp; ID</span>
+    </button>
+    <button type="button" class="menu-tab" data-menu="menu4">
+      PAYMENTS
+      <span class="tab-sub">UTR APPROVAL</span>
     </button>
     <button type="button" class="menu-tab" data-menu="menu3">
       MENU 3
@@ -338,6 +370,16 @@ button,input,label{font:inherit}
     </section>
   </div>
 
+  <div class="menu-panel" id="menu4">
+    <section class="card">
+      <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
+      <p class="notice" style="margin-top:0;margin-bottom:10px">
+        User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. <b>DELETE / REJECT</b> dabane par request aur generated key dono permanent delete/revoke ho jayenge.
+      </p>
+      <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
+    </section>
+  </div>
+
   <div class="menu-panel" id="menu3">
     <section class="card">
       <h2 class="section-title">Menu 3 — APK Force Update</h2>
@@ -362,6 +404,7 @@ let refreshTimer = null;
 let clockTimer = null;
 let toastTimer = null;
 let keyCache = {};
+let requestsCache = {};
 const pendingDeletes = new Set();
 
 const zipStore = {
@@ -457,6 +500,14 @@ function generateBindingId(){
   return `ID-${p1}-${p2}`;
 }
 
+function randomKeyString(labelOverride){
+  const lbl = labelOverride || selectedLabel;
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+  const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
+  return `UP-${lbl}-${part(0)}-${part(4)}`;
+}
+
 async function unbindKeyDevice(key){
   const path=`keys/${encodeURIComponent(key)}`;
   const freshId=generateBindingId();
@@ -464,6 +515,15 @@ async function unbindKeyDevice(key){
   await db(`${path}/bound_id`,"PUT",freshId);
   await db(`${path}/device_bound_at`,"PUT",0);
   return freshId;
+}
+
+async function revokeKeyPermanently(rawKey){
+  const normKey = String(rawKey || "").trim().toUpperCase();
+  if(!normKey) return;
+  const enc = encodeURIComponent(normKey);
+  await db(`revoked_keys/${enc}`,"PUT",true);
+  await db(`keys/${enc}`,"DELETE");
+  delete keyCache[normKey];
 }
 
 async function saveButtonConfigs(){
@@ -608,18 +668,11 @@ async function loadButtonConfigs(){
   }
 }
 
-function randomKeyString(){
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
-  const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
-  return `UP-${selectedLabel}-${part(0)}-${part(4)}`;
-}
-
 async function generateAndSaveKey(){
   const button=$("generateBtn"); button.disabled=true; button.textContent="SAVING...";
   try{
-    let key=randomKeyString();
-    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString();
+    let key=randomKeyString(selectedLabel);
+    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(selectedLabel);
     const now=Date.now(), durationMs=selectedDays*86400000, expiry=now+durationMs;
     const assignedId=generateBindingId();
     await db(`keys/${encodeURIComponent(key)}`,"PUT",{
@@ -633,21 +686,22 @@ async function generateAndSaveKey(){
   finally{button.disabled=false;button.textContent="GENERATE KEY";}
 }
 
-async function copyText(value){
-  if(!value){showToast("NOTHING TO COPY");return;}
+async function copyText(value, label="COPIED"){
+  const clean = String(value ?? "").trim();
+  if(!clean){showToast("NOTHING TO COPY");return;}
   try{
-    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(clean);
     else{
-      const temp=document.createElement("textarea");temp.value=value;temp.style.position="fixed";temp.style.opacity="0";
+      const temp=document.createElement("textarea");temp.value=clean;temp.style.position="fixed";temp.style.opacity="0";
       document.body.appendChild(temp);temp.select();
       if(!document.execCommand("copy")) throw new Error("Copy failed");
       temp.remove();
     }
-    showToast("SUCCESS: COPIED");
+    showToast(`SUCCESS: ${label}`);
   }catch(error){showToast("COPY FAILED — SELECT MANUALLY");}
 }
 $("generateBtn").addEventListener("click",generateAndSaveKey);
-$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value));
+$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value, "KEY COPIED"));
 
 $("unbindAllIdsBtn").addEventListener("click",async()=>{
   if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")) return;
@@ -795,10 +849,10 @@ async function loadAndCleanKeys(){
 async function keyAction(action,key){
   const path=`keys/${encodeURIComponent(key)}`;
   try{
-    if(action==="copy"){await copyText(key);return;}
+    if(action==="copy"){await copyText(key,"KEY COPIED");return;}
     if(action==="copyid"){
       const cur=keyCache[key]||{};
-      await copyText(String(cur.bound_id||"").trim());
+      await copyText(String(cur.bound_id||"").trim(),"ID COPIED");
       return;
     }
     let current=null;
@@ -824,10 +878,9 @@ async function keyAction(action,key){
       showToast("SUCCESS: KEY DEACTIVATED");
     }else if(action==="remove"){
       if(!confirm(`Permanently remove key ${key}?`))return;
-      await db(path,"DELETE");
-      delete keyCache[key];
+      await revokeKeyPermanently(key);
       renderKeys();
-      showToast("SUCCESS: KEY DELETED");
+      showToast("SUCCESS: KEY PERMANENTLY DELETED");
     }
     await loadAndCleanKeys();
   }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES");}
@@ -837,10 +890,148 @@ $("keysList").addEventListener("click",e=>{
   const key=decodeURIComponent(button.dataset.key);
   keyAction(button.dataset.action,key);
 });
+
+// ==================== PAYMENT REQUESTS APPROVAL ====================
+function renderPaymentRequests(){
+  const box=$("paymentRequestsList");
+  const list=Object.entries(requestsCache).sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
+  if(!list.length){
+    box.innerHTML='<div class="empty">Abhi tak koi user payment request nahi aayi.</div>';
+    return;
+  }
+  box.innerHTML=list.map(([reqId,r])=>{
+    const st=String(r?.status||"PENDING").toUpperCase();
+    const isApproved=(st==="APPROVED" || st==="SUCCESS") && Boolean(r?.key);
+    const badgeCls=isApproved?"badge-on":"badge-pending";
+    const badgeTxt=isApproved?"APPROVED":"PENDING";
+    const utrVal=String(r?.utr||"-").trim();
+    const upiNameVal=String(r?.payer_name||r?.upi_name||"-").trim();
+    const encReqId=encodeURIComponent(reqId);
+    return `<article class="key-item">
+      <div class="key-top">
+        <div class="key-code">UTR: ${safeText(utrVal)} • ₹${safeText(r?.amount||"0")}</div>
+        <span class="badge ${badgeCls}">${badgeTxt}</span>
+      </div>
+      <div class="id-box">
+        <div class="detail-row">
+          <span><b>UTR ID:</b> ${safeText(utrVal)}</span>
+          <button type="button" class="detail-copy-btn" data-req-action="copyutr" data-req-id="${safeText(encReqId)}">COPY UTR</button>
+        </div>
+        <div class="detail-row">
+          <span><b>UPI NAME:</b> ${safeText(upiNameVal)}</span>
+          <button type="button" class="detail-copy-btn" data-req-action="copyname" data-req-id="${safeText(encReqId)}">COPY NAME</button>
+        </div>
+        <div class="detail-row">
+          <span><b>PLAN:</b> ${safeText(r?.plan_title||r?.duration_label||"VIP")}</span>
+        </div>
+        <div class="detail-row">
+          <span><b>DEVICE:</b> ${safeText(r?.device_id||"-")}</span>
+        </div>
+        <div class="detail-row">
+          <span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span>
+        </div>
+      </div>
+      <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
+      <div class="req-actions">
+        ${isApproved
+          ? `<button class="btn btn-blue" data-req-action="copykey" data-req-id="${safeText(encReqId)}">COPY KEY</button>`
+          : `<button class="btn btn-green" data-req-action="approve" data-req-id="${safeText(encReqId)}">APPROVE &amp; GEN KEY</button>`}
+        <button class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+async function loadPaymentRequests(){
+  try{
+    const data=await db("payment_requests");
+    requestsCache=data && typeof data==="object" ? data : {};
+    renderPaymentRequests();
+  }catch(e){
+    console.error(e);
+    $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
+  }
+}
+
+async function approvePaymentRequest(reqId){
+  const r=requestsCache[reqId];
+  if(!r) return;
+  const days=Number(r.days)||0.5;
+  const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
+  let key=randomKeyString(lbl);
+  while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(lbl);
+
+  const now=Date.now();
+  const expiry=now + (days * 86400000);
+  const assignedId=generateBindingId();
+
+  await db(`keys/${encodeURIComponent(key)}`,"PUT",{
+    key,
+    active:true,
+    status:"active",
+    days,
+    duration_label:lbl,
+    bound_id:assignedId,
+    bound_device:"",
+    device_bound_at:0,
+    utr:String(r.utr||""),
+    payer_name:String(r.payer_name||r.upi_name||""),
+    created_at:now,
+    expiry
+  });
+
+  const reqPath=`payment_requests/${encodeURIComponent(reqId)}`;
+  await db(`${reqPath}/status`,"PUT","APPROVED");
+  await db(`${reqPath}/key`,"PUT",key);
+  await db(`${reqPath}/bound_id`,"PUT",assignedId);
+  await db(`${reqPath}/approved_at`,"PUT",now);
+
+  showToast(`APPROVED • KEY: ${key}`);
+  await Promise.all([loadPaymentRequests(), loadAndCleanKeys()]);
+}
+
+$("paymentRequestsList").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-req-action]");
+  if(!btn) return;
+  const act=btn.dataset.reqAction;
+  const reqId=decodeURIComponent(btn.dataset.reqId);
+  const reqObj=requestsCache[reqId]||{};
+  try{
+    if(act==="approve"){
+      btn.disabled=true;
+      btn.textContent="APPROVING...";
+      await approvePaymentRequest(reqId);
+    }else if(act==="copyutr"){
+      await copyText(String(reqObj.utr||"").trim(),"UTR COPIED");
+    }else if(act==="copyname"){
+      await copyText(String(reqObj.payer_name||reqObj.upi_name||"").trim(),"UPI NAME COPIED");
+    }else if(act==="copykey"){
+      await copyText(String(reqObj.key||"").trim(),"KEY COPIED");
+    }else if(act==="delete"){
+      const linkedKey=String(reqObj.key||"").trim();
+      const confirmMsg=linkedKey
+        ? `Reject & permanently delete request + revoke key (${linkedKey})? User will no longer be able to login.`
+        : "Delete this payment request?";
+      if(!confirm(confirmMsg)) return;
+      if(linkedKey){
+        await revokeKeyPermanently(linkedKey);
+      }
+      await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+      delete requestsCache[reqId];
+      renderPaymentRequests();
+      await loadAndCleanKeys();
+      showToast(linkedKey ? "REQUEST DELETED & KEY REVOKED" : "REQUEST DELETED");
+    }
+  }catch(err){
+    console.error(err);
+    showToast("REQUEST ACTION FAILED");
+  }
+});
+
 async function startPanel(){
-  await Promise.all([loadUpdateConfig(),loadButtonConfigs(),loadAndCleanKeys()]);
+  await Promise.all([loadUpdateConfig(),loadButtonConfigs(),loadAndCleanKeys(),loadPaymentRequests()]);
   clearInterval(refreshTimer);clearInterval(clockTimer);
-  refreshTimer=setInterval(loadAndCleanKeys,10000);
+  refreshTimer=setInterval(()=>{loadAndCleanKeys();loadPaymentRequests();},10000);
   clockTimer=setInterval(renderKeys,1000);
 }
 startPanel();
