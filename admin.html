@@ -521,6 +521,21 @@ const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
 const ADMIN_PASSPORT = "RAJ11";
 const SESSION_AUTH_KEY = "raj_mods_passport_ok_v1";
 
+const KEY_FIELD_NAMES = new Set([
+  "bound_id",
+  "bound_device",
+  "device_bound_at",
+  "active",
+  "status",
+  "days",
+  "duration_label",
+  "created_at",
+  "expiry",
+  "utr",
+  "payer_name",
+  "key"
+]);
+
 let selectedDays = 0.5;
 let selectedLabel = "12H";
 let refreshTimer = null;
@@ -946,16 +961,35 @@ function dateText(timestamp){
   if(!timestamp)return "Not recorded";
   return new Date(Number(timestamp)).toLocaleString();
 }
+
+function isInvalidOrOrphanKeyEntry(keyName, info){
+  if(!info || typeof info !== "object") return true;
+  if(KEY_FIELD_NAMES.has(String(keyName || "").trim().toLowerCase())) return true;
+  const hasKeyStructure =
+    Object.prototype.hasOwnProperty.call(info, "expiry") ||
+    Object.prototype.hasOwnProperty.call(info, "created_at") ||
+    Object.prototype.hasOwnProperty.call(info, "days") ||
+    Object.prototype.hasOwnProperty.call(info, "duration_label") ||
+    Object.prototype.hasOwnProperty.call(info, "bound_id") ||
+    Object.prototype.hasOwnProperty.call(info, "key");
+  return !hasKeyStructure;
+}
+
+function isKeyExpired(info, now = Date.now()){
+  const expiry = Number(info?.expiry) || 0;
+  return expiry > 0 && now >= expiry;
+}
+
 function renderKeys(){
   const container=$("keysList"), now=Date.now();
-  const entries=Object.entries(keyCache).filter(([key,info])=>{
-    const expiry=Number(info?.expiry)||0;
-    if(expiry>0 && now>=expiry){
+  const entries=[];
+  for(const [key,info] of Object.entries(keyCache)){
+    if(isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
       deleteExpiredKey(key);
-      return false;
+      continue;
     }
-    return true;
-  });
+    entries.push([key, info]);
+  }
   if(!entries.length){container.innerHTML='<div class="empty">No active keys found.</div>';return;}
   container.innerHTML=entries.map(([key,info])=>{
     const active=info.active!==false && info.status!=="disabled";
@@ -989,13 +1023,13 @@ function renderKeys(){
     </article>`;
   }).join("");
 }
+
 async function deleteExpiredKey(key){
   if(pendingDeletes.has(key)) return;
   pendingDeletes.add(key);
+  delete keyCache[key];
   try{
     await db(`keys/${encodeURIComponent(key)}`,"DELETE");
-    delete keyCache[key];
-    renderKeys();
   }catch(error){
     console.error("Expired key deletion failed:",key,error);
     $("lastRefresh").textContent="Delete failed — check Firebase Rules";
@@ -1003,22 +1037,25 @@ async function deleteExpiredKey(key){
     pendingDeletes.delete(key);
   }
 }
+
 async function loadAndCleanKeys(){
   try{
     const data=await db("keys");
     if(!data){keyCache={};renderKeys();$("lastRefresh").textContent="Synced just now";return;}
     const now=Date.now(), keep={};
     for(const [key,info] of Object.entries(data)){
-      const expiry=Number(info?.expiry)||0;
-      if(expiry>0 && now>=expiry){
+      if(isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
         await deleteExpiredKey(key);
-      }else keep[key]=info||{};
+      }else{
+        keep[key]=info||{};
+      }
     }
     keyCache=keep;renderKeys();$("lastRefresh").textContent="Synced "+new Date().toLocaleTimeString();
   }catch(error){
     console.error(error);$("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
   }
 }
+
 async function keyAction(action,key){
   const path=`keys/${encodeURIComponent(key)}`;
   try{
@@ -1032,9 +1069,8 @@ async function keyAction(action,key){
     if(action!=="remove"){
       current=await db(path);
       if(!current){delete keyCache[key];renderKeys();showToast("KEY DOES NOT EXIST — REMOVED");return;}
-      const expiry=Number(current.expiry)||0;
-      if(expiry>0 && Date.now()>=expiry){
-        await deleteExpiredKey(key);showToast("KEY EXPIRED AND DELETED");return;
+      if(isKeyExpired(current, Date.now())){
+        await deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED");return;
       }
     }
     if(action==="unbind"){
