@@ -23,7 +23,7 @@ body{
 button,input,label{font:inherit}
 .container{width:100%;max-width:740px;margin:0 auto}
 
-/* ==================== RAJ MODS VIP GATE (IMAGE STYLE) ==================== */
+/* ==================== RAJ MODS VIP LOGIN GATE ==================== */
 .vip-gate-wrap{
   min-height:calc(100vh - 54px);
   display:flex;align-items:center;justify-content:center;
@@ -493,7 +493,7 @@ button,input,label{font:inherit}
       <section class="card">
         <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
         <p class="notice" style="margin-top:0;margin-bottom:10px">
-          User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. <b>DELETE / REJECT</b> dabane par request aur generated key dono permanent delete/revoke ho jayenge.
+          User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. Plan expire hone ya <b>DELETE / REJECT</b> dabane par request aur key dono jagah se automatically remove ho jayenge.
         </p>
         <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
       </section>
@@ -519,7 +519,8 @@ button,input,label{font:inherit}
 "use strict";
 const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
 const ADMIN_PASSPORT = "RAJ11";
-const SESSION_AUTH_KEY = "raj_mods_passport_ok_v1";
+const SERVER_GATE_NODE = "admin_security/server_gate";
+const SESSION_AUTH_KEY = `raj_mods_passport_ok_${btoa(DB_URL).replace(/[^A-Za-z0-9]/g, "")}`;
 
 const KEY_FIELD_NAMES = new Set([
   "bound_id",
@@ -541,8 +542,10 @@ let selectedLabel = "12H";
 let refreshTimer = null;
 let clockTimer = null;
 let toastTimer = null;
+let isSyncing = false;
 let keyCache = {};
 let requestsCache = {};
+let revokedSet = new Set();
 const pendingDeletes = new Set();
 
 const zipStore = {
@@ -559,8 +562,40 @@ function showToast(message){
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.style.display="none",2500);
 }
 
-// ==================== RAJ MODS PASSPORT LOGIN ====================
-function unlockRajPanel(){
+// ==================== SERVER-WIDE RAJ MODS PASSPORT GATE ====================
+function isAuthenticated(){
+  return sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
+}
+
+function showLoginScreen(errMsg=""){
+  clearInterval(refreshTimer);
+  clearInterval(clockTimer);
+  refreshTimer = null;
+  clockTimer = null;
+  $("adminShell").style.display = "none";
+  $("loginGate").style.display = "flex";
+  $("passportInput").type = "password";
+  $("togglePassBtn").textContent = "SHOW";
+  $("authError").textContent = errMsg;
+}
+
+async function ensureServerGateRecord(){
+  try{
+    const existing = await db(SERVER_GATE_NODE);
+    if(!existing || typeof existing !== "object"){
+      await db(SERVER_GATE_NODE, "PUT", {
+        gate_enabled: true,
+        admin_brand: "RAJ MODS",
+        updated_at: Date.now()
+      });
+    }
+  }catch(_){}
+}
+
+async function unlockRajPanel(fromSavedSession=false){
+  if(!fromSavedSession){
+    await ensureServerGateRecord();
+  }
   sessionStorage.setItem(SESSION_AUTH_KEY, "1");
   $("passportInput").value = "";
   $("passportInput").type = "password";
@@ -568,21 +603,13 @@ function unlockRajPanel(){
   $("authError").textContent = "";
   $("loginGate").style.display = "none";
   $("adminShell").style.display = "block";
-  startPanel();
+  await startPanel();
 }
 
 function lockRajPanel(){
   sessionStorage.removeItem(SESSION_AUTH_KEY);
-  clearInterval(refreshTimer);
-  clearInterval(clockTimer);
-  refreshTimer = null;
-  clockTimer = null;
-  $("adminShell").style.display = "none";
-  $("loginGate").style.display = "flex";
   $("passportInput").value = "";
-  $("passportInput").type = "password";
-  $("togglePassBtn").textContent = "SHOW";
-  $("authError").textContent = "";
+  showLoginScreen("");
   showToast("PANEL LOCKED");
 }
 
@@ -593,13 +620,21 @@ $("togglePassBtn").addEventListener("click",()=>{
   $("togglePassBtn").textContent = isPwd ? "HIDE" : "SHOW";
 });
 
-$("loginForm").addEventListener("submit", e=>{
+$("loginForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const entered = String($("passportInput").value || "").trim();
   const errEl = $("authError");
+  const btn = $("unlockBtn");
   if(entered === ADMIN_PASSPORT){
-    showToast("RAJ MODS UNLOCKED");
-    unlockRajPanel();
+    btn.disabled = true;
+    btn.textContent = "VERIFYING...";
+    try{
+      await unlockRajPanel(false);
+      showToast("RAJ MODS UNLOCKED");
+    }finally{
+      btn.disabled = false;
+      btn.textContent = "UNLOCK PANEL";
+    }
   }else{
     errEl.textContent = "Invalid password! Sirf RAJ MODS admin login kar sakta hai.";
   }
@@ -609,6 +644,7 @@ $("lockBtn").addEventListener("click", lockRajPanel);
 
 // ==================== PANEL NAVIGATION & LOGIC ====================
 function switchMenu(menuId){
+  if(!isAuthenticated()) return showLoginScreen("Please login with RAJ11 first.");
   document.querySelectorAll("#menuTabs .menu-tab").forEach(tab=>{
     tab.classList.toggle("active", tab.dataset.menu === menuId);
   });
@@ -672,6 +708,9 @@ bindZipUploader("bh90OnZipFile","bh90OnZipInfo","bh90_on","ON ZIP");
 bindZipUploader("bh90OffZipFile","bh90OffZipInfo","bh90_off","OFF ZIP");
 
 async function db(path,method="GET",body){
+  if(!isAuthenticated() && method !== "GET"){
+    throw new Error("Unauthorized action");
+  }
   const options={method,headers:{"Content-Type":"application/json"}};
   if(body!==undefined) options.body=JSON.stringify(body);
   const response=await fetch(`${DB_URL}/${path}.json`,options);
@@ -705,13 +744,36 @@ async function unbindKeyDevice(key){
   return freshId;
 }
 
-async function revokeKeyPermanently(rawKey){
+async function purgeKeyEverywhere(rawKey){
   const normKey = String(rawKey || "").trim().toUpperCase();
   if(!normKey) return;
   const enc = encodeURIComponent(normKey);
+  revokedSet.add(normKey);
+  delete keyCache[normKey];
   await db(`revoked_keys/${enc}`,"PUT",true);
   await db(`keys/${enc}`,"DELETE");
-  delete keyCache[normKey];
+
+  for(const [reqId, reqObj] of Object.entries(requestsCache)){
+    const reqKey = String(reqObj?.key || "").trim().toUpperCase();
+    if(reqKey === normKey){
+      delete requestsCache[reqId];
+      await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+    }
+  }
+}
+
+async function purgeRequestEverywhere(reqId, reqObj={}){
+  const cleanId = String(reqId || "").trim();
+  if(!cleanId) return;
+  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
+  delete requestsCache[cleanId];
+  await db(`payment_requests/${encodeURIComponent(cleanId)}`,"DELETE");
+  if(linkedKey){
+    revokedSet.add(linkedKey);
+    delete keyCache[linkedKey];
+    await db(`revoked_keys/${encodeURIComponent(linkedKey)}`,"PUT",true);
+    await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
+  }
 }
 
 async function saveButtonConfigs(){
@@ -869,7 +931,7 @@ async function generateAndSaveKey(){
       created_at:now,expiry
     });
     $("generatedKeyOutput").value=key; showToast(`SUCCESS: ${selectedLabel} KEY GENERATED • ${assignedId}`);
-    await loadAndCleanKeys();
+    await syncAllCollections();
   }catch(error){console.error(error);showToast("KEY SAVE FAILED — CHECK FIREBASE RULES");}
   finally{button.disabled=false;button.textContent="GENERATE KEY";}
 }
@@ -898,13 +960,17 @@ $("unbindAllIdsBtn").addEventListener("click",async()=>{
       await unbindKeyDevice(k);
     }
     showToast("SUCCESS: ALL DEVICE IDs RESET");
-    await loadAndCleanKeys();
+    await syncAllCollections();
   }catch(e){console.error(e);showToast("RESET ALL FAILED");}
 });
 
 $("deleteAllKeysBtn").addEventListener("click",async()=>{
   if(!confirm("Permanently DELETE ALL keys from Firebase?")) return;
   try{
+    const allKeys = Object.keys(keyCache);
+    for(const k of allKeys){
+      await db(`revoked_keys/${encodeURIComponent(String(k).trim().toUpperCase())}`,"PUT",true);
+    }
     await db("keys","DELETE");
     keyCache={};
     renderKeys();
@@ -975,16 +1041,43 @@ function isInvalidOrOrphanKeyEntry(keyName, info){
   return !hasKeyStructure;
 }
 
+function getEffectiveKeyExpiry(info){
+  const exp = Number(info?.expiry) || 0;
+  if(exp > 0) return exp;
+  const created = Number(info?.created_at) || 0;
+  const days = Number(info?.days) || 0;
+  if(created > 0 && days > 0) return created + (days * 86400000);
+  return 0;
+}
+
 function isKeyExpired(info, now = Date.now()){
-  const expiry = Number(info?.expiry) || 0;
+  const expiry = getEffectiveKeyExpiry(info);
   return expiry > 0 && now >= expiry;
 }
 
+function getEffectiveRequestExpiry(reqObj, linkedKeyInfo=null){
+  const exp = Number(reqObj?.expiry) || 0;
+  if(exp > 0) return exp;
+  const keyExp = getEffectiveKeyExpiry(linkedKeyInfo);
+  if(keyExp > 0) return keyExp;
+  const days = Number(reqObj?.days) || 0.5;
+  const baseTime = Number(reqObj?.approved_at || reqObj?.created_at) || 0;
+  if(baseTime > 0 && days > 0) return baseTime + (days * 86400000);
+  return 0;
+}
+
+function isRequestExpired(reqObj, linkedKeyInfo=null, now=Date.now()){
+  const exp = getEffectiveRequestExpiry(reqObj, linkedKeyInfo);
+  return exp > 0 && now >= exp;
+}
+
 function renderKeys(){
+  if(!isAuthenticated()) return;
   const container=$("keysList"), now=Date.now();
   const entries=[];
   for(const [key,info] of Object.entries(keyCache)){
-    if(isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
+    const normKey = String(key || "").trim().toUpperCase();
+    if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
       deleteExpiredKey(key);
       continue;
     }
@@ -993,7 +1086,7 @@ function renderKeys(){
   if(!entries.length){container.innerHTML='<div class="empty">No active keys found.</div>';return;}
   container.innerHTML=entries.map(([key,info])=>{
     const active=info.active!==false && info.status!=="disabled";
-    const created=Number(info.created_at)||0, expiry=Number(info.expiry)||0;
+    const created=Number(info.created_at)||0, expiry=getEffectiveKeyExpiry(info);
     const hasExpiry=expiry>0;
     const remaining=hasExpiry?duration(expiry-now):"NO EXPIRY";
     const elapsed=created?duration(Math.max(0,now-created)):"UNKNOWN";
@@ -1027,9 +1120,19 @@ function renderKeys(){
 async function deleteExpiredKey(key){
   if(pendingDeletes.has(key)) return;
   pendingDeletes.add(key);
+  const normKey = String(key || "").trim().toUpperCase();
   delete keyCache[key];
   try{
     await db(`keys/${encodeURIComponent(key)}`,"DELETE");
+    if(normKey){
+      for(const [reqId, r] of Object.entries(requestsCache)){
+        if(String(r?.key || "").trim().toUpperCase() === normKey){
+          delete requestsCache[reqId];
+          await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+        }
+      }
+      renderPaymentRequests();
+    }
   }catch(error){
     console.error("Expired key deletion failed:",key,error);
     $("lastRefresh").textContent="Delete failed — check Firebase Rules";
@@ -1038,21 +1141,23 @@ async function deleteExpiredKey(key){
   }
 }
 
-async function loadAndCleanKeys(){
+async function deleteExpiredRequest(reqId, reqObj){
+  const lockId = `req:${reqId}`;
+  if(pendingDeletes.has(lockId)) return;
+  pendingDeletes.add(lockId);
+  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
+  delete requestsCache[reqId];
   try{
-    const data=await db("keys");
-    if(!data){keyCache={};renderKeys();$("lastRefresh").textContent="Synced just now";return;}
-    const now=Date.now(), keep={};
-    for(const [key,info] of Object.entries(data)){
-      if(isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
-        await deleteExpiredKey(key);
-      }else{
-        keep[key]=info||{};
-      }
+    await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
+    if(linkedKey){
+      delete keyCache[linkedKey];
+      await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
+      renderKeys();
     }
-    keyCache=keep;renderKeys();$("lastRefresh").textContent="Synced "+new Date().toLocaleTimeString();
   }catch(error){
-    console.error(error);$("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
+    console.error("Expired request deletion failed:",reqId,error);
+  }finally{
+    pendingDeletes.delete(lockId);
   }
 }
 
@@ -1086,12 +1191,13 @@ async function keyAction(action,key){
       await db(`${path}/status`,"PUT","disabled");
       showToast("SUCCESS: KEY DEACTIVATED");
     }else if(action==="remove"){
-      if(!confirm(`Permanently remove key ${key}?`))return;
-      await revokeKeyPermanently(key);
+      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`))return;
+      await purgeKeyEverywhere(key);
       renderKeys();
-      showToast("SUCCESS: KEY PERMANENTLY DELETED");
+      renderPaymentRequests();
+      showToast("SUCCESS: KEY REMOVED EVERYWHERE");
     }
-    await loadAndCleanKeys();
+    await syncAllCollections();
   }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES");}
 }
 $("keysList").addEventListener("click",e=>{
@@ -1102,10 +1208,26 @@ $("keysList").addEventListener("click",e=>{
 
 // ==================== PAYMENT REQUESTS APPROVAL ====================
 function renderPaymentRequests(){
-  const box=$("paymentRequestsList");
-  const list=Object.entries(requestsCache).sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
+  if(!isAuthenticated()) return;
+  const box=$("paymentRequestsList"), now=Date.now();
+  const validEntries=[];
+  for(const [reqId, r] of Object.entries(requestsCache)){
+    if(!r || typeof r !== "object") continue;
+    const linkedKey = String(r?.key || "").trim().toUpperCase();
+    const linkedKeyInfo = linkedKey ? keyCache[linkedKey] : null;
+    const keyMissingAfterApprove =
+      Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
+
+    if(keyMissingAfterApprove || isRequestExpired(r, linkedKeyInfo, now)){
+      deleteExpiredRequest(reqId, r);
+      continue;
+    }
+    validEntries.push([reqId, r]);
+  }
+
+  const list=validEntries.sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
   if(!list.length){
-    box.innerHTML='<div class="empty">Abhi tak koi user payment request nahi aayi.</div>';
+    box.innerHTML='<div class="empty">Abhi tak koi active user payment request nahi hai.</div>';
     return;
   }
   box.innerHTML=list.map(([reqId,r])=>{
@@ -1115,6 +1237,8 @@ function renderPaymentRequests(){
     const badgeTxt=isApproved?"APPROVED":"PENDING";
     const utrVal=String(r?.utr||"-").trim();
     const upiNameVal=String(r?.payer_name||r?.upi_name||"-").trim();
+    const linkedKey = String(r?.key || "").trim().toUpperCase();
+    const expTime = getEffectiveRequestExpiry(r, linkedKey ? keyCache[linkedKey] : null);
     const encReqId=encodeURIComponent(reqId);
     return `<article class="key-item">
       <div class="key-top">
@@ -1139,6 +1263,9 @@ function renderPaymentRequests(){
         <div class="detail-row">
           <span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span>
         </div>
+        <div class="detail-row">
+          <span><b>PLAN EXPIRES:</b> ${expTime ? safeText(dateText(expTime)) : "ON APPROVAL"}</span>
+        </div>
       </div>
       <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
       <div class="req-actions">
@@ -1149,17 +1276,6 @@ function renderPaymentRequests(){
       </div>
     </article>`;
   }).join("");
-}
-
-async function loadPaymentRequests(){
-  try{
-    const data=await db("payment_requests");
-    requestsCache=data && typeof data==="object" ? data : {};
-    renderPaymentRequests();
-  }catch(e){
-    console.error(e);
-    $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
-  }
 }
 
 async function approvePaymentRequest(reqId){
@@ -1193,10 +1309,12 @@ async function approvePaymentRequest(reqId){
   await db(`${reqPath}/status`,"PUT","APPROVED");
   await db(`${reqPath}/key`,"PUT",key);
   await db(`${reqPath}/bound_id`,"PUT",assignedId);
+  await db(`${reqPath}/days`,"PUT",days);
+  await db(`${reqPath}/expiry`,"PUT",expiry);
   await db(`${reqPath}/approved_at`,"PUT",now);
 
   showToast(`APPROVED • KEY: ${key}`);
-  await Promise.all([loadPaymentRequests(), loadAndCleanKeys()]);
+  await syncAllCollections();
 }
 
 $("paymentRequestsList").addEventListener("click",async e=>{
@@ -1219,17 +1337,14 @@ $("paymentRequestsList").addEventListener("click",async e=>{
     }else if(act==="delete"){
       const linkedKey=String(reqObj.key||"").trim();
       const confirmMsg=linkedKey
-        ? `Reject & permanently delete request + revoke key (${linkedKey})? User will no longer be able to login.`
+        ? `Reject & permanently delete request + revoke key (${linkedKey}) from both places?`
         : "Delete this payment request?";
       if(!confirm(confirmMsg)) return;
-      if(linkedKey){
-        await revokeKeyPermanently(linkedKey);
-      }
-      await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
-      delete requestsCache[reqId];
+      await purgeRequestEverywhere(reqId, reqObj);
       renderPaymentRequests();
-      await loadAndCleanKeys();
-      showToast(linkedKey ? "REQUEST DELETED & KEY REVOKED" : "REQUEST DELETED");
+      renderKeys();
+      await syncAllCollections();
+      showToast(linkedKey ? "REMOVED FROM REQUESTS & KEYS" : "REQUEST DELETED");
     }
   }catch(err){
     console.error(err);
@@ -1237,15 +1352,84 @@ $("paymentRequestsList").addEventListener("click",async e=>{
   }
 });
 
-async function startPanel(){
-  await Promise.all([loadUpdateConfig(),loadButtonConfigs(),loadAndCleanKeys(),loadPaymentRequests()]);
-  clearInterval(refreshTimer);clearInterval(clockTimer);
-  refreshTimer=setInterval(()=>{loadAndCleanKeys();loadPaymentRequests();},10000);
-  clockTimer=setInterval(renderKeys,1000);
+async function syncAllCollections(){
+  if(!isAuthenticated() || isSyncing) return;
+  isSyncing = true;
+  try{
+    const [revData, rawKeys, rawReqs] = await Promise.all([
+      db("revoked_keys"),
+      db("keys"),
+      db("payment_requests")
+    ]);
+
+    const nextRevoked = new Set();
+    if(revData && typeof revData === "object"){
+      for(const [rk, val] of Object.entries(revData)){
+        if(val) nextRevoked.add(String(rk).trim().toUpperCase());
+      }
+    }
+    revokedSet = nextRevoked;
+
+    const now = Date.now();
+    const keepKeys = {};
+    if(rawKeys && typeof rawKeys === "object"){
+      for(const [key, info] of Object.entries(rawKeys)){
+        const normKey = String(key || "").trim().toUpperCase();
+        if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
+          await deleteExpiredKey(key);
+        }else{
+          keepKeys[key] = info || {};
+        }
+      }
+    }
+    keyCache = keepKeys;
+
+    const keepReqs = {};
+    if(rawReqs && typeof rawReqs === "object"){
+      for(const [reqId, r] of Object.entries(rawReqs)){
+        if(!r || typeof r !== "object") continue;
+        const linkedKey = String(r?.key || "").trim().toUpperCase();
+        const linkedKeyInfo = linkedKey ? keepKeys[linkedKey] : null;
+        const keyGoneOrExpired =
+          Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
+
+        if(keyGoneOrExpired || isRequestExpired(r, linkedKeyInfo, now)){
+          await deleteExpiredRequest(reqId, r);
+        }else{
+          keepReqs[reqId] = r;
+        }
+      }
+    }
+    requestsCache = keepReqs;
+
+    renderKeys();
+    renderPaymentRequests();
+    $("lastRefresh").textContent = "Synced " + new Date().toLocaleTimeString();
+  }catch(error){
+    console.error(error);
+    $("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
+    $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
+  }finally{
+    isSyncing = false;
+  }
 }
 
-if(sessionStorage.getItem(SESSION_AUTH_KEY) === "1"){
-  unlockRajPanel();
+async function startPanel(){
+  if(!isAuthenticated()) return showLoginScreen("");
+  await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
+  clearInterval(refreshTimer);
+  clearInterval(clockTimer);
+  refreshTimer=setInterval(syncAllCollections, 10000);
+  clockTimer=setInterval(()=>{
+    renderKeys();
+    renderPaymentRequests();
+  }, 1000);
+}
+
+if(isAuthenticated()){
+  unlockRajPanel(true);
+}else{
+  showLoginScreen("");
 }
 </script>
 </body>
