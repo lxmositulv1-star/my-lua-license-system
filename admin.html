@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14040b">
-<title>USER.PANEL — PRO 3D RUBY ADMIN</title>
+<title>RAJ MODS — PRO 3D RUBY ADMIN</title>
 <style>
 :root{
   --bg:#09040b;--panel:#240814;--panel2:#09152b;--line:#fb7185;
@@ -22,12 +22,104 @@ body{
 }
 button,input,label{font:inherit}
 .container{width:100%;max-width:740px;margin:0 auto}
+
+/* ==================== RAJ MODS VIP GATE (IMAGE STYLE) ==================== */
+.vip-gate-wrap{
+  min-height:calc(100vh - 54px);
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 4px;
+  background:radial-gradient(circle at 18% 12%,rgba(236,72,153,.14),transparent 42%),
+             radial-gradient(circle at 82% 24%,rgba(59,130,246,.12),transparent 45%),
+             linear-gradient(180deg,#120516 0%,#0b0311 55%,#07020c 100%);
+  border-radius:26px;
+}
+.vip-card{
+  width:100%;max-width:440px;
+  background:linear-gradient(180deg,#26092d 0%,#1a0622 65%,#14041b 100%);
+  border:2px solid rgba(244,114,182,.72);
+  border-radius:26px;
+  padding:26px 22px 24px;
+  box-shadow:0 0 28px rgba(236,72,153,.28),0 20px 45px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.08);
+}
+.vip-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(126,34,106,.45);
+  border:1.2px solid rgba(244,114,182,.45);
+  color:#f5d0fe;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+}
+.vip-title{
+  margin:18px 0 6px;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:clamp(26px,7vw,34px);font-weight:900;font-style:italic;
+  letter-spacing:1px;color:#ffffff;text-transform:uppercase;line-height:1.08;
+}
+.vip-sub{
+  margin:0 0 24px;
+  font-size:11.5px;font-weight:800;letter-spacing:.75px;
+  color:#d8b4fe;text-transform:uppercase;line-height:1.45;
+}
+.vip-label{
+  display:block;
+  font-size:11px;font-weight:900;letter-spacing:1px;
+  color:#e9d5ff;margin-bottom:9px;text-transform:uppercase;
+}
+.vip-input{
+  width:100%;
+  background:rgba(15,4,22,.85);
+  border:1.5px solid rgba(216,180,254,.24);
+  border-radius:14px;
+  padding:14px 16px;
+  color:#ffffff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;font-weight:700;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.vip-input::placeholder{color:rgba(216,180,254,.55);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+.vip-input:focus{
+  border-color:#f472b6;
+  box-shadow:0 0 0 3px rgba(244,114,182,.22);
+}
+.vip-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 98px;
+  gap:12px;
+  margin-top:16px;
+}
+.vip-unlock-btn{
+  min-height:48px;border:none;border-radius:14px;cursor:pointer;
+  background:linear-gradient(90deg,#f43f8e 0%,#c04fd8 55%,#7c6cf0 100%);
+  color:#ffffff;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  box-shadow:0 6px 20px rgba(225,29,72,.38);
+  transition:transform .12s ease,filter .12s ease;
+}
+.vip-unlock-btn:active{transform:translateY(2px);filter:brightness(.94)}
+.vip-show-btn{
+  min-height:48px;border-radius:14px;cursor:pointer;
+  background:rgba(36,9,45,.9);
+  border:1.5px solid rgba(216,180,254,.28);
+  color:#ffffff;
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  transition:transform .12s ease,border-color .15s ease;
+}
+.vip-show-btn:active{transform:translateY(2px)}
+.vip-error{
+  min-height:18px;margin-top:12px;
+  color:#ff758f;font-size:12px;font-weight:800;letter-spacing:.3px;
+}
+
 .card{
   background:linear-gradient(150deg,rgba(84,11,34,.92),rgba(7,21,46,.96));
   border:1.5px solid rgba(251,113,133,.55);border-radius:22px;padding:18px;
   margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.55),inset 0 1px rgba(255,228,230,.16);
 }
 .header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(251,113,133,.68)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}
 .logo{
   width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
@@ -77,6 +169,7 @@ button,input,label{font:inherit}
   box-shadow:0 4px 0 rgba(0,0,0,.48),0 8px 16px rgba(0,0,0,.28);
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
 }
+.btn-sm{min-height:36px;padding:7px 11px;font-size:10px;border-radius:11px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
 .btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.48)}
 .btn-green{background:linear-gradient(180deg,#10b981,#047857);color:#ffffff;border-color:#a7f3d0}
 .btn-cyan{background:linear-gradient(135deg,#e11d48,#be123c,#1d4ed8);color:#ffffff;border-color:#fda4af}
@@ -173,6 +266,7 @@ button,input,label{font:inherit}
 }
 @media(max-width:460px){
   .zip-grid{grid-template-columns:1fr}
+  .vip-row{grid-template-columns:1fr}
 }
 .toast{
   position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
@@ -185,212 +279,238 @@ button,input,label{font:inherit}
 </head>
 <body>
 <main class="container">
-  <section class="card header">
-    <div class="brand">
-      <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
-      <div>
-        <div class="title">USER.PANEL 3D RUBY ADMIN</div>
-        <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
+  <!-- RAJ MODS VIP LOGIN GATE -->
+  <div class="vip-gate-wrap" id="loginGate">
+    <section class="vip-card" aria-label="RAJ MODS VIP Gate">
+      <span class="vip-pill">RAJ MODS • VIP GATE</span>
+      <h1 class="vip-title">RAJ MODS</h1>
+      <p class="vip-sub">ENTER ACCESS PASSWORD TO UNLOCK ADMIN</p>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="vip-label" for="passportInput">ADMIN PASSWORD</label>
+        <input class="vip-input" type="password" id="passportInput" placeholder="Enter password" required>
+
+        <div class="vip-row">
+          <button type="submit" class="vip-unlock-btn" id="unlockBtn">UNLOCK PANEL</button>
+          <button type="button" class="vip-show-btn" id="togglePassBtn">SHOW</button>
+        </div>
+        <div class="vip-error" id="authError"></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- MAIN ADMIN PANEL (HIDDEN UNTIL PASSPORT VERIFIED) -->
+  <div id="adminShell" style="display:none">
+    <section class="card header">
+      <div class="brand">
+        <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="title">RAJ MODS 3D RUBY ADMIN</div>
+          <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
+        </div>
       </div>
+      <div class="header-actions">
+        <span class="badge badge-on">LIVE SYNC</span>
+        <button type="button" class="btn btn-red btn-sm" id="lockBtn">LOCK</button>
+      </div>
+    </section>
+
+    <nav class="menu-tabs" id="menuTabs" aria-label="Admin Menus">
+      <button type="button" class="menu-tab active" data-menu="menu1">
+        MENU 1
+        <span class="tab-sub">FILE &amp; ZIP</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu2">
+        MENU 2
+        <span class="tab-sub">KEYS &amp; ID</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu4">
+        PAYMENTS
+        <span class="tab-sub">UTR APPROVAL</span>
+      </button>
+      <button type="button" class="menu-tab" data-menu="menu3">
+        MENU 3
+        <span class="tab-sub">APK UPDATE</span>
+      </button>
+    </nav>
+
+    <div class="menu-panel active" id="menu1">
+      <section class="card">
+        <h2 class="section-title">Menu 1 — File Update System (ON ZIP / OFF ZIP / HEX HOLOGRAM)</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          <b>DRAG HEADSHOT 70%</b> fixed hai. Neeche <b>DRAG HEADSHOT 80%</b> aur <b>BODY HEADSHOT 90</b> ke liye <b>ON ZIP</b> aur <b>OFF ZIP</b> upload karein. <b>WHITE HOLOGRAM</b> mein hex editor ki tarah <b>Step 1 (Find &rarr; Edit)</b> aur <b>Step 2 (Find Next &rarr; Edit)</b> sync hota hai.
+        </p>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">DRAG HEADSHOT 80%</span>
+            <span class="mod-tag">ON + OFF ZIP</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80Label">Button Name</label>
+            <input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80Folder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="hs80FileName">Paste File Name</label>
+            <input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
+          </div>
+          <div class="zip-grid">
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
+              <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
+              <input type="file" id="hs80OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
+            </div>
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
+              <label class="btn btn-amber btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
+              <input type="file" id="hs80OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">BODY HEADSHOT 90</span>
+            <span class="mod-tag">ON + OFF ZIP</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90Label">Button Name</label>
+            <input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90Folder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="bh90Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="bh90FileName">Paste File Name</label>
+            <input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
+          </div>
+          <div class="zip-grid">
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
+              <label class="btn btn-green btn-full" for="bh90OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
+              <input type="file" id="bh90OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="bh90OnZipInfo">No ON ZIP selected</div>
+            </div>
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
+              <label class="btn btn-amber btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
+              <input type="file" id="bh90OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
+              <div class="zip-info" id="bh90OffZipInfo">No OFF ZIP selected</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-box">
+          <div class="mod-head">
+            <span class="mod-name">WHITE HOLOGRAM (2-STEP HEX EDITOR)</span>
+            <span class="mod-tag">FIND &rarr; EDIT &rarr; FIND NEXT &rarr; EDIT</span>
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoLabel">Button Name</label>
+            <input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoFolder">Paste Location (Folder Path)</label>
+            <input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files">
+          </div>
+          <div class="field-gap">
+            <label class="field-label" for="holoFileName">Paste File Name</label>
+            <input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache">
+          </div>
+
+          <div class="step-box">
+            <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
+            <div class="grid two-col" style="margin-bottom:0">
+              <div>
+                <label class="field-label" for="holoFind1">1. Find</label>
+                <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
+              </div>
+              <div>
+                <label class="field-label" for="holoEdit1">2. Edit</label>
+                <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
+              </div>
+            </div>
+          </div>
+
+          <div class="step-box" style="margin-bottom:0">
+            <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
+            <div class="grid two-col" style="margin-bottom:0">
+              <div>
+                <label class="field-label" for="holoFind2">3. Find Next</label>
+                <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
+              </div>
+              <div>
+                <label class="field-label" for="holoEdit2">4. Edit</label>
+                <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-cyan btn-full" id="saveButtonConfigsBtn">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
+        <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
+      </section>
     </div>
-    <span class="badge badge-on">LIVE SYNC</span>
-  </section>
 
-  <nav class="menu-tabs" id="menuTabs" aria-label="Admin Menus">
-    <button type="button" class="menu-tab active" data-menu="menu1">
-      MENU 1
-      <span class="tab-sub">FILE &amp; ZIP</span>
-    </button>
-    <button type="button" class="menu-tab" data-menu="menu2">
-      MENU 2
-      <span class="tab-sub">KEYS &amp; ID</span>
-    </button>
-    <button type="button" class="menu-tab" data-menu="menu4">
-      PAYMENTS
-      <span class="tab-sub">UTR APPROVAL</span>
-    </button>
-    <button type="button" class="menu-tab" data-menu="menu3">
-      MENU 3
-      <span class="tab-sub">APK UPDATE</span>
-    </button>
-  </nav>
-
-  <div class="menu-panel active" id="menu1">
-    <section class="card">
-      <h2 class="section-title">Menu 1 — File Update System (ON ZIP / OFF ZIP / HEX HOLOGRAM)</h2>
-      <p class="notice" style="margin-top:0;margin-bottom:12px">
-        <b>DRAG HEADSHOT 70%</b> fixed hai. Neeche <b>DRAG HEADSHOT 80%</b> aur <b>BODY HEADSHOT 90</b> ke liye <b>ON ZIP</b> aur <b>OFF ZIP</b> upload karein. <b>WHITE HOLOGRAM</b> mein hex editor ki tarah <b>Step 1 (Find &rarr; Edit)</b> aur <b>Step 2 (Find Next &rarr; Edit)</b> sync hota hai.
-      </p>
-
-      <div class="mod-box">
-        <div class="mod-head">
-          <span class="mod-name">DRAG HEADSHOT 80%</span>
-          <span class="mod-tag">ON + OFF ZIP</span>
+    <div class="menu-panel" id="menu2">
+      <section class="card">
+        <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
+        <div class="grid days" id="daysGroup">
+          <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
+          <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
+          <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
+          <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
+          <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
         </div>
-        <div class="field-gap">
-          <label class="field-label" for="hs80Label">Button Name</label>
-          <input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="hs80Folder">Paste Location (Folder Path)</label>
-          <input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="hs80FileName">Paste File Name</label>
-          <input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
-        </div>
-        <div class="zip-grid">
-          <div class="zip-slot">
-            <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
-            <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
-            <input type="file" id="hs80OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
-            <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
-          </div>
-          <div class="zip-slot">
-            <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
-            <label class="btn btn-amber btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
-            <input type="file" id="hs80OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
-            <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mod-box">
-        <div class="mod-head">
-          <span class="mod-name">BODY HEADSHOT 90</span>
-          <span class="mod-tag">ON + OFF ZIP</span>
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="bh90Label">Button Name</label>
-          <input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="bh90Folder">Paste Location (Folder Path)</label>
-          <input class="field" type="text" id="bh90Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="bh90FileName">Paste File Name</label>
-          <input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D">
-        </div>
-        <div class="zip-grid">
-          <div class="zip-slot">
-            <span class="zip-slot-title zip-on-title">ON ZIP (BUTTON ON PAR PASTE)</span>
-            <label class="btn btn-green btn-full" for="bh90OnZipFile">UPLOAD ON ZIP (GALLERY)</label>
-            <input type="file" id="bh90OnZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
-            <div class="zip-info" id="bh90OnZipInfo">No ON ZIP selected</div>
-          </div>
-          <div class="zip-slot">
-            <span class="zip-slot-title zip-off-title">OFF ZIP (BUTTON OFF PAR PASTE)</span>
-            <label class="btn btn-amber btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP (GALLERY)</label>
-            <input type="file" id="bh90OffZipFile" accept=".zip,application/zip,application/x-zip-compressed,*/*" style="display:none">
-            <div class="zip-info" id="bh90OffZipInfo">No OFF ZIP selected</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mod-box">
-        <div class="mod-head">
-          <span class="mod-name">WHITE HOLOGRAM (2-STEP HEX EDITOR)</span>
-          <span class="mod-tag">FIND &rarr; EDIT &rarr; FIND NEXT &rarr; EDIT</span>
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="holoLabel">Button Name</label>
-          <input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="holoFolder">Paste Location (Folder Path)</label>
-          <input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files">
-        </div>
-        <div class="field-gap">
-          <label class="field-label" for="holoFileName">Paste File Name</label>
-          <input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache">
+        <button class="btn btn-green btn-full" id="generateBtn">GENERATE KEY</button>
+        <div class="generated">
+          <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
+          <button class="btn btn-blue" id="copyGeneratedBtn">COPY</button>
         </div>
 
-        <div class="step-box">
-          <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
-          <div class="grid two-col" style="margin-bottom:0">
-            <div>
-              <label class="field-label" for="holoFind1">1. Find</label>
-              <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
-            </div>
-            <div>
-              <label class="field-label" for="holoEdit1">2. Edit</label>
-              <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
-            </div>
-          </div>
+        <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
+          <button class="btn btn-amber" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
+          <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
         </div>
+      </section>
 
-        <div class="step-box" style="margin-bottom:0">
-          <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
-          <div class="grid two-col" style="margin-bottom:0">
-            <div>
-              <label class="field-label" for="holoFind2">3. Find Next</label>
-              <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
-            </div>
-            <div>
-              <label class="field-label" for="holoEdit2">4. Edit</label>
-              <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
-            </div>
-          </div>
+      <section class="card">
+        <h2 class="section-title">Active Keys &amp; Bound Device IDs</h2>
+        <div id="keysList" class="loading">Loading keys...</div>
+        <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
+        <p class="notice">Jab kisi 1 device mein login hota hai, uski ID yahan show hoti hai. Dusra device usi key se login karega to block hoga.</p>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu4">
+      <section class="card">
+        <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
+        <p class="notice" style="margin-top:0;margin-bottom:10px">
+          User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. <b>DELETE / REJECT</b> dabane par request aur generated key dono permanent delete/revoke ho jayenge.
+        </p>
+        <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
+      </section>
+    </div>
+
+    <div class="menu-panel" id="menu3">
+      <section class="card">
+        <h2 class="section-title">Menu 3 — APK Force Update</h2>
+        <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
+        <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
+        <div class="grid two-col" style="margin-bottom:0">
+          <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
+          <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
         </div>
-      </div>
-
-      <button class="btn btn-cyan btn-full" id="saveButtonConfigsBtn">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
-      <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
-    </section>
-  </div>
-
-  <div class="menu-panel" id="menu2">
-    <section class="card">
-      <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
-      <div class="grid days" id="daysGroup">
-        <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
-        <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
-        <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
-        <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
-        <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
-      </div>
-      <button class="btn btn-green btn-full" id="generateBtn">GENERATE KEY</button>
-      <div class="generated">
-        <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
-        <button class="btn btn-blue" id="copyGeneratedBtn">COPY</button>
-      </div>
-
-      <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
-        <button class="btn btn-amber" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
-        <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="section-title">Active Keys &amp; Bound Device IDs</h2>
-      <div id="keysList" class="loading">Loading keys...</div>
-      <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
-      <p class="notice">Jab kisi 1 device mein login hota hai, uski ID yahan show hoti hai. Dusra device usi key se login karega to block hoga.</p>
-    </section>
-  </div>
-
-  <div class="menu-panel" id="menu4">
-    <section class="card">
-      <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
-      <p class="notice" style="margin-top:0;margin-bottom:10px">
-        User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. <b>DELETE / REJECT</b> dabane par request aur generated key dono permanent delete/revoke ho jayenge.
-      </p>
-      <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
-    </section>
-  </div>
-
-  <div class="menu-panel" id="menu3">
-    <section class="card">
-      <h2 class="section-title">Menu 3 — APK Force Update</h2>
-      <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
-      <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
-      <div class="grid two-col" style="margin-bottom:0">
-        <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
-        <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
-      </div>
-      <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
-    </section>
+        <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+      </section>
+    </div>
   </div>
 </main>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
@@ -398,6 +518,9 @@ button,input,label{font:inherit}
 <script>
 "use strict";
 const DB_URL = "https://mositul-islam-default-rtdb.firebaseio.com";
+const ADMIN_PASSPORT = "RAJ11";
+const SESSION_AUTH_KEY = "raj_mods_passport_ok_v1";
+
 let selectedDays = 0.5;
 let selectedLabel = "12H";
 let refreshTimer = null;
@@ -416,6 +539,60 @@ const zipStore = {
 
 const $ = id => document.getElementById(id);
 
+function showToast(message){
+  const box=$("toastBox"); box.textContent=message; box.style.display="block";
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.style.display="none",2500);
+}
+
+// ==================== RAJ MODS PASSPORT LOGIN ====================
+function unlockRajPanel(){
+  sessionStorage.setItem(SESSION_AUTH_KEY, "1");
+  $("passportInput").value = "";
+  $("passportInput").type = "password";
+  $("togglePassBtn").textContent = "SHOW";
+  $("authError").textContent = "";
+  $("loginGate").style.display = "none";
+  $("adminShell").style.display = "block";
+  startPanel();
+}
+
+function lockRajPanel(){
+  sessionStorage.removeItem(SESSION_AUTH_KEY);
+  clearInterval(refreshTimer);
+  clearInterval(clockTimer);
+  refreshTimer = null;
+  clockTimer = null;
+  $("adminShell").style.display = "none";
+  $("loginGate").style.display = "flex";
+  $("passportInput").value = "";
+  $("passportInput").type = "password";
+  $("togglePassBtn").textContent = "SHOW";
+  $("authError").textContent = "";
+  showToast("PANEL LOCKED");
+}
+
+$("togglePassBtn").addEventListener("click",()=>{
+  const inp = $("passportInput");
+  const isPwd = inp.type === "password";
+  inp.type = isPwd ? "text" : "password";
+  $("togglePassBtn").textContent = isPwd ? "HIDE" : "SHOW";
+});
+
+$("loginForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const entered = String($("passportInput").value || "").trim();
+  const errEl = $("authError");
+  if(entered === ADMIN_PASSPORT){
+    showToast("RAJ MODS UNLOCKED");
+    unlockRajPanel();
+  }else{
+    errEl.textContent = "Invalid password! Sirf RAJ MODS admin login kar sakta hai.";
+  }
+});
+
+$("lockBtn").addEventListener("click", lockRajPanel);
+
+// ==================== PANEL NAVIGATION & LOGIC ====================
 function switchMenu(menuId){
   document.querySelectorAll("#menuTabs .menu-tab").forEach(tab=>{
     tab.classList.toggle("active", tab.dataset.menu === menuId);
@@ -431,10 +608,6 @@ $("menuTabs").addEventListener("click", e=>{
   switchMenu(tab.dataset.menu);
 });
 
-function showToast(message){
-  const box=$("toastBox"); box.textContent=message; box.style.display="block";
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.style.display="none",2500);
-}
 function safeText(value){
   return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -1034,7 +1207,10 @@ async function startPanel(){
   refreshTimer=setInterval(()=>{loadAndCleanKeys();loadPaymentRequests();},10000);
   clockTimer=setInterval(renderKeys,1000);
 }
-startPanel();
+
+if(sessionStorage.getItem(SESSION_AUTH_KEY) === "1"){
+  unlockRajPanel();
+}
 </script>
 </body>
 </html>
