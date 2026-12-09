@@ -276,6 +276,111 @@ button,input,label{font:inherit}
   border:1px solid #fda4af;font-size:12px;font-weight:900;text-align:center;
   box-shadow:0 8px 24px rgba(225,29,72,.45);display:none
 }
+
+/* ===================== RAJ 3D PRO BUTTON SYSTEM ===================== */
+button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
+.btn,.menu-tab,.vip-unlock-btn,.vip-show-btn,.detail-copy-btn{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn{
+  --c1:#60a5fa;--c2:#2563eb;--edge:#1e3a8a;--glow:rgba(59,130,246,.5);--ink:#fff;--d:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
+  color:var(--ink);border:1.4px solid rgba(255,255,255,.4);
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 5px) 14px rgba(0,0,0,.5),0 0 14px var(--glow),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.25);
+  transition:transform .05s ease,box-shadow .05s ease,filter .1s ease;
+}
+.btn-sm{--d:3px}
+.btn:hover{filter:brightness(1.1)}
+.btn:active,.btn.pressed{
+  transform:translateY(calc(var(--d) - 1px));filter:brightness(.96);
+  box-shadow:0 1px 0 var(--edge),0 3px 6px rgba(0,0,0,.45),0 0 8px var(--glow),inset 0 3px 8px rgba(0,0,0,.35);
+}
+.btn:disabled{opacity:.75;cursor:progress;filter:saturate(.75);transform:translateY(calc(var(--d) - 2px));box-shadow:0 2px 0 var(--edge),inset 0 2px 6px rgba(0,0,0,.3)}
+.btn-green{--c1:#34d399;--c2:#059669;--edge:#064e3b;--glow:rgba(16,185,129,.5)}
+.btn-blue{--c1:#60a5fa;--c2:#2563eb;--edge:#1e3a8a;--glow:rgba(59,130,246,.5)}
+.btn-red{--c1:#fb7185;--c2:#e11d48;--edge:#7f1230;--glow:rgba(244,63,94,.5)}
+.btn-amber{--c1:#fbbf24;--c2:#d97706;--edge:#78350f;--glow:rgba(245,158,11,.5)}
+.btn-cyan{--c1:#67e8f9;--c2:#0891b2;--edge:#164e63;--glow:rgba(34,211,238,.5)}
+/* ---- NEW COLORS ---- */
+.btn-purple{--c1:#c084fc;--c2:#7c3aed;--edge:#3b0f8c;--glow:rgba(168,85,247,.55)}
+.btn-pink{--c1:#f472b6;--c2:#db2777;--edge:#7a0f45;--glow:rgba(236,72,153,.55)}
+.btn-teal{--c1:#5eead4;--c2:#0d9488;--edge:#0f3f3b;--glow:rgba(20,184,166,.5)}
+.btn-orange{--c1:#fb923c;--c2:#ea580c;--edge:#7c2d12;--glow:rgba(249,115,22,.55)}
+.btn-gold{--c1:#fde047;--c2:#ca8a04;--edge:#713f12;--glow:rgba(250,204,21,.5);--ink:#2b1a00}
+.btn-lime{--c1:#bef264;--c2:#65a30d;--edge:#2f4a0c;--glow:rgba(132,204,22,.5);--ink:#14290a}
+.btn-gold,.btn-lime{text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.btn-dark{--c1:#4a1735;--c2:#101a3d;--edge:#05060f;--glow:rgba(0,0,0,0);border-color:rgba(251,113,133,.5);color:#ffe4e6}
+.btn-dark.selected{--c1:#38bdf8;--c2:#0369a1;--edge:#0b3a57;--glow:rgba(56,189,248,.65);color:#fff;border-color:#bae6fd;
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2))}
+.btn-full{width:100%}
+
+/* tabs: each menu has its own 3D color */
+.menu-tab{
+  --c1:#60a5fa;--c2:#1d4ed8;--edge:#1e3a8a;--glow:rgba(59,130,246,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
+  border:1.5px solid rgba(255,255,255,.38);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 5px 0 var(--edge),0 10px 14px rgba(0,0,0,.45),0 0 12px var(--glow),inset 0 2px 0 rgba(255,255,255,.45);
+  transition:transform .05s ease,box-shadow .05s ease,filter .1s ease;
+}
+.menu-tab span.tab-sub{color:rgba(255,255,255,.9);text-shadow:none}
+.menu-tab[data-menu="menu1"]{--c1:#60a5fa;--c2:#1d4ed8;--edge:#1e3a8a;--glow:rgba(59,130,246,.5)}
+.menu-tab[data-menu="menu2"]{--c1:#c084fc;--c2:#7c3aed;--edge:#3b0f8c;--glow:rgba(168,85,247,.5)}
+.menu-tab[data-menu="menu4"]{--c1:#fbbf24;--c2:#ea580c;--edge:#7c2d12;--glow:rgba(249,115,22,.5)}
+.menu-tab[data-menu="menu3"]{--c1:#f472b6;--c2:#db2777;--edge:#7a0f45;--glow:rgba(236,72,153,.5)}
+.menu-tab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge),inset 0 3px 8px rgba(0,0,0,.35)}
+.menu-tab.active{
+  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
+  border-color:#fff;transform:translateY(3px);filter:brightness(1.12);
+  box-shadow:0 2px 0 var(--edge),0 0 20px var(--glow),0 0 0 2px rgba(255,255,255,.55),inset 0 2px 6px rgba(0,0,0,.25);
+}
+
+/* login + copy buttons */
+.vip-unlock-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#f472b6,#be185d);
+  border:1.4px solid rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 5px 0 #6b0f3a,0 10px 18px rgba(225,29,72,.4),inset 0 2px 0 rgba(255,255,255,.45);
+  transition:transform .05s ease,box-shadow .05s ease;
+}
+.vip-unlock-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #6b0f3a,inset 0 3px 8px rgba(0,0,0,.35);filter:none}
+.vip-unlock-btn:disabled{opacity:.8;cursor:progress}
+.vip-show-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#a78bfa,#6d28d9);
+  border:1.4px solid rgba(255,255,255,.35);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 5px 0 #2e1065,0 9px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4);
+  transition:transform .05s ease,box-shadow .05s ease;
+}
+.vip-show-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2e1065,inset 0 3px 8px rgba(0,0,0,.35)}
+.detail-copy-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#5eead4,#0d9488);
+  border:1.2px solid rgba(255,255,255,.4);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 3px 0 #0f3f3b,0 6px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .05s ease,box-shadow .05s ease;
+}
+.detail-copy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f3f3b,inset 0 2px 5px rgba(0,0,0,.35)}
+
+/* ON / OFF state pill on mod boxes */
+.state-pill{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.25);background:#2b0814;color:#fda4af}
+.state-pill.on{background:linear-gradient(180deg,#34d399,#059669);color:#fff;border-color:#a7f3d0;box-shadow:0 0 10px rgba(16,185,129,.55)}
+.state-pill.off{background:linear-gradient(180deg,#fb7185,#be123c);color:#fff;border-color:#fecdd3}
+
+/* click ripple */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake .4s ease}
+
+/* instant toast */
+.toast{
+  display:flex;align-items:center;gap:9px;visibility:hidden;opacity:0;
+  transform:translate(-50%,16px) scale(.92);
+  transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;
+  background:linear-gradient(180deg,#34d399,#059669);border:1.5px solid #a7f3d0;
+  box-shadow:0 5px 0 #064e3b,0 12px 26px rgba(0,0,0,.5);
+}
+.toast.show{visibility:visible;opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .12s ease,transform .12s ease}
+.toast .ti{font-size:15px;line-height:1}
+.toast.error{background:linear-gradient(180deg,#fb7185,#be123c);border-color:#fecdd3;box-shadow:0 5px 0 #7f1230,0 12px 26px rgba(0,0,0,.5)}
+.toast.pending{background:linear-gradient(180deg,#c084fc,#6d28d9);border-color:#e9d5ff;box-shadow:0 5px 0 #3b0f8c,0 12px 26px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.btn,.menu-tab,.ripple,.toast{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -341,7 +446,7 @@ button,input,label{font:inherit}
         <p class="notice" style="margin-top:0;margin-bottom:12px">Yahan se tum saare buttons ka <b>Hex Code, File Path, ZIP</b> aur <b>Auto-Off Timer</b> control kar sakte ho.</p>
         
         <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="mod-tag">HEX EDIT</span></div>
+          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="state-pill" id="pill_drag_headshot_70">—</span><span class="mod-tag">HEX EDIT</span></div>
           <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs70Label" value="DRAG HEADSHOT 70%"></div>
           <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs70Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
           <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
@@ -363,11 +468,11 @@ button,input,label{font:inherit}
             <div class="field-gap"><label class="field-label">Search 7</label><input class="field" type="text" id="hs70Search7" value="23AAA6B8460ACD70859803BE"></div>
             <div class="field-gap"><label class="field-label">Edit 7</label><input class="field" type="text" id="hs70Edit7" value="23AAA6B8B2F71FA4859803BE"></div>
           </div>
-          <button class="btn btn-green btn-full mt-2" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
+          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
         </div>
 
         <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="mod-tag">ON + OFF ZIP</span></div>
+          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="state-pill" id="pill_drag_headshot_80">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
           <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%"></div>
           <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
           <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
@@ -381,16 +486,16 @@ button,input,label{font:inherit}
             </div>
             <div class="zip-slot">
               <span class="zip-slot-title zip-off-title">OFF ZIP</span>
-              <label class="btn btn-amber btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP</label>
+              <label class="btn btn-orange btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP</label>
               <input type="file" id="hs80OffZipFile" accept=".zip" style="display:none">
               <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
             </div>
           </div>
-          <button class="btn btn-green btn-full mt-2" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
+          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
         </div>
 
         <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">BODY HEADSHOT 90</span><span class="mod-tag">ON + OFF ZIP</span></div>
+          <div class="mod-head"><span class="mod-name">BODY HEADSHOT 90</span><span class="state-pill" id="pill_body_headshot_90">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
           <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90"></div>
           <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="bh90Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
           <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
@@ -404,16 +509,16 @@ button,input,label{font:inherit}
             </div>
             <div class="zip-slot">
               <span class="zip-slot-title zip-off-title">OFF ZIP</span>
-              <label class="btn btn-amber btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP</label>
+              <label class="btn btn-orange btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP</label>
               <input type="file" id="bh90OffZipFile" accept=".zip" style="display:none">
               <div class="zip-info" id="bh90OffZipInfo">No OFF ZIP selected</div>
             </div>
           </div>
-          <button class="btn btn-green btn-full mt-2" onclick="toggleBtn('body_headshot_90')">ACTIVATE / DEACTIVATE</button>
+          <button class="btn btn-gold btn-full mt-2" id="tgl_body_headshot_90" onclick="toggleBtn('body_headshot_90')">ACTIVATE / DEACTIVATE</button>
         </div>
 
         <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="mod-tag">2-STEP HEX</span></div>
+          <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
           <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
           <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefireth/files"></div>
           <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
@@ -432,10 +537,10 @@ button,input,label{font:inherit}
               <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
             </div>
           </div>
-          <button class="btn btn-green btn-full mt-2" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
+          <button class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
         </div>
 
-        <button class="btn btn-cyan btn-full" id="saveButtonConfigsBtn" style="margin-top:20px;">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
+        <button class="btn btn-pink btn-full" id="saveButtonConfigsBtn" style="margin-top:20px;">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
         <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
       </section>
     </div>
@@ -450,14 +555,14 @@ button,input,label{font:inherit}
           <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
           <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
         </div>
-        <button class="btn btn-green btn-full" id="generateBtn">GENERATE KEY</button>
+        <button class="btn btn-lime btn-full" id="generateBtn">GENERATE KEY</button>
         <div class="generated">
           <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
-          <button class="btn btn-blue" id="copyGeneratedBtn">COPY</button>
+          <button class="btn btn-teal" id="copyGeneratedBtn">COPY</button>
         </div>
 
         <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
-          <button class="btn btn-amber" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
+          <button class="btn btn-purple" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
           <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
         </div>
       </section>
@@ -529,6 +634,17 @@ let requestsCache = {};
 let revokedSet = new Set();
 let currentConfig = {};
 const pendingDeletes = new Set();
+let syncAgain = false, inFlight = 0, epoch = 0;
+const BTN_LABEL_INPUT = {drag_headshot_70:"hs70Label",drag_headshot_80:"hs80Label",body_headshot_90:"bh90Label",white_hologram:"holoLabel"};
+
+// every write goes through mutate(): blocks stale background sync from overwriting instant UI
+async function mutate(fn){
+  epoch++; inFlight++;
+  try{ return await fn(); }
+  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,400); }
+}
+// only touch the DOM when HTML really changed (buttons never get replaced mid-tap)
+function setHTML(el,html){ if(el._sig!==html){ el.innerHTML=html; el._sig=html; } }
 
 const zipStore = {
   hs80_on: "",
@@ -539,10 +655,17 @@ const zipStore = {
 
 const $ = id => document.getElementById(id);
 
-function showToast(message){
-  const box=$("toastBox"); box.textContent=message; box.style.display="block";
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.style.display="none",2500);
+const TOAST_ICONS={success:"✔",error:"✖",pending:"⏳"};
+function showToast(message,type){
+  const box=$("toastBox"), msg=String(message||"");
+  if(!type) type=/FAIL|NOTHING|INVALID|NOT EXIST|VALID APK|WRONG|NOT FOUND/i.test(msg)?"error":"success";
+  box.className="toast show "+type;
+  box.innerHTML='<span class="ti">'+TOAST_ICONS[type]+'</span><span>'+safeText(msg)+'</span>';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,type==="pending"?8000:2600);
+  if(type==="success" && navigator.vibrate){ try{navigator.vibrate([10,40,10]);}catch(_){} }
 }
+function hideToast(){ clearTimeout(toastTimer); $("toastBox").classList.remove("show"); }
 
 // ==================== SERVER-WIDE RAJ MODS PASSPORT GATE ====================
 function isAuthenticated(){
@@ -575,9 +698,6 @@ async function ensureServerGateRecord(){
 }
 
 async function unlockRajPanel(fromSavedSession=false){
-  if(!fromSavedSession){
-    await ensureServerGateRecord();
-  }
   sessionStorage.setItem(SESSION_AUTH_KEY, "1");
   $("passportInput").value = "";
   $("passportInput").type = "password";
@@ -585,7 +705,8 @@ async function unlockRajPanel(fromSavedSession=false){
   $("authError").textContent = "";
   $("loginGate").style.display = "none";
   $("adminShell").style.display = "block";
-  await startPanel();
+  if(!fromSavedSession) ensureServerGateRecord();      // background, no waiting
+  startPanel().catch(console.error);                   // panel opens instantly, data loads behind
 }
 
 function lockRajPanel(){
@@ -602,23 +723,16 @@ $("togglePassBtn").addEventListener("click",()=>{
   $("togglePassBtn").textContent = isPwd ? "HIDE" : "SHOW";
 });
 
-$("loginForm").addEventListener("submit", async e=>{
+$("loginForm").addEventListener("submit", e=>{
   e.preventDefault();
   const entered = String($("passportInput").value || "").trim();
-  const errEl = $("authError");
-  const btn = $("unlockBtn");
   if(entered === ADMIN_PASSPORT){
-    btn.disabled = true;
-    btn.textContent = "VERIFYING...";
-    try{
-      await unlockRajPanel(false);
-      showToast("RAJ MODS UNLOCKED");
-    }finally{
-      btn.disabled = false;
-      btn.textContent = "UNLOCK PANEL";
-    }
+    unlockRajPanel(false);
+    showToast("SUCCESS: RAJ MODS UNLOCKED");
   }else{
-    errEl.textContent = "Invalid password! Sirf RAJ MODS admin login kar sakta hai.";
+    $("authError").textContent = "Invalid password! Sirf RAJ MODS admin login kar sakta hai.";
+    showToast("WRONG PASSWORD","error");
+    const card=document.querySelector(".vip-card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
   }
 });
 
@@ -654,6 +768,7 @@ $("daysGroup").addEventListener("click",e=>{
   selectedDays=Number(button.dataset.days);
   selectedLabel=String(button.dataset.label || (selectedDays===0.5 ? "12H" : `${selectedDays}D`));
   selectGroup("daysGroup","days",selectedDays);
+  showToast("SUCCESS: "+button.textContent.trim()+" SELECTED");
 });
 
 function fileToBase64(file){
@@ -718,11 +833,8 @@ function randomKeyString(labelOverride){
 }
 
 async function unbindKeyDevice(key){
-  const path=`keys/${encodeURIComponent(key)}`;
   const freshId=generateBindingId();
-  await db(`${path}/bound_device`,"PUT","");
-  await db(`${path}/bound_id`,"PUT",freshId);
-  await db(`${path}/device_bound_at`,"PUT",0);
+  await db(`keys/${encodeURIComponent(key)}`,"PATCH",{bound_device:"",bound_id:freshId,device_bound_at:0});
   return freshId;
 }
 
@@ -731,17 +843,16 @@ async function purgeKeyEverywhere(rawKey){
   if(!normKey) return;
   const enc = encodeURIComponent(normKey);
   revokedSet.add(normKey);
-  delete keyCache[normKey];
-  await db(`revoked_keys/${enc}`,"PUT",true);
-  await db(`keys/${enc}`,"DELETE");
-
+  delete keyCache[normKey]; delete keyCache[rawKey];
+  const reqIds=[];
   for(const [reqId, reqObj] of Object.entries(requestsCache)){
-    const reqKey = String(reqObj?.key || "").trim().toUpperCase();
-    if(reqKey === normKey){
-      delete requestsCache[reqId];
-      await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
-    }
+    if(String(reqObj?.key || "").trim().toUpperCase() === normKey){ reqIds.push(reqId); delete requestsCache[reqId]; }
   }
+  renderKeys(); renderPaymentRequests();
+  const jobs=[ db(`revoked_keys/${enc}`,"PUT",true), db(`keys/${enc}`,"DELETE"),
+               ...reqIds.map(id=>db(`payment_requests/${encodeURIComponent(id)}`,"DELETE")) ];
+  if(rawKey!==normKey) jobs.push(db(`keys/${encodeURIComponent(rawKey)}`,"DELETE"));
+  await Promise.all(jobs);
 }
 
 async function purgeRequestEverywhere(reqId, reqObj={}){
@@ -749,20 +860,20 @@ async function purgeRequestEverywhere(reqId, reqObj={}){
   if(!cleanId) return;
   const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
   delete requestsCache[cleanId];
-  await db(`payment_requests/${encodeURIComponent(cleanId)}`,"DELETE");
+  if(linkedKey){ revokedSet.add(linkedKey); delete keyCache[linkedKey]; }
+  renderKeys(); renderPaymentRequests();
+  const jobs=[ db(`payment_requests/${encodeURIComponent(cleanId)}`,"DELETE") ];
   if(linkedKey){
-    revokedSet.add(linkedKey);
-    delete keyCache[linkedKey];
-    await db(`revoked_keys/${encodeURIComponent(linkedKey)}`,"PUT",true);
-    await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
+    jobs.push(db(`revoked_keys/${encodeURIComponent(linkedKey)}`,"PUT",true));
+    jobs.push(db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE"));
   }
+  await Promise.all(jobs);
 }
 
 async function saveButtonConfigs(){
   const btn=$("saveButtonConfigsBtn"); btn.disabled=true; btn.textContent="PUSHING LIVE UPDATE...";
   try{
-    const existingCfg=(await db("app_config"))||{};
-    const oldBC = existingCfg.button_configs || existingCfg.hex_buttons || {};
+    const oldBC = currentConfig.button_configs || currentConfig.hex_buttons || {};
     
     const hs70Label=$("hs70Label").value.trim()||"DRAG HEADSHOT 70%";
     const hs70Folder=$("hs70Folder").value.trim();
@@ -824,13 +935,13 @@ async function saveButtonConfigs(){
     };
 
     const mergedPayload={ 
-      ...existingCfg, 
       button_labels:{ drag_headshot_70: hs70Label, drag_headshot_80: hs80Label, body_headshot_90: bh90Label, white_hologram: holoLabel }, 
       hex_buttons: buttonConfigs, button_configs: buttonConfigs, config_updated_at: Date.now() 
     };
 
-    await db("app_config","PUT",mergedPayload);
-    currentConfig = mergedPayload;
+    await mutate(()=>db("app_config","PATCH",mergedPayload));
+    currentConfig = {...currentConfig, ...mergedPayload};
+    applyAllBtnStates();
     $("buttonSyncStatus").textContent="SUCCESS: Live pushed at "+new Date().toLocaleTimeString();
     showToast("SUCCESS: LIVE UPDATE PUSHED");
   }catch(err){
@@ -892,43 +1003,67 @@ async function loadButtonConfigs(){
       if(steps && steps[1]){ if(steps[1].find) $("holoFind2").value=steps[1].find; if(steps[1].edit) $("holoEdit2").value=steps[1].edit; }
       else if(pairs && pairs[1]){ if(pairs[1].search) $("holoFind2").value=pairs[1].search; if(pairs[1].edit) $("holoEdit2").value=pairs[1].edit; }
     }
-    $("buttonSyncStatus").textContent="Synced from Firebase";
+    applyAllBtnStates(); $("buttonSyncStatus").textContent="Synced from Firebase";
   }catch(err){ console.error(err); }
 }
 
-async function toggleBtn(btnId) {
-    try {
-        const existingCfg = (await db("app_config")) || {};
-        const cfg = Object.assign({}, existingCfg.button_configs || existingCfg.hex_buttons || {});
-        const prev = Object.assign({}, cfg[btnId] || { label: btnId });
-        prev.active = !(prev.active === true);
-        cfg[btnId] = prev;
-        await db("app_config", "PATCH", { button_configs: cfg, hex_buttons: cfg });
-        currentConfig.button_configs = cfg;
-        currentConfig.hex_buttons = cfg;
-        showToast(`${btnId} -> ${prev.active ? 'ACTIVATED (VISIBLE)' : 'DEACTIVATED (HIDDEN)'}`);
-    } catch(err) {
-        console.error(err);
-        showToast("TOGGLE FAILED — CHECK RULES");
-    }
+function getBC(){ return currentConfig.button_configs || currentConfig.hex_buttons || {}; }
+function setBtnState(id,active){
+  const pill=$("pill_"+id), b=$("tgl_"+id);
+  if(pill){ pill.textContent=active?"● LIVE ON":"○ OFF"; pill.className="state-pill "+(active?"on":"off"); }
+  if(b){
+    b.classList.remove("btn-gold","btn-green","btn-orange");
+    b.classList.add(active?"btn-orange":"btn-green");
+    b.textContent=active?"DEACTIVATE (HIDE)":"ACTIVATE (SHOW)";
+  }
+}
+function applyAllBtnStates(){
+  const bc=getBC();
+  Object.keys(BTN_LABEL_INPUT).forEach(id=>setBtnState(id, !!(bc[id] && bc[id].active===true)));
+}
+
+async function toggleBtn(btnId){
+  const bc=getBC();
+  const known=bc[btnId];
+  const prevActive=!!(known && known.active===true);
+  const next=!prevActive;
+  const label=(known&&known.label)||($(BTN_LABEL_INPUT[btnId])||{}).value||btnId;
+  // instant UI
+  const cfg={...bc}; cfg[btnId]={...(known||{label:btnId}),active:next};
+  currentConfig.button_configs=cfg; currentConfig.hex_buttons=cfg;
+  setBtnState(btnId,next);
+  showToast(`SUCCESS: ${label} -> ${next?"ACTIVATED (VISIBLE)":"DEACTIVATED (HIDDEN)"}`);
+  // network in background (tiny patch, no ZIP re-upload)
+  try{
+    const patch={[`button_configs/${btnId}/active`]:next,[`hex_buttons/${btnId}/active`]:next};
+    if(!known){ patch[`button_configs/${btnId}/label`]=btnId; patch[`hex_buttons/${btnId}/label`]=btnId; }
+    await mutate(()=>db("app_config","PATCH",patch));
+  }catch(err){
+    console.error(err);
+    const back={...cfg}; if(known) back[btnId]=known; else delete back[btnId];
+    currentConfig.button_configs=back; currentConfig.hex_buttons=back;
+    setBtnState(btnId,prevActive);
+    showToast("TOGGLE FAILED — CHECK RULES","error");
+  }
 }
 
 async function generateAndSaveKey(){
-  const button=$("generateBtn"); button.disabled=true; button.textContent="SAVING...";
-  try{
-    let key=randomKeyString(selectedLabel);
-    while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(selectedLabel);
-    const now=Date.now(), durationMs=selectedDays*86400000, expiry=now+durationMs;
-    const assignedId=generateBindingId();
-    await db(`keys/${encodeURIComponent(key)}`,"PUT",{
-      key,active:true,status:"active",days:selectedDays,duration_label:selectedLabel,
-      bound_id:assignedId,bound_device:"",device_bound_at:0,
-      created_at:now,expiry
-    });
-    $("generatedKeyOutput").value=key; showToast(`SUCCESS: ${selectedLabel} KEY GENERATED • ${assignedId}`);
-    await syncAllCollections();
-  }catch(error){console.error(error);showToast("KEY SAVE FAILED — CHECK FIREBASE RULES");}
-  finally{button.disabled=false;button.textContent="GENERATE KEY";}
+  const button=$("generateBtn");
+  let key=randomKeyString(selectedLabel);
+  while(keyCache[key]) key=randomKeyString(selectedLabel);
+  const now=Date.now(), expiry=now+selectedDays*86400000, assignedId=generateBindingId();
+  const obj={key,active:true,status:"active",days:selectedDays,duration_label:selectedLabel,
+    bound_id:assignedId,bound_device:"",device_bound_at:0,created_at:now,expiry};
+  // instant: key shows right away, saved to Firebase behind the scenes
+  keyCache[key]=obj; renderKeys();
+  $("generatedKeyOutput").value=key;
+  showToast(`SUCCESS: ${selectedLabel} KEY GENERATED • ${assignedId}`);
+  button.disabled=true; button.textContent="SAVING...";
+  try{ await mutate(()=>db(`keys/${encodeURIComponent(key)}`,"PUT",obj)); }
+  catch(error){
+    console.error(error); delete keyCache[key]; renderKeys(); $("generatedKeyOutput").value="";
+    showToast("KEY SAVE FAILED — CHECK FIREBASE RULES","error");
+  }finally{ button.disabled=false; button.textContent="GENERATE KEY"; }
 }
 
 async function copyText(value, label="COPIED"){
@@ -949,58 +1084,53 @@ $("generateBtn").addEventListener("click",generateAndSaveKey);
 $("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value, "KEY COPIED"));
 
 $("unbindAllIdsBtn").addEventListener("click",async()=>{
-  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")) return;
-  try{
-    for(const k of Object.keys(keyCache)){
-      await unbindKeyDevice(k);
-    }
-    showToast("SUCCESS: ALL DEVICE IDs RESET");
-    await syncAllCollections();
-  }catch(e){console.error(e);showToast("RESET ALL FAILED");}
+  const names=Object.keys(keyCache);
+  if(!names.length){ showToast("NO KEYS TO RESET","error"); return; }
+  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")){ hideToast(); return; }
+  const backup={...keyCache};
+  const patches={};
+  names.forEach(k=>{ const id=generateBindingId(); patches[k]={bound_device:"",bound_id:id,device_bound_at:0}; keyCache[k]={...keyCache[k],...patches[k]}; });
+  renderKeys();
+  showToast(`SUCCESS: ${names.length} DEVICE IDs RESET`);
+  try{ await mutate(()=>Promise.all(names.map(k=>db(`keys/${encodeURIComponent(k)}`,"PATCH",patches[k])))); }
+  catch(e){ console.error(e); keyCache=backup; renderKeys(); showToast("RESET ALL FAILED","error"); }
 });
 
 $("deleteAllKeysBtn").addEventListener("click",async()=>{
-  if(!confirm("Permanently DELETE ALL keys from Firebase?")) return;
+  if(!Object.keys(keyCache).length){ showToast("NO KEYS TO DELETE","error"); return; }
+  if(!confirm("Permanently DELETE ALL keys from Firebase?")){ hideToast(); return; }
+  const backup=keyCache, allKeys=Object.keys(keyCache);
+  keyCache={}; renderKeys();
+  showToast("SUCCESS: ALL KEYS DELETED");
   try{
-    const allKeys = Object.keys(keyCache);
-    for(const k of allKeys){
-      await db(`revoked_keys/${encodeURIComponent(String(k).trim().toUpperCase())}`,"PUT",true);
-    }
-    await db("keys","DELETE");
-    keyCache={};
-    renderKeys();
-    showToast("SUCCESS: ALL KEYS DELETED");
-  }catch(e){console.error(e);showToast("DELETE ALL FAILED");}
+    await mutate(async()=>{
+      await Promise.all(allKeys.map(k=>db(`revoked_keys/${encodeURIComponent(String(k).trim().toUpperCase())}`,"PUT",true)));
+      await db("keys","DELETE");
+    });
+  }catch(e){ console.error(e); keyCache=backup; renderKeys(); showToast("DELETE ALL FAILED","error"); }
 });
 
 async function saveForceUpdate(enabled){
   const url=$("updateUrlInput").value.trim();
   const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
-  if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN");return;}
+  if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN","error");return;}
+  const now=Date.now();
+  const prevState=$("updateState").textContent;
+  const okText=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
+  $("updateState").textContent=okText; showToast(okText);
   try{
-    const now=Date.now();
-    const existingCfg=(await db("app_config"))||{};
-    await db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now});
-    await db("app_config","PUT",{
-      ...existingCfg,
-      update_active:enabled,
-      update_removed:!enabled,
-      force_update:enabled,
-      apk_url:url,
-      update_message:message,
-      updated_at:now
-    });
-    $("updateState").textContent=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
-    showToast(enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED");
-  }catch(error){console.error(error);showToast("UPDATE SAVE FAILED");}
+    await mutate(()=>Promise.all([
+      db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now}),
+      db("app_config","PATCH",{update_active:enabled,update_removed:!enabled,force_update:enabled,apk_url:url,update_message:message,updated_at:now})
+    ]));
+  }catch(error){console.error(error);$("updateState").textContent=prevState;showToast("UPDATE SAVE FAILED","error");}
 }
 $("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
 $("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
 
 async function loadUpdateConfig(){
   try{
-    const data=await db("app_update");
-    const cfg=await db("app_config");
+    const [data,cfg]=await Promise.all([db("app_update"),db("app_config")]);
     const enabled=Boolean((data && data.force_update) || (cfg && cfg.update_active && !cfg.update_removed));
     const url=(data && data.apk_url) || (cfg && cfg.apk_url) || "";
     const msg=(data && data.message) || (cfg && cfg.update_message) || "";
@@ -1066,6 +1196,14 @@ function isRequestExpired(reqObj, linkedKeyInfo=null, now=Date.now()){
   return exp > 0 && now >= exp;
 }
 
+function tickTimers(){
+  const now=Date.now();
+  document.querySelectorAll("#keysList [data-tick]").forEach(el=>{
+    if(el.dataset.tick==="rem"){ const exp=Number(el.dataset.exp)||0; el.textContent=exp>0?duration(exp-now):"NO EXPIRY"; }
+    else{ const c=Number(el.dataset.created)||0; el.textContent=c?duration(Math.max(0,now-c)):"UNKNOWN"; }
+  });
+}
+
 function renderKeys(){
   if(!isAuthenticated()) return;
   const container=$("keysList"), now=Date.now();
@@ -1078,13 +1216,11 @@ function renderKeys(){
     }
     entries.push([key, info]);
   }
-  if(!entries.length){container.innerHTML='<div class="empty">No active keys found.</div>';return;}
-  container.innerHTML=entries.map(([key,info])=>{
+  if(!entries.length){ setHTML(container,'<div class="empty">No active keys found.</div>'); return; }
+  const html=entries.map(([key,info])=>{
     const active=info.active!==false && info.status!=="disabled";
     const created=Number(info.created_at)||0, expiry=getEffectiveKeyExpiry(info);
     const hasExpiry=expiry>0;
-    const remaining=hasExpiry?duration(expiry-now):"NO EXPIRY";
-    const elapsed=created?duration(Math.max(0,now-created)):"UNKNOWN";
     const boundId=String(info.bound_id||"").trim()||"PENDING";
     const boundDev=String(info.bound_device||"").trim();
     const devStatus=boundDev ? `BOUND DEVICE: ${boundDev}` : "WAITING FOR FIRST DEVICE LOGIN";
@@ -1097,19 +1233,21 @@ function renderKeys(){
       <div class="id-box">ASSIGNED ID: ${safeText(boundId)}<br>${safeText(devStatus)}</div>
       <div class="meta">Created: ${safeText(dateText(created))}<br>Expires: ${hasExpiry?safeText(dateText(expiry)):"Never"}</div>
       <div class="timer">
-        <div class="remaining"><span class="timer-label">TIME REMAINING</span><span class="timer-value">${remaining}</span></div>
-        <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value">${elapsed}</span></div>
+        <div class="remaining"><span class="timer-label">TIME REMAINING</span><span class="timer-value" data-tick="rem" data-exp="${expiry}"></span></div>
+        <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value" data-tick="el" data-created="${created}"></span></div>
       </div>
       <div class="key-actions">
         <button class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
-        <button class="btn btn-cyan" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
-        <button class="btn btn-amber" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
+        <button class="btn btn-teal" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
+        <button class="btn btn-purple" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
         <button class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">ACTIVATE</button>
-        <button class="btn btn-amber" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
+        <button class="btn btn-orange" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
         <button class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
       </div>
     </article>`;
   }).join("");
+  setHTML(container,html);
+  tickTimers();
 }
 
 async function deleteExpiredKey(key){
@@ -1165,35 +1303,35 @@ async function keyAction(action,key){
       await copyText(String(cur.bound_id||"").trim(),"ID COPIED");
       return;
     }
-    let current=null;
+    const cur=keyCache[key];
     if(action!=="remove"){
-      current=await db(path);
-      if(!current){delete keyCache[key];renderKeys();showToast("KEY DOES NOT EXIST — REMOVED");return;}
-      if(isKeyExpired(current, Date.now())){
-        await deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED");return;
-      }
+      if(!cur){renderKeys();showToast("KEY DOES NOT EXIST — REMOVED","error");return;}
+      if(isKeyExpired(cur, Date.now())){deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED","error");return;}
     }
-    if(action==="unbind"){
-      if(!confirm(`Reset device binding and assign new ID for ${key}?`))return;
-      const newId=await unbindKeyDevice(key);
-      showToast(`SUCCESS: DEVICE RESET • ${newId}`);
-    }else if(action==="activate"){
-      await db(`${path}/active`,"PUT",true);
-      await db(`${path}/status`,"PUT","active");
-      showToast("SUCCESS: KEY ACTIVATED");
-    }else if(action==="deactivate"){
-      await db(`${path}/active`,"PUT",false);
-      await db(`${path}/status`,"PUT","disabled");
-      showToast("SUCCESS: KEY DEACTIVATED");
-    }else if(action==="remove"){
-      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`))return;
-      await purgeKeyEverywhere(key);
-      renderKeys();
-      renderPaymentRequests();
+    if(action==="remove"){
+      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`)){hideToast();return;}
+      const backupReqs={...requestsCache}, backupKey=cur;
       showToast("SUCCESS: KEY REMOVED EVERYWHERE");
+      try{ await mutate(()=>purgeKeyEverywhere(key)); }
+      catch(e){ if(backupKey) keyCache[key]=backupKey; requestsCache=backupReqs; revokedSet.delete(String(key).trim().toUpperCase()); renderKeys(); renderPaymentRequests(); throw e; }
+      return;
     }
-    await syncAllCollections();
-  }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES");}
+    let patch, okMsg;
+    if(action==="unbind"){
+      if(!confirm(`Reset device binding and assign new ID for ${key}?`)){hideToast();return;}
+      const newId=generateBindingId();
+      patch={bound_device:"",bound_id:newId,device_bound_at:0}; okMsg=`SUCCESS: DEVICE RESET • ${newId}`;
+    }else if(action==="activate"){
+      patch={active:true,status:"active"}; okMsg="SUCCESS: KEY ACTIVATED";
+    }else if(action==="deactivate"){
+      patch={active:false,status:"disabled"}; okMsg="SUCCESS: KEY DEACTIVATED";
+    }else return;
+    const backup=cur;
+    keyCache[key]={...cur,...patch}; renderKeys();       // instant UI
+    showToast(okMsg);                                     // instant message
+    try{ await mutate(()=>db(path,"PATCH",patch)); }
+    catch(e){ keyCache[key]=backup; renderKeys(); throw e; }
+  }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES","error");}
 }
 $("keysList").addEventListener("click",e=>{
   const button=e.target.closest("button[data-action]");if(!button)return;
@@ -1222,10 +1360,10 @@ function renderPaymentRequests(){
 
   const list=validEntries.sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
   if(!list.length){
-    box.innerHTML='<div class="empty">Abhi tak koi active user payment request nahi hai.</div>';
+    setHTML(box,'<div class="empty">Abhi tak koi active user payment request nahi hai.</div>');
     return;
   }
-  box.innerHTML=list.map(([reqId,r])=>{
+  setHTML(box,list.map(([reqId,r])=>{
     const st=String(r?.status||"PENDING").toUpperCase();
     const isApproved=(st==="APPROVED" || st==="SUCCESS") && Boolean(r?.key);
     const badgeCls=isApproved?"badge-on":"badge-pending";
@@ -1270,46 +1408,40 @@ function renderPaymentRequests(){
         <button class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
       </div>
     </article>`;
-  }).join("");
+  }).join(""));
 }
 
 async function approvePaymentRequest(reqId){
   const r=requestsCache[reqId];
-  if(!r) return;
+  if(!r){ showToast("REQUEST NOT FOUND","error"); return; }
   const days=Number(r.days)||0.5;
   const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
   let key=randomKeyString(lbl);
-  while(await db(`keys/${encodeURIComponent(key)}`)) key=randomKeyString(lbl);
-
-  const now=Date.now();
-  const expiry=now + (days * 86400000);
-  const assignedId=generateBindingId();
-
-  await db(`keys/${encodeURIComponent(key)}`,"PUT",{
-    key,
-    active:true,
-    status:"active",
-    days,
-    duration_label:lbl,
-    bound_id:assignedId,
-    bound_device:"",
-    device_bound_at:0,
-    utr:String(r.utr||""),
-    payer_name:String(r.payer_name||r.upi_name||""),
-    created_at:now,
-    expiry
-  });
-
-  const reqPath=`payment_requests/${encodeURIComponent(reqId)}`;
-  await db(`${reqPath}/status`,"PUT","APPROVED");
-  await db(`${reqPath}/key`,"PUT",key);
-  await db(`${reqPath}/bound_id`,"PUT",assignedId);
-  await db(`${reqPath}/days`,"PUT",days);
-  await db(`${reqPath}/expiry`,"PUT",expiry);
-  await db(`${reqPath}/approved_at`,"PUT",now);
-
-  showToast(`APPROVED • KEY: ${key}`);
-  await syncAllCollections();
+  while(keyCache[key]) key=randomKeyString(lbl);
+  const now=Date.now(), expiry=now + (days * 86400000), assignedId=generateBindingId();
+  const keyObj={
+    key,active:true,status:"active",days,duration_label:lbl,
+    bound_id:assignedId,bound_device:"",device_bound_at:0,
+    utr:String(r.utr||""),payer_name:String(r.payer_name||r.upi_name||""),
+    created_at:now,expiry
+  };
+  const reqPatch={status:"APPROVED",key,bound_id:assignedId,days,expiry,approved_at:now};
+  const backupReq=r;
+  keyCache[key]=keyObj; requestsCache[reqId]={...r,...reqPatch};   // instant UI
+  renderKeys(); renderPaymentRequests();
+  showToast(`SUCCESS: APPROVED • KEY: ${key}`);
+  try{
+    await mutate(async()=>{
+      await db(`keys/${encodeURIComponent(key)}`,"PUT",keyObj);
+      await db(`payment_requests/${encodeURIComponent(reqId)}`,"PATCH",reqPatch);
+    });
+  }catch(err){
+    console.error(err);
+    delete keyCache[key]; requestsCache[reqId]=backupReq;
+    db(`keys/${encodeURIComponent(key)}`,"DELETE").catch(()=>{});
+    renderKeys(); renderPaymentRequests();
+    showToast("APPROVE FAILED — CHECK FIREBASE RULES","error");
+  }
 }
 
 $("paymentRequestsList").addEventListener("click",async e=>{
@@ -1320,9 +1452,9 @@ $("paymentRequestsList").addEventListener("click",async e=>{
   const reqObj=requestsCache[reqId]||{};
   try{
     if(act==="approve"){
-      btn.disabled=true;
-      btn.textContent="APPROVING...";
+      btn.disabled=true; btn.textContent="APPROVING...";
       await approvePaymentRequest(reqId);
+      if(btn.isConnected){ btn.disabled=false; btn.textContent="APPROVE & GEN KEY"; }
     }else if(act==="copyutr"){
       await copyText(String(reqObj.utr||"").trim(),"UTR COPIED");
     }else if(act==="copyname"){
@@ -1334,28 +1466,31 @@ $("paymentRequestsList").addEventListener("click",async e=>{
       const confirmMsg=linkedKey
         ? `Reject & permanently delete request + revoke key (${linkedKey}) from both places?`
         : "Delete this payment request?";
-      if(!confirm(confirmMsg)) return;
-      await purgeRequestEverywhere(reqId, reqObj);
-      renderPaymentRequests();
-      renderKeys();
-      await syncAllCollections();
-      showToast(linkedKey ? "REMOVED FROM REQUESTS & KEYS" : "REQUEST DELETED");
+      if(!confirm(confirmMsg)){ hideToast(); return; }
+      const backupReqs={...requestsCache}, backupKeys={...keyCache};
+      showToast(linkedKey ? "SUCCESS: REMOVED FROM REQUESTS & KEYS" : "SUCCESS: REQUEST DELETED");
+      try{ await mutate(()=>purgeRequestEverywhere(reqId, reqObj)); }
+      catch(err){ requestsCache=backupReqs; keyCache=backupKeys; renderKeys(); renderPaymentRequests(); throw err; }
     }
   }catch(err){
     console.error(err);
-    showToast("REQUEST ACTION FAILED");
+    if(btn.isConnected && btn.disabled){ btn.disabled=false; btn.textContent="APPROVE & GEN KEY"; }
+    showToast("REQUEST ACTION FAILED","error");
   }
 });
 
 async function syncAllCollections(){
-  if(!isAuthenticated() || isSyncing) return;
+  if(!isAuthenticated()) return;
+  if(isSyncing || inFlight>0){ syncAgain=true; return; }
   isSyncing = true;
+  const startEpoch = epoch;
   try{
     const [revData, rawKeys, rawReqs] = await Promise.all([
       db("revoked_keys"),
       db("keys"),
       db("payment_requests")
     ]);
+    if(epoch!==startEpoch){ syncAgain=true; return; }   // something changed meanwhile, retry fresh
 
     const nextRevoked = new Set();
     if(revData && typeof revData === "object"){
@@ -1406,6 +1541,7 @@ async function syncAllCollections(){
     $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
   }finally{
     isSyncing = false;
+    if(syncAgain && inFlight===0){ syncAgain=false; setTimeout(syncAllCollections,60); }
   }
 }
 
@@ -1420,6 +1556,27 @@ async function startPanel(){
     renderPaymentRequests();
   }, 1000);
 }
+
+// ==================== INSTANT FEEDBACK (every button) ====================
+const RIPPLE_SEL=".btn,.menu-tab,.vip-unlock-btn,.vip-show-btn,.detail-copy-btn";
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest(RIPPLE_SEL);
+  if(!b || b.disabled) return;
+  const r=b.getBoundingClientRect(), size=Math.max(r.width,r.height)*1.3;
+  const sp=document.createElement("span"); sp.className="ripple";
+  sp.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
+  b.appendChild(sp); setTimeout(()=>sp.remove(),600);
+  if(navigator.vibrate){ try{navigator.vibrate(12);}catch(_){} }
+},{passive:true});
+
+// the moment a button is tapped a message appears; the real result replaces it
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button.btn, button.detail-copy-btn");
+  if(!b || b.disabled) return;
+  if(b.closest("#daysGroup") || b.closest("#menuTabs")) return;
+  const label=(b.textContent||"").replace(/\s+/g," ").trim().slice(0,30);
+  if(label) showToast("⚡ "+label+" ...","pending");
+},true);
 
 if(isAuthenticated()){
   unlockRajPanel(true);
