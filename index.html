@@ -3,86 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090314">
-<title>RAJ MODS — 3D VIOLET ADMIN</title>
+<meta name="theme-color" content="#060B19">
+<title>RAJ MODS — ROYAL INDIAN 3D ADMIN</title>
 <style>
 :root{
-  --bg:#090314;--panel:#1e0b36;--panel2:#120424;--line:#e879f9;
-  --violet:#7c3aed;--violet2:#6d28d9;--magenta:#c026d3;--orchid:#e879f9;
-  --lilac:#f5d0fe;--soft:#e9d5ff;--dim:#d8b4fe;
-  --green:#10b981;--red:#f87171;--amber:#fbbf24;--text:#ffffff;
+  --bg:#060B19;
+  --panel:#111936;
+  --panel2:#0A1024;
+  --line:#FBBF24;
+  --saffron:#FF7A00;
+  --saffron2:#EA580C;
+  --emerald:#10B981;
+  --emerald2:#059669;
+  --gold:#FBBF24;
+  --goldSoft:#FEF3C7;
+  --soft:#E2E8F0;
+  --dim:#CBD5E1;
+  --red:#EF4444;
+  --text:#FFFFFF;
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{
-  margin:0;min-height:100vh;padding:16px 12px 42px;color:var(--text);
-  font-family:"Segoe UI",Roboto,Arial,sans-serif;
-  background:radial-gradient(ellipse at 15% 0%,rgba(192,38,211,.32),transparent 45%),
-             radial-gradient(ellipse at 88% 12%,rgba(124,58,237,.30),transparent 46%),
-             radial-gradient(ellipse at 50% 100%,rgba(109,40,217,.26),transparent 52%),var(--bg);
+  margin:0;min-height:100vh;padding:16px 12px 44px;color:var(--text);
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,122,0,.26), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(16,185,129,.22), transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(251,191,36,.18), transparent 50%),
+    linear-gradient(180deg, #0B1229 0%, #070C1C 55%, #040712 100%);
 }
-button,input,label{font:inherit}
-.container{width:100%;max-width:740px;margin:0 auto}
+button,input,select,label{font:inherit}
+.container{width:100%;max-width:740px;margin:0 auto;min-width:0}
 
-/* ==================== RAJ MODS VIP LOGIN GATE ==================== */
+/* ==================== ROYAL INDIAN VIP LOGIN GATE ==================== */
 .vip-gate-wrap{
   min-height:calc(100vh - 56px);
   display:flex;align-items:center;justify-content:center;
   padding:12px 4px;
-  background:radial-gradient(circle at 20% 15%,rgba(232,121,249,.18),transparent 45%),
-             radial-gradient(circle at 80% 25%,rgba(124,58,237,.22),transparent 48%),
-             linear-gradient(180deg,#150529 0%,#0c031a 60%,#080212 100%);
-  border-radius:26px;
 }
 .vip-card{
   width:100%;max-width:440px;
-  background:linear-gradient(180deg,#270a46 0%,#18062e 65%,#0c0318 100%);
-  border:2.5px solid #e879f9;
-  border-radius:28px;
+  background:linear-gradient(165deg, rgba(26,18,48,.96) 0%, rgba(11,18,41,.98) 58%, rgba(6,24,25,.98) 100%);
+  border:2.5px solid var(--gold);
+  border-radius:26px;
   padding:26px 22px 24px;
-  box-shadow:0 0 30px rgba(192,38,211,.35),0 20px 45px rgba(0,0,0,.78),inset 0 1px rgba(255,255,255,.14);
+  box-shadow:0 0 28px rgba(251,191,36,.24), 0 20px 44px rgba(0,0,0,.75), inset 0 1px rgba(255,255,255,.16);
 }
 .vip-pill{
   display:inline-flex;align-items:center;gap:6px;
   padding:7px 14px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(124,58,237,.55),rgba(192,38,211,.55));
-  border:1.4px solid #f5d0fe;
-  color:#f5d0fe;
+  background:linear-gradient(90deg, rgba(255,122,0,.35), rgba(16,185,129,.35));
+  border:1.5px solid var(--gold);
+  color:var(--goldSoft);
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+  font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
 }
 .vip-title{
-  margin:18px 0 6px;
+  margin:16px 0 6px;
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
   font-size:clamp(26px,7vw,34px);font-weight:900;font-style:italic;
-  letter-spacing:1px;color:#ffffff;text-transform:uppercase;line-height:1.08;
-  text-shadow:0 2px 10px rgba(232,121,249,.45);
+  letter-spacing:1px;color:#FFFFFF;text-transform:uppercase;line-height:1.08;
+  text-shadow:0 2px 10px rgba(255,122,0,.45);
 }
 .vip-sub{
-  margin:0 0 24px;
-  font-size:11.5px;font-weight:800;letter-spacing:.75px;
-  color:#e9d5ff;text-transform:uppercase;line-height:1.45;
+  margin:0 0 22px;
+  font-size:11.5px;font-weight:800;letter-spacing:.7px;
+  color:var(--goldSoft);text-transform:uppercase;line-height:1.45;
 }
 .vip-label{
   display:block;
-  font-size:11px;font-weight:900;letter-spacing:1px;
-  color:#f5d0fe;margin-bottom:9px;text-transform:uppercase;
+  font-size:11px;font-weight:900;letter-spacing:.9px;
+  color:var(--gold);margin-bottom:8px;text-transform:uppercase;
 }
 .vip-input{
-  width:100%;
-  background:#110321;
-  border:1.8px solid #e879f9;
-  border-radius:16px;
-  padding:13px 16px;
-  color:#ffffff;
+  width:100%;min-width:0;
+  background:#070C1C;
+  border:1.8px solid rgba(251,191,36,.8);
+  border-radius:15px;
+  padding:13px 15px;
+  color:#FFFFFF;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:14px;font-weight:700;outline:none;
-  transition:border-color .15s ease,box-shadow .15s ease;
 }
-.vip-input::placeholder{color:#d8b4fe;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+.vip-input::placeholder{color:#94A3B8;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
 .vip-input:focus{
-  border-color:#f5d0fe;
-  box-shadow:0 0 0 3px rgba(232,121,249,.28);
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(251,191,36,.25);
 }
 .vip-row{
   display:grid;
@@ -92,117 +99,144 @@ button,input,label{font:inherit}
 }
 .vip-error{
   min-height:18px;margin-top:12px;
-  color:#f87171;font-size:12px;font-weight:800;letter-spacing:.3px;
+  color:#FCA5A5;font-size:12px;font-weight:800;letter-spacing:.3px;
 }
 
 .card{
-  background:linear-gradient(160deg,rgba(39,10,70,.95),rgba(12,3,24,.98));
-  border:2px solid #e879f9;border-radius:24px;padding:18px;
-  margin:0 0 16px;box-shadow:0 14px 34px rgba(0,0,0,.62),0 0 18px rgba(192,38,211,.18),inset 0 1px rgba(245,208,254,.18);
+  background:linear-gradient(160deg, rgba(20,27,54,.95) 0%, rgba(9,14,31,.98) 100%);
+  border:2px solid rgba(251,191,36,.85);
+  border-radius:22px;padding:18px;
+  margin:0 0 16px;min-width:0;
+  box-shadow:0 14px 32px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.12);
 }
-.header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:#e879f9}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 240px}
 .logo{
-  width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
-  border:2px solid #f5d0fe;background:#18062e;box-shadow:0 0 18px rgba(232,121,249,.45)
+  width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:15px;
+  border:2px solid var(--gold);background:#0A1024;box-shadow:0 0 16px rgba(251,191,36,.35)
 }
 .title{
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:clamp(19px,4.6vw,24px);font-weight:900;font-style:italic;letter-spacing:1.1px;
-  color:#f5d0fe;overflow-wrap:anywhere
+  font-size:clamp(18px,4.4vw,23px);font-weight:900;font-style:italic;letter-spacing:.9px;
+  color:#FFFFFF;overflow-wrap:anywhere
 }
-.sub{font-size:11px;line-height:1.5;color:#e9d5ff;letter-spacing:.7px;margin-top:4px;font-weight:700}
+.sub{font-size:11px;line-height:1.45;color:var(--goldSoft);letter-spacing:.5px;margin-top:3px;font-weight:700;overflow-wrap:anywhere}
+
+/* Game Selector Bar (FF MAX / FF INDIA — Always Clear & Visible Label) */
+.game-bar{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px;
+}
+.game-btn{
+  min-height:50px !important;
+  font-size:14px !important;
+  letter-spacing:1px !important;
+  color:#FFFFFF !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.85) !important;
+}
+.game-pill{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#070C1C;border:1.5px solid rgba(251,191,36,.55);
+  border-radius:14px;padding:10px 12px;margin-bottom:12px;flex-wrap:wrap;
+}
+.game-pill-text{font-size:11.5px;font-weight:800;color:#FFFFFF;overflow-wrap:anywhere}
+.game-pill-click{
+  font-size:10px;font-weight:900;color:var(--goldSoft);
+  background:#172242;border:1px solid var(--gold);
+  border-radius:999px;padding:4px 10px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
 
 .menu-tabs{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
   margin:0 0 16px;
 }
-.menu-panel{display:none}
+.menu-panel{display:none;min-width:0}
 .menu-panel.active{display:block}
 
 .section-title{
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:16px;font-weight:900;letter-spacing:.9px;color:#f5d0fe;margin:0 0 12px;text-transform:uppercase
+  font-size:16px;font-weight:900;letter-spacing:.8px;color:var(--gold);
+  margin:0 0 12px;text-transform:uppercase;overflow-wrap:anywhere
 }
-.grid{display:grid;gap:10px}
+.grid{display:grid;gap:10px;min-width:0}
 .days{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
 .two-col{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
 
 .field{
-  width:100%;min-width:0;background:#110321;border:1.8px solid #e879f9;border-radius:14px;
-  padding:11px 14px;color:#ffffff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13px;font-weight:700;outline:none
+  width:100%;min-width:0;background:#070C1C;border:1.6px solid rgba(251,191,36,.7);border-radius:13px;
+  padding:11px 13px;color:#FFFFFF;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;font-weight:700;outline:none
 }
-.field::placeholder{color:#d8b4fe}
-.field:focus{border-color:#f5d0fe;box-shadow:0 0 0 3px rgba(232,121,249,.25)}
-.field-gap{margin-bottom:10px}
-.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:#f5d0fe;margin-bottom:5px;text-transform:uppercase}
+.field::placeholder{color:#94A3B8}
+.field:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+.field-gap{margin-bottom:10px;min-width:0}
+.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:var(--goldSoft);margin-bottom:5px;text-transform:uppercase}
 .generated{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}
 
 .mod-box{
-  background:linear-gradient(150deg,rgba(46,13,82,.94),rgba(17,3,33,.97));
-  border:1.8px solid #e879f9;border-radius:18px;padding:14px;margin-bottom:14px
+  background:linear-gradient(155deg, rgba(24,33,66,.95), rgba(8,13,28,.98));
+  border:1.8px solid rgba(251,191,36,.72);border-radius:18px;padding:14px;margin-bottom:14px;min-width:0
 }
 .mod-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.mod-name{font-family:"Arial Narrow","Roboto Condensed",sans-serif;font-size:14px;font-weight:900;color:#ffffff;letter-spacing:.6px}
+.mod-name{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-size:14px;font-weight:900;color:#FFFFFF;letter-spacing:.6px;overflow-wrap:anywhere}
 .mod-tag{
   font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;
-  background:linear-gradient(90deg,#7c3aed,#c026d3);color:#ffffff;border:1.2px solid #f5d0fe
+  background:linear-gradient(90deg,var(--saffron),var(--emerald2));color:#FFFFFF;border:1px solid var(--gold)
 }
 .step-box{
-  background:#110321;border:1.4px solid rgba(232,121,249,.55);border-radius:14px;padding:10px;margin-bottom:10px
+  background:#070C1C;border:1.4px solid rgba(251,191,36,.45);border-radius:13px;padding:10px;margin-bottom:10px;min-width:0
 }
-.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#f5d0fe;margin-bottom:8px;display:block}
+.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:var(--gold);margin-bottom:8px;display:block}
 .zip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
-.zip-slot{background:#110321;border:1.5px dashed #e879f9;border-radius:14px;padding:10px}
+.zip-slot{background:#070C1C;border:1.5px dashed rgba(251,191,36,.75);border-radius:13px;padding:10px;min-width:0}
 .zip-slot-title{font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:7px;display:block}
-.zip-on-title{color:#f5d0fe}
-.zip-off-title{color:#e9d5ff}
-.zip-info{font-size:10px;color:#fae8ff;margin-top:7px;word-break:break-all;line-height:1.4}
+.zip-on-title{color:#34D399}
+.zip-off-title{color:#FBBF24}
+.zip-info{font-size:10px;color:var(--goldSoft);margin-top:7px;word-break:break-all;line-height:1.4}
 .mt-2{margin-top:10px}
 
 .key-item{
-  background:linear-gradient(150deg,rgba(46,13,82,.95),rgba(17,3,33,.98));
-  border:1.8px solid #e879f9;border-radius:18px;padding:14px;margin-top:12px;min-width:0
+  background:linear-gradient(155deg, rgba(24,33,66,.96), rgba(8,13,28,.98));
+  border:1.8px solid rgba(251,191,36,.72);border-radius:18px;padding:14px;margin-top:12px;min-width:0
 }
-.key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .key-code{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:14px;font-weight:900;letter-spacing:.6px;overflow-wrap:anywhere;line-height:1.5;color:#ffffff
+  font-size:14px;font-weight:900;letter-spacing:.6px;overflow-wrap:anywhere;line-height:1.5;color:#FFFFFF
 }
 .badge{flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.5px}
-.badge-on{color:#ffffff;background:linear-gradient(90deg,#7c3aed,#c026d3);border:1.2px solid #f5d0fe}
-.badge-pending{color:#f5d0fe;background:#2e0d52;border:1.2px solid #e879f9}
-.badge-off{color:#ffe4e6;background:#4c1d95;border:1.2px solid #f87171}
+.badge-on{color:#FFFFFF;background:linear-gradient(90deg,var(--emerald2),var(--emerald));border:1px solid #A7F3D0}
+.badge-pending{color:var(--goldSoft);background:#3B2308;border:1px solid var(--gold)}
+.badge-off{color:#FECACA;background:#450A0A;border:1px solid #F87171}
 
 .id-box{
-  background:#110321;border:1.4px solid rgba(232,121,249,.55);border-radius:14px;padding:10px 12px;
-  font-size:11px;color:#fae8ff;font-weight:700;line-height:1.65;margin:8px 0;overflow-wrap:anywhere
+  background:#070C1C;border:1.4px solid rgba(251,191,36,.45);border-radius:13px;padding:10px 12px;
+  font-size:11px;color:var(--goldSoft);font-weight:700;line-height:1.65;margin:8px 0;overflow-wrap:anywhere
 }
 .detail-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:6px 0;border-bottom:1px solid rgba(232,121,249,.22)
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:6px 0;border-bottom:1px solid rgba(251,191,36,.18)
 }
 .detail-row:last-child{border-bottom:none}
-.meta{font-size:11px;color:#e9d5ff;line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
+.meta{font-size:11px;color:var(--dim);line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
 .timer{
-  background:#110321;border:1.4px solid rgba(232,121,249,.55);border-radius:14px;padding:10px 11px;
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px
+  background:#070C1C;border:1.4px solid rgba(251,191,36,.45);border-radius:13px;padding:10px 11px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 12px
 }
-.timer-label{display:block;color:#e9d5ff;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
+.timer-label{display:block;color:var(--dim);font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
 .timer-value{
   display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  color:#ffffff;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere
+  color:#FFFFFF;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere
 }
-.timer .remaining .timer-value{color:#f5d0fe}
+.timer .remaining .timer-value{color:var(--gold)}
 .key-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .key-actions .btn{min-height:40px;font-size:10px;padding:8px 6px}
 .req-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
-.empty,.loading{color:#e9d5ff;font-size:13px;padding:10px 2px}
-.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e9d5ff;font-size:10px;margin-top:12px;font-weight:700}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e879f9;margin-right:6px;box-shadow:0 0 8px #e879f9}
-.notice{font-size:11px;line-height:1.55;color:#fae8ff;margin-top:8px}
+.empty,.loading{color:var(--goldSoft);font-size:13px;padding:10px 2px}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--goldSoft);font-size:10.5px;margin-top:12px;font-weight:700;overflow-wrap:anywhere}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:6px;box-shadow:0 0 8px var(--emerald)}
+.notice{font-size:11.5px;line-height:1.55;color:var(--goldSoft);margin-top:8px;overflow-wrap:anywhere}
 
 @media(min-width:560px){
   body{padding:22px 18px 44px}.card{padding:21px;margin-bottom:18px}
@@ -210,6 +244,7 @@ button,input,label{font:inherit}
 }
 @media(max-width:560px){
   .menu-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .days{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -217,105 +252,108 @@ button,input,label{font:inherit}
 @media(max-width:460px){
   .zip-grid{grid-template-columns:1fr}
   .vip-row{grid-template-columns:1fr}
+  .game-bar{grid-template-columns:1fr}
+  .req-actions{grid-template-columns:1fr}
+  .generated{grid-template-columns:1fr}
 }
 
-/* ===================== ROYAL VIOLET-MAGENTA 3D BUTTON SYSTEM ===================== */
+/* ===================== INDIAN SAFFRON + EMERALD 3D BUTTON SYSTEM ===================== */
 button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 .btn,.menu-tab,.vip-unlock-btn,.vip-show-btn,.detail-copy-btn{
   position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-weight:900;text-transform:uppercase;
 }
 .btn{
-  --c1:#7c3aed;--c2:#6d28d9;--edge:#3b0764;--glow:rgba(192,38,211,.55);--ink:#ffffff;--border:#f5d0fe;--d:5px;
-  min-width:0;min-height:46px;padding:11px 10px;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
+  --c1:#FF7A00;--c2:#D9480F;--edge:#661E00;--glow:rgba(255,122,0,.45);--ink:#FFFFFF;--border:#FDE68A;--d:5px;
+  min-width:0;min-height:46px;padding:11px 10px;border-radius:15px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
   color:var(--ink);border:1.8px solid var(--border);font-size:11.5px;letter-spacing:.6px;
-  text-shadow:0 2px 3px rgba(0,0,0,.65);
-  box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 5px) 16px rgba(0,0,0,.55),0 0 15px var(--glow),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.3);
-  transition:transform .06s ease,box-shadow .06s ease,filter .12s ease;
+  text-shadow:0 2px 3px rgba(0,0,0,.7);
+  box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 4px) 14px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.42);
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease,filter .12s ease;
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
 }
 .btn-sm{--d:3px;min-height:36px;padding:7px 12px;font-size:10px;border-radius:12px}
-.btn:hover{filter:brightness(1.1)}
+.btn:hover{filter:brightness(1.08)}
 .btn:active,.btn.pressed{
-  transform:translateY(calc(var(--d) - 1px));filter:brightness(.95);
-  box-shadow:0 1px 0 var(--edge),0 3px 6px rgba(0,0,0,.45),0 0 8px var(--glow),inset 0 3px 8px rgba(0,0,0,.35);
+  transform:translateY(calc(var(--d) - 1px)) scale(.98);filter:brightness(.95);
+  box-shadow:0 1px 0 var(--edge),0 2px 6px rgba(0,0,0,.45),inset 0 2px 6px rgba(0,0,0,.35);
 }
 .btn:disabled{opacity:.72;cursor:progress;transform:translateY(2px)}
 
-.btn-green{--c1:#8b5cf6;--c2:#6d28d9;--edge:#3b0764;--glow:rgba(168,85,247,.55);--border:#f5d0fe}
-.btn-cyan{--c1:#a21caf;--c2:#86198f;--edge:#4a044e;--glow:rgba(232,121,249,.6);--border:#fae8ff}
-.btn-blue{--c1:#7c3aed;--c2:#5b21b6;--edge:#2e1065;--glow:rgba(139,92,246,.55);--border:#e9d5ff}
-.btn-red{--c1:#be185d;--c2:#831843;--edge:#4c0519;--glow:rgba(244,114,182,.55);--border:#fbcfe8}
-.btn-amber{--c1:#c026d3;--c2:#86198f;--edge:#4a044e;--glow:rgba(217,70,239,.55);--border:#f5d0fe}
-.btn-purple{--c1:#9333ea;--c2:#6b21a8;--edge:#3b0764;--glow:rgba(192,132,252,.55);--border:#f3e8ff}
-.btn-pink{--c1:#c026d3;--c2:#7c3aed;--edge:#3b0764;--glow:rgba(232,121,249,.65);--border:#fae8ff}
-.btn-teal{--c1:#a855f7;--c2:#7e22ce;--edge:#3b0764;--glow:rgba(216,180,254,.55);--border:#f5d0fe}
-.btn-orange{--c1:#d946ef;--c2:#86198f;--edge:#4a044e;--glow:rgba(232,121,249,.55);--border:#f5d0fe}
-.btn-gold{--c1:#9333ea;--c2:#c026d3;--edge:#3b0764;--glow:rgba(232,121,249,.6);--border:#f5d0fe;--ink:#ffffff}
-.btn-lime{--c1:#7c3aed;--c2:#c026d3;--edge:#3b0764;--glow:rgba(192,38,211,.65);--border:#fae8ff;--ink:#ffffff}
+.btn-green{--c1:#10B981;--c2:#047857;--edge:#064E3B;--glow:rgba(16,185,129,.45);--border:#A7F3D0}
+.btn-cyan{--c1:#0EA5E9;--c2:#0369A1;--edge:#0C4A6E;--glow:rgba(14,165,233,.45);--border:#BAE6FD}
+.btn-blue{--c1:#2563EB;--c2:#1D4ED8;--edge:#1E3A8A;--glow:rgba(37,99,235,.45);--border:#BFDBFE}
+.btn-red{--c1:#EF4444;--c2:#B91C1C;--edge:#7F1D1D;--glow:rgba(239,68,68,.45);--border:#FECACA}
+.btn-amber{--c1:#F59E0B;--c2:#D97706;--edge:#78350F;--glow:rgba(245,158,11,.45);--border:#FDE68A}
+.btn-purple{--c1:#D97706;--c2:#9A3412;--edge:#431407;--glow:rgba(217,119,6,.45);--border:#FDE68A}
+.btn-pink{--c1:#FF7A00;--c2:#059669;--edge:#064E3B;--glow:rgba(251,191,36,.5);--border:#FEF08A}
+.btn-teal{--c1:#10B981;--c2:#0F766E;--edge:#134E4A;--glow:rgba(16,185,129,.45);--border:#99F6E4}
+.btn-orange{--c1:#F97316;--c2:#C2410C;--edge:#7C2D12;--glow:rgba(249,115,22,.45);--border:#FED7AA}
+.btn-gold{--c1:#FBBF24;--c2:#D97706;--edge:#78350F;--glow:rgba(251,191,36,.5);--border:#FEF9C3;--ink:#FFFFFF}
+.btn-lime{--c1:#10B981;--c2:#FF7A00;--edge:#431407;--glow:rgba(16,185,129,.5);--border:#FEF08A;--ink:#FFFFFF}
 .btn-dark{
-  --c1:#2e0d52;--c2:#140426;--edge:#080112;--glow:rgba(168,85,247,.35);--border:#d8b4fe;color:#fae8ff;
+  --c1:#1E293B;--c2:#0F172A;--edge:#020617;--glow:rgba(251,191,36,.25);--border:#94A3B8;color:#FFFFFF;
 }
 .btn-dark.selected{
-  --c1:#9333ea;--c2:#c026d3;--edge:#3b0764;--glow:rgba(232,121,249,.75);--border:#ffffff;color:#ffffff;
+  --c1:#FF7A00;--c2:#059669;--edge:#064E3B;--glow:rgba(251,191,36,.65);--border:#FEF08A;color:#FFFFFF;
 }
 .btn-full{width:100%}
 
 .menu-tab{
-  --c1:#4c1d95;--c2:#240942;--edge:#0d021c;--glow:rgba(192,38,211,.45);
-  min-height:54px;padding:9px 6px;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
-  border:1.8px solid #e879f9;color:#ffffff;font-size:11.5px;letter-spacing:.7px;
+  --c1:#1E293B;--c2:#0F172A;--edge:#020617;--glow:rgba(251,191,36,.35);
+  min-height:54px;padding:9px 6px;border-radius:15px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
+  border:1.8px solid rgba(251,191,36,.75);color:#FFFFFF;font-size:11.5px;letter-spacing:.7px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  box-shadow:0 5px 0 var(--edge),0 9px 14px rgba(0,0,0,.48),inset 0 2px 0 rgba(255,255,255,.35);
-  transition:transform .06s ease,box-shadow .06s ease,filter .12s ease;
+  box-shadow:0 5px 0 var(--edge),0 8px 14px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.3);
+  transition:transform .08s ease,box-shadow .08s ease,filter .12s ease;
 }
-.menu-tab span.tab-sub{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.4px;color:#e9d5ff}
-.menu-tab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge),inset 0 3px 8px rgba(0,0,0,.35)}
+.menu-tab span.tab-sub{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.4px;color:var(--goldSoft)}
+.menu-tab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge),inset 0 2px 6px rgba(0,0,0,.35)}
 .menu-tab.active{
-  --c1:#7c3aed;--c2:#c026d3;--edge:#3b0764;--glow:rgba(232,121,249,.75);
-  background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
-  border-color:#ffffff;transform:translateY(2px);filter:brightness(1.08);
-  box-shadow:0 3px 0 var(--edge),0 0 20px var(--glow),inset 0 2px 6px rgba(255,255,255,.4);
+  --c1:#FF7A00;--c2:#059669;--edge:#064E3B;--glow:rgba(251,191,36,.65);
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,var(--c1),var(--c2));
+  border-color:#FEF08A;transform:translateY(2px);filter:brightness(1.06);
+  box-shadow:0 3px 0 var(--edge),0 0 18px var(--glow),inset 0 2px 6px rgba(255,255,255,.35);
 }
-.menu-tab.active span.tab-sub{color:#ffffff}
+.menu-tab.active span.tab-sub{color:#FFFFFF}
 
 .vip-unlock-btn{
-  min-height:48px;border:1.8px solid #f5d0fe;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#7c3aed,#c026d3);
-  color:#ffffff;font-size:13px;letter-spacing:.9px;
-  text-shadow:0 2px 3px rgba(0,0,0,.6);
-  box-shadow:0 5px 0 #3b0764,0 10px 18px rgba(192,38,211,.45),inset 0 2px 0 rgba(255,255,255,.45);
-  transition:transform .06s ease,box-shadow .06s ease;
+  min-height:48px;border:1.8px solid #FEF08A;border-radius:15px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#FF7A00,#059669);
+  color:#FFFFFF;font-size:13px;letter-spacing:.9px;
+  text-shadow:0 2px 3px rgba(0,0,0,.65);
+  box-shadow:0 5px 0 #064E3B,0 10px 18px rgba(0,0,0,.5),inset 0 1.5px 0 rgba(255,255,255,.42);
+  transition:transform .08s ease,box-shadow .08s ease;
 }
-.vip-unlock-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #3b0764,inset 0 3px 8px rgba(0,0,0,.35)}
+.vip-unlock-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #064E3B,inset 0 2px 6px rgba(0,0,0,.35)}
 
 .vip-show-btn{
-  min-height:48px;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#a21caf,#6d28d9);
-  border:1.8px solid #e879f9;color:#ffffff;font-size:12px;letter-spacing:.9px;
-  text-shadow:0 2px 3px rgba(0,0,0,.6);
-  box-shadow:0 5px 0 #2e1065,0 9px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4);
-  transition:transform .06s ease,box-shadow .06s ease;
+  min-height:48px;border-radius:15px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#D97706,#9A3412);
+  border:1.8px solid #FDE68A;color:#FFFFFF;font-size:12px;letter-spacing:.9px;
+  text-shadow:0 2px 3px rgba(0,0,0,.65);
+  box-shadow:0 5px 0 #431407,0 9px 14px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.35);
+  transition:transform .08s ease,box-shadow .08s ease;
 }
-.vip-show-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2e1065,inset 0 3px 8px rgba(0,0,0,.35)}
+.vip-show-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #431407,inset 0 2px 6px rgba(0,0,0,.35)}
 
 .detail-copy-btn{
-  flex:0 0 auto;padding:6px 11px;border-radius:11px;border:1.4px solid #f5d0fe;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#7c3aed,#c026d3);
-  color:#ffffff;font-size:9.5px;letter-spacing:.5px;
-  text-shadow:0 1px 2px rgba(0,0,0,.6);
-  box-shadow:0 3px 0 #3b0764,0 5px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45);
-  transition:transform .06s ease,box-shadow .06s ease;
+  flex:0 0 auto;padding:6px 11px;border-radius:10px;border:1.4px solid #FDE68A;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(90deg,#FF7A00,#059669);
+  color:#FFFFFF;font-size:9.5px;letter-spacing:.5px;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+  box-shadow:0 3px 0 #064E3B,0 5px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .08s ease,box-shadow .08s ease;
 }
-.detail-copy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3b0764,inset 0 2px 5px rgba(0,0,0,.35)}
+.detail-copy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #064E3B,inset 0 2px 5px rgba(0,0,0,.35)}
 
-.state-pill{font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.5px;border:1.2px solid #e879f9;background:#110321;color:#e9d5ff}
-.state-pill.on{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#ffffff;border-color:#f5d0fe;box-shadow:0 0 12px rgba(232,121,249,.55)}
-.state-pill.off{background:#240942;color:#d8b4fe;border-color:#9333ea}
+.state-pill{font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.5px;border:1.2px solid var(--gold);background:#070C1C;color:var(--goldSoft)}
+.state-pill.on{background:linear-gradient(90deg,#10B981,#047857);color:#FFFFFF;border-color:#A7F3D0;box-shadow:0 0 10px rgba(16,185,129,.45)}
+.state-pill.off{background:#1E293B;color:#CBD5E1;border-color:#64748B}
 
-.ripple{position:absolute;border-radius:50%;background:rgba(245,208,254,.65);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(254,240,138,.55);transform:scale(0);animation:rip .52s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .shake{animation:shake .4s ease}
@@ -323,17 +361,17 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 .toast{
   position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:99;
   max-width:calc(100vw - 28px);padding:12px 18px;border-radius:999px;
-  font-size:12px;font-weight:900;text-align:center;color:#ffffff;
+  font-size:12px;font-weight:900;text-align:center;color:#FFFFFF;
   display:flex;align-items:center;gap:9px;visibility:hidden;opacity:0;
   transform:translate(-50%,16px) scale(.92);
   transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;
-  background:linear-gradient(90deg,#7c3aed,#c026d3);border:1.8px solid #f5d0fe;
-  box-shadow:0 5px 0 #3b0764,0 12px 26px rgba(192,38,211,.5);
+  background:linear-gradient(90deg,#FF7A00,#059669);border:1.8px solid #FEF08A;
+  box-shadow:0 5px 0 #064E3B,0 12px 24px rgba(0,0,0,.55);
 }
 .toast.show{visibility:visible;opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .12s ease,transform .12s ease}
 .toast .ti{font-size:15px;line-height:1}
-.toast.error{background:linear-gradient(90deg,#9f1239,#6d28d9);border-color:#fbcfe8;box-shadow:0 5px 0 #3b0764,0 12px 26px rgba(0,0,0,.55)}
-.toast.pending{background:linear-gradient(90deg,#5b21b6,#9333ea);border-color:#e9d5ff;box-shadow:0 5px 0 #2e1065,0 12px 26px rgba(0,0,0,.55)}
+.toast.error{background:linear-gradient(90deg,#DC2626,#7F1D1D);border-color:#FECACA}
+.toast.pending{background:linear-gradient(90deg,#D97706,#92400E);border-color:#FDE68A}
 @media (prefers-reduced-motion:reduce){.btn,.menu-tab,.ripple,.toast{transition:none;animation:none}}
 </style>
 </head>
@@ -342,9 +380,9 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
   <!-- RAJ MODS VIP LOGIN GATE -->
   <div class="vip-gate-wrap" id="loginGate">
     <section class="vip-card" aria-label="RAJ MODS VIP Gate">
-      <span class="vip-pill">RAJ MODS • VIP GATE</span>
+      <span class="vip-pill">🇮🇳 RAJ MODS • ROYAL VIP GATE</span>
       <h1 class="vip-title">RAJ MODS</h1>
-      <p class="vip-sub">ENTER ACCESS PASSWORD TO UNLOCK ADMIN</p>
+      <p class="vip-sub">ENTER ACCESS PASSWORD TO UNLOCK LIVE ADMIN</p>
 
       <form id="loginForm" autocomplete="off">
         <label class="vip-label" for="passportInput">ADMIN PASSWORD</label>
@@ -365,8 +403,8 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
       <div class="brand">
         <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
         <div>
-          <div class="title">RAJ MODS 3D VIOLET ADMIN</div>
-          <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
+          <div class="title">RAJ MODS ROYAL INDIAN ADMIN</div>
+          <div class="sub" id="activeGameBanner">TARGET: FF MAX (com.dts.freefiremax) • INSTANT LIVE SYNC</div>
         </div>
       </div>
       <div class="header-actions">
@@ -396,83 +434,147 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 
     <div class="menu-panel active" id="menu1">
       <section class="card">
-        <h2 class="section-title">Menu 1 — File &amp; HEX Control (FF MAX)</h2>
-        <p class="notice" style="margin-top:0;margin-bottom:12px">Yahan se tum saare buttons ka <b>Hex Code, File Path, ZIP</b> aur <b>Auto-Off Timer</b> control kar sakte ho.</p>
+        <h2 class="section-title">Menu 1 — Target Selector, File &amp; Live Control</h2>
 
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="state-pill" id="pill_drag_headshot_70">—</span><span class="mod-tag">HEX EDIT</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs70Label" value="DRAG HEADSHOT 70%"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs70Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs70Timer" value="10" min="5" max="120"></div>
-          <div class="step-box">
-            <span class="step-title">HEX PAIRS</span>
-            <div class="field-gap"><label class="field-label">Search 1</label><input class="field" type="text" id="hs70Search1" value="6F6E655F486561640000006E"></div>
-            <div class="field-gap"><label class="field-label">Edit 1</label><input class="field" type="text" id="hs70Edit1" value="6F6E655F4E65636B0000006E"></div>
-            <div class="field-gap"><label class="field-label">Search 2</label><input class="field" type="text" id="hs70Search2" value="316974EB4C7B5ABD0A5766BB1E2148BA2AC2CF3B96FB283DE8B117BDE3997F3F0400803F0100803FFCFF7F3F100000"></div>
-            <div class="field-gap"><label class="field-label">Edit 2</label><input class="field" type="text" id="hs70Edit2" value="316974EBE774BDBE16DC98BDBB8297B400000000BFB22F3F4332733666037B350100C03F0100C03F0100C03F100000"></div>
-            <div class="field-gap"><label class="field-label">Search 3</label><input class="field" type="text" id="hs70Search3" value="6F6E655F4C6566745F576561706F6E23AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Edit 3</label><input class="field" type="text" id="hs70Edit3" value="6F6E655F486561640000000000000023AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Search 4</label><input class="field" type="text" id="hs70Search4" value="23AAA6B8460ACD706BF908BE"></div>
-            <div class="field-gap"><label class="field-label">Edit 4</label><input class="field" type="text" id="hs70Edit4" value="23AAA6B8B2F71FA46BF908BE"></div>
-            <div class="field-gap"><label class="field-label">Search 5</label><input class="field" type="text" id="hs70Search5" value="316974EB477B5ABDAE5766BB5C1F48BA1BC0CF3B9CFB283DA2B117BDE4997F3F0400803F0000803FFEFF7F3F100000"></div>
-            <div class="field-gap"><label class="field-label">Edit 5</label><input class="field" type="text" id="hs70Edit5" value="316974EBE774BDBE16DC98BDBB8297B400000000BFB22F3F4332733666037B350100C03F0100C03F0100C03F100000"></div>
-            <div class="field-gap"><label class="field-label">Search 6</label><input class="field" type="text" id="hs70Search6" value="6F6E655F4C6566745F576561706F6E23AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Edit 6</label><input class="field" type="text" id="hs70Edit6" value="6F6E655F486561640000000000000023AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Search 7</label><input class="field" type="text" id="hs70Search7" value="23AAA6B8460ACD70859803BE"></div>
-            <div class="field-gap"><label class="field-label">Edit 7</label><input class="field" type="text" id="hs70Edit7" value="23AAA6B8B2F71FA4859803BE"></div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
+        <div class="game-bar" id="gameSelectBar">
+          <button type="button" class="btn btn-dark game-btn selected" data-game="FF_MAX" id="selectFfMaxBtn">FF MAX</button>
+          <button type="button" class="btn btn-dark game-btn" data-game="FF_INDIA" id="selectFfIndiaBtn">FF INDIA</button>
         </div>
 
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="state-pill" id="pill_drag_headshot_80">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs80Timer" value="10" min="5" max="120"></div>
+        <div class="game-pill">
+          <span class="game-pill-text" id="selectedGameSummary">Game: FF MAX • Package: com.dts.freefiremax</span>
+          <span class="game-pill-click" id="lastClickedTracker">Live Sync: Active</span>
+        </div>
+
+        <p class="notice" style="margin-top:0;margin-bottom:12px">
+          Yahan se <b>FF MAX</b> ya <b>FF INDIA</b> select karke button ka naam, folder path, file name, <b>ON/OFF ZIP</b>, <b>Auto-Off Timer</b> aur naya button turant add/remove/update kar sakte hain. Har change live Firebase par instant push hota hai.
+        </p>
+
+        <!-- DYNAMIC CUSTOM BUTTONS GO HERE (AT TOP) -->
+        <div id="customButtonsList" style="margin-bottom:14px;"></div>
+
+        <div id="dynamicButtonsContainer">
+          <!-- DRAG HEADSHOT 70% -->
+          <div class="mod-box" id="box_drag_headshot_70">
+            <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="state-pill" id="pill_drag_headshot_70">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
+            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs70Label" value="DRAG HEADSHOT 70%"></div>
+            <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs70Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
+            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
+            <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs70Timer" value="10" min="5" max="120"></div>
+            <div class="grid two-col">
+              <div class="zip-slot">
+                <span class="zip-slot-title zip-on-title">ON ZIP</span>
+                <label class="btn btn-green btn-full" for="hs70OnZipFile">UPLOAD ON ZIP</label>
+                <input type="file" id="hs70OnZipFile" accept=".zip" style="display:none">
+                <div class="zip-info" id="hs70OnZipInfo">No ON ZIP selected</div>
+              </div>
+              <div class="zip-slot">
+                <span class="zip-slot-title zip-off-title">OFF ZIP</span>
+                <label class="btn btn-orange btn-full" for="hs70OffZipFile">UPLOAD OFF ZIP</label>
+                <input type="file" id="hs70OffZipFile" accept=".zip" style="display:none">
+                <div class="zip-info" id="hs70OffZipInfo">No OFF ZIP selected</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('drag_headshot_70')">DELETE THIS BUTTON</button>
+          </div>
+
+          <!-- DRAG HEADSHOT 80% -->
+          <div class="mod-box" id="box_drag_headshot_80">
+            <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="state-pill" id="pill_drag_headshot_80">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
+            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%"></div>
+            <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
+            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
+            <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs80Timer" value="10" min="5" max="120"></div>
+            <div class="grid two-col">
+              <div class="zip-slot">
+                <span class="zip-slot-title zip-on-title">ON ZIP</span>
+                <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP</label>
+                <input type="file" id="hs80OnZipFile" accept=".zip" style="display:none">
+                <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
+              </div>
+              <div class="zip-slot">
+                <span class="zip-slot-title zip-off-title">OFF ZIP</span>
+                <label class="btn btn-orange btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP</label>
+                <input type="file" id="hs80OffZipFile" accept=".zip" style="display:none">
+                <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('drag_headshot_80')">DELETE THIS BUTTON</button>
+          </div>
+
+          <!-- WHITE HOLOGRAM (NO ZIP) -->
+          <div class="mod-box" id="box_white_hologram">
+            <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
+            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
+            <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files"></div>
+            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
+            <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="holoTimer" value="10" min="5" max="120"></div>
+            <div class="step-box">
+              <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
+              <div class="grid two-col">
+                <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
+                <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
+              </div>
+            </div>
+            <div class="step-box">
+              <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
+              <div class="grid two-col">
+                <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
+                <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
+              </div>
+            </div>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('white_hologram')">DELETE THIS BUTTON</button>
+          </div>
+        </div>
+
+        <!-- ADD CUSTOM BUTTON BUILDER -->
+        <div class="mod-box" id="customButtonBuilderBox" style="margin-top:20px;">
+          <div class="mod-head">
+            <span class="mod-name">+ ADD NEW CUSTOM BUTTON</span>
+            <span class="mod-tag">INSTANT SYNC</span>
+          </div>
           <div class="grid two-col">
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-on-title">ON ZIP</span>
-              <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP</label>
-              <input type="file" id="hs80OnZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
-            </div>
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-off-title">OFF ZIP</span>
-              <label class="btn btn-orange btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP</label>
-              <input type="file" id="hs80OffZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
+            <div class="field-gap"><label class="field-label">Button ID (Optional)</label><input class="field" type="text" id="newBtnId" placeholder="e.g. magic_bullet_v1"></div>
+            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="newBtnName" placeholder="e.g. MAGIC BULLET VIP"></div>
+          </div>
+          <div class="grid two-col">
+            <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.garena.game.ffi/files/..."></div>
+            <div class="field-gap"><label class="field-label">Target File Name</label><input class="field" type="text" id="newBtnFile" placeholder="assetindexer....~3D or .pdcache"></div>
+          </div>
+          <div class="grid two-col">
+            <div class="field-gap"><label class="field-label">Auto-Off Timer (Sec)</label><input class="field" type="number" id="newBtnTimer" value="10" min="5" max="120"></div>
+            <div class="field-gap">
+              <label class="field-label">System Type</label>
+              <select class="field" id="newBtnSystemType" onchange="toggleNewBtnInputs()">
+                <option value="ZIP">ZIP Upload System</option>
+                <option value="HEX">Hex Edit System</option>
+              </select>
             </div>
           </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
+          <div id="newBtnHexInputs" style="display:none;">
+            <div class="step-box">
+              <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
+              <div class="grid two-col">
+                <input class="field" type="text" id="newBtnFind1" placeholder="Find Hex">
+                <input class="field" type="text" id="newBtnEdit1" placeholder="Edit Hex">
+              </div>
+            </div>
+            <div class="step-box">
+              <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
+              <div class="grid two-col">
+                <input class="field" type="text" id="newBtnFind2" placeholder="Find Hex">
+                <input class="field" type="text" id="newBtnEdit2" placeholder="Edit Hex">
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-cyan btn-full" id="addCustomButtonBtn">+ ADD BUTTON TO PANEL</button>
         </div>
 
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="holoTimer" value="10" min="5" max="120"></div>
-          <div class="step-box">
-            <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
-            <div class="grid two-col">
-              <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
-              <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
-            </div>
-          </div>
-          <div class="step-box">
-            <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
-            <div class="grid two-col">
-              <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
-              <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
-            </div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
-        </div>
-
-        <button class="btn btn-pink btn-full" id="saveButtonConfigsBtn" style="margin-top:20px;">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
-        <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
+        <button type="button" class="btn btn-pink btn-full" id="saveButtonConfigsBtn" style="margin-top:14px;">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
+        <div class="statusline"><span id="buttonSyncStatus">Ready for instant live sync</span><span>REALTIME DB</span></div>
       </section>
     </div>
 
@@ -480,21 +582,21 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
       <section class="card">
         <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
         <div class="grid days" id="daysGroup">
-          <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
-          <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
-          <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
-          <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
-          <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
+          <button type="button" class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
+          <button type="button" class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
+          <button type="button" class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
         </div>
-        <button class="btn btn-lime btn-full" id="generateBtn">GENERATE KEY</button>
+        <button type="button" class="btn btn-lime btn-full" id="generateBtn">GENERATE KEY</button>
         <div class="generated">
           <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
-          <button class="btn btn-teal" id="copyGeneratedBtn">COPY</button>
+          <button type="button" class="btn btn-teal" id="copyGeneratedBtn">COPY</button>
         </div>
 
         <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
-          <button class="btn btn-purple" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
-          <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
+          <button type="button" class="btn btn-purple" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
+          <button type="button" class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
         </div>
       </section>
 
@@ -522,8 +624,8 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
         <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
         <div class="grid two-col" style="margin-bottom:0">
-          <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
-          <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
+          <button type="button" class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
+          <button type="button" class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
         </div>
         <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
       </section>
@@ -539,19 +641,31 @@ const ADMIN_PASSPORT = "RAJ11";
 const SERVER_GATE_NODE = "admin_security/server_gate";
 const SESSION_AUTH_KEY = `raj_mods_passport_ok_${btoa(DB_URL).replace(/[^A-Za-z0-9]/g, "")}`;
 
+const GAME_PROFILES = {
+  FF_MAX: {
+    key: "FF_MAX",
+    label: "FF MAX",
+    pkg: "com.dts.freefiremax",
+    avatarDir: "/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar",
+    filesDir: "/data/user/0/com.dts.freefiremax/files",
+    indexerFile: "assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D",
+    pdcacheFile: "split_asset_pack_install_time.apk.pdcache"
+  },
+  FF_INDIA: {
+    key: "FF_INDIA",
+    label: "FF INDIA",
+    pkg: "com.garena.game.ffi",
+    avatarDir: "/data/user/0/com.garena.game.ffi/files/contentcache/Compulsory/android/gameassetbundles/avatar",
+    filesDir: "/data/user/0/com.garena.game.ffi/files",
+    indexerFile: "assetindexer.JmRaFcMzOTGGfaDFykNaobjaaSw~3D",
+    pdcacheFile: "split_asset_pack_install_time.apk.pdcache"
+  }
+};
+
+let selectedGameKey = "FF_MAX";
+
 const KEY_FIELD_NAMES = new Set([
-  "bound_id",
-  "bound_device",
-  "device_bound_at",
-  "active",
-  "status",
-  "days",
-  "duration_label",
-  "created_at",
-  "expiry",
-  "utr",
-  "payer_name",
-  "key"
+  "bound_id", "bound_device", "device_bound_at", "active", "status", "days", "duration_label", "created_at", "expiry", "utr", "payer_name", "key"
 ]);
 
 let selectedDays = 0.5;
@@ -564,6 +678,8 @@ let keyCache = {};
 let requestsCache = {};
 let revokedSet = new Set();
 let currentConfig = {};
+let customButtonsStore = [];
+const deletedButtonIds = new Set();
 const pendingDeletes = new Set();
 let syncAgain = false, inFlight = 0, epoch = 0;
 const BTN_LABEL_INPUT = {drag_headshot_70:"hs70Label",drag_headshot_80:"hs80Label",white_hologram:"holoLabel"};
@@ -571,16 +687,61 @@ const BTN_LABEL_INPUT = {drag_headshot_70:"hs70Label",drag_headshot_80:"hs80Labe
 async function mutate(fn){
   epoch++; inFlight++;
   try{ return await fn(); }
-  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,400); }
+  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,250); }
 }
-function setHTML(el,html){ if(el._sig!==html){ el.innerHTML=html; el._sig=html; } }
+function setHTML(el,html){ if(el && el._sig!==html){ el.innerHTML=html; el._sig=html; } }
 
 const zipStore = {
-  hs80_on: "",
-  hs80_off: ""
+  hs70_on: "", hs70_off: "",
+  hs80_on: "", hs80_off: ""
 };
 
 const $ = id => document.getElementById(id);
+
+function recordClick(label){
+  const el = $("lastClickedTracker");
+  const gp = GAME_PROFILES[selectedGameKey] || GAME_PROFILES.FF_MAX;
+  if(el) el.textContent = `${gp.label} • ${label}`;
+}
+
+function getGameProfile(){
+  return GAME_PROFILES[selectedGameKey] || GAME_PROFILES.FF_MAX;
+}
+
+function applyGameSelection(gameKey, shouldNotify=true){
+  if(!GAME_PROFILES[gameKey]) return;
+  selectedGameKey = gameKey;
+  const gp = getGameProfile();
+
+  document.querySelectorAll("#gameSelectBar button[data-game]").forEach(btn=>{
+    const isSel = btn.dataset.game === gameKey;
+    btn.classList.toggle("selected", isSel);
+    btn.textContent = isSel ? `✓ ${GAME_PROFILES[btn.dataset.game].label}` : GAME_PROFILES[btn.dataset.game].label;
+  });
+
+  if($("activeGameBanner")){
+    $("activeGameBanner").textContent = `TARGET: ${gp.label} (${gp.pkg}) • INSTANT LIVE SYNC`;
+  }
+  if($("selectedGameSummary")){
+    $("selectedGameSummary").textContent = `Game: ${gp.label} • Package: ${gp.pkg}`;
+  }
+
+  if($("hs70Folder")) $("hs70Folder").value = gp.avatarDir;
+  if($("hs70FileName")) $("hs70FileName").value = gp.indexerFile;
+  if($("hs80Folder")) $("hs80Folder").value = gp.avatarDir;
+  if($("hs80FileName")) $("hs80FileName").value = gp.indexerFile;
+  if($("holoFolder")) $("holoFolder").value = gp.filesDir;
+  if($("holoFileName")) $("holoFileName").value = gp.pdcacheFile;
+
+  recordClick(`${gp.label} Selected`);
+  if(shouldNotify){
+    showToast(`SUCCESS: ${gp.label} (${gp.pkg}) SELECTED`);
+    saveButtonConfigsSilent();
+  }
+}
+
+$("selectFfMaxBtn").addEventListener("click", ()=> applyGameSelection("FF_MAX", true));
+$("selectFfIndiaBtn").addEventListener("click", ()=> applyGameSelection("FF_INDIA", true));
 
 const TOAST_ICONS={success:"✔",error:"✖",pending:"⏳"};
 function showToast(message,type){
@@ -589,7 +750,7 @@ function showToast(message,type){
   box.className="toast show "+type;
   box.innerHTML='<span class="ti">'+TOAST_ICONS[type]+'</span><span>'+safeText(msg)+'</span>';
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(hideToast,type==="pending"?8000:2600);
+  toastTimer=setTimeout(hideToast,type==="pending"?5000:2400);
   if(type==="success" && navigator.vibrate){ try{navigator.vibrate([10,40,10]);}catch(_){} }
 }
 function hideToast(){ clearTimeout(toastTimer); $("toastBox").classList.remove("show"); }
@@ -672,6 +833,8 @@ function switchMenu(menuId){
   document.querySelectorAll(".menu-panel").forEach(panel=>{
     panel.classList.toggle("active", panel.id === menuId);
   });
+  const activeTab = document.querySelector(`#menuTabs .menu-tab[data-menu="${menuId}"]`);
+  recordClick(activeTab ? activeTab.textContent.replace(/\s+/g," ").trim() : menuId);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 $("menuTabs").addEventListener("click", e=>{
@@ -693,6 +856,7 @@ $("daysGroup").addEventListener("click",e=>{
   selectedDays=Number(button.dataset.days);
   selectedLabel=String(button.dataset.label || (selectedDays===0.5 ? "12H" : `${selectedDays}D`));
   selectGroup("daysGroup","days",selectedDays);
+  recordClick("Plan " + button.textContent.trim());
   showToast("SUCCESS: "+button.textContent.trim()+" SELECTED");
 });
 
@@ -717,15 +881,19 @@ function bindZipUploader(inputId, infoId, storeKey, tagLabel){
       const b64=await fileToBase64(file);
       zipStore[storeKey]=b64;
       $(infoId).textContent=`${tagLabel}: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
-      showToast(`SUCCESS: ${tagLabel} LOADED`);
+      recordClick(`${tagLabel} (${file.name})`);
+      showToast(`SUCCESS: ${tagLabel} LOADED — PUSHING LIVE...`);
+      await saveButtonConfigsSilent();
     }catch(err){
       console.error(err);
-      showToast("ZIP FILE READ FAILED");
+      showToast("ZIP FILE READ FAILED","error");
     }
   });
 }
-bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","ON ZIP");
-bindZipUploader("hs80OffZipFile","hs80OffZipInfo","hs80_off","OFF ZIP");
+bindZipUploader("hs70OnZipFile","hs70OnZipInfo","hs70_on","HS70 ON ZIP");
+bindZipUploader("hs70OffZipFile","hs70OffZipInfo","hs70_off","HS70 OFF ZIP");
+bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","HS80 ON ZIP");
+bindZipUploader("hs80OffZipFile","hs80OffZipInfo","hs80_off","HS80 OFF ZIP");
 
 async function db(path,method="GET",body){
   if(!isAuthenticated() && method !== "GET"){
@@ -787,74 +955,322 @@ async function purgeRequestEverywhere(reqId, reqObj={}){
   await Promise.all(jobs);
 }
 
-async function saveButtonConfigs(){
-  const btn=$("saveButtonConfigsBtn"); btn.disabled=true; btn.textContent="PUSHING LIVE UPDATE...";
+function slugifyBtnId(rawName){
+  const cleaned = String(rawName || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  return cleaned || ("custom_btn_" + Date.now());
+}
+
+function toggleNewBtnInputs(){
+  const type = $("newBtnSystemType").value;
+  const hexInputs = $("newBtnHexInputs");
+  if(hexInputs) hexInputs.style.display = (type === "HEX") ? "block" : "none";
+}
+
+function renderCustomButtonsList(){
+  const box = $("customButtonsList");
+  if(!box) return;
+  if(!customButtonsStore.length){
+    setHTML(box, '');
+    return;
+  }
+
+  setHTML(box, customButtonsStore.map((item, idx)=>{
+    const isHex = item.system_type === "HEX";
+    let contentHtml = '';
+    if(isHex){
+      contentHtml = `
+        <div class="step-box">
+          <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
+          <div class="grid two-col">
+            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.search || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.edit || '')}" readonly>
+          </div>
+        </div>
+        <div class="step-box">
+          <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
+          <div class="grid two-col">
+            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.search || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.edit || '')}" readonly>
+          </div>
+        </div>
+      `;
+    } else {
+      contentHtml = `
+        <div class="grid two-col" style="margin-bottom:8px">
+          <div class="zip-slot">
+            <span class="zip-slot-title zip-on-title">ON ZIP</span>
+            <label class="btn btn-green btn-full btn-sm" for="customOnZip_${idx}">UPLOAD ON ZIP</label>
+            <input type="file" id="customOnZip_${idx}" accept=".zip" style="display:none" onchange="handleCustomZipUpload(${idx},'on')">
+            <div class="zip-info" id="customOnZipInfo_${idx}">${safeText(item.on_zip_name || 'No ON ZIP')}</div>
+          </div>
+          <div class="zip-slot">
+            <span class="zip-slot-title zip-off-title">OFF ZIP</span>
+            <label class="btn btn-orange btn-full btn-sm" for="customOffZip_${idx}">UPLOAD OFF ZIP</label>
+            <input type="file" id="customOffZip_${idx}" accept=".zip" style="display:none" onchange="handleCustomZipUpload(${idx},'off')">
+            <div class="zip-info" id="customOffZipInfo_${idx}">${safeText(item.off_zip_name || 'No OFF ZIP')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `<div class="mod-box">
+      <div class="mod-head">
+        <span class="mod-name">${safeText(item.label)}</span>
+        <span class="state-pill ${item.active ? 'on' : 'off'}" style="margin-left:auto">${item.active ? '● LIVE ON' : '○ OFF'}</span>
+        <span class="mod-tag">${isHex ? '2-STEP HEX' : 'ON + OFF ZIP'}</span>
+      </div>
+      <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" value="${safeText(item.folder || '')}" readonly></div>
+      <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" value="${safeText(item.fileName || '')}" readonly></div>
+      <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" value="${Number(item.auto_off_seconds || 10)}" readonly></div>
+      ${contentHtml}
+      <button type="button" class="btn btn-gold btn-full mt-2" onclick="toggleCustomButton(${idx})">${item.active ? 'DEACTIVATE' : 'ACTIVATE'}</button>
+      <button type="button" class="btn btn-red btn-full mt-2" onclick="removeCustomButton(${idx})">DELETE THIS BUTTON</button>
+    </div>`;
+  }).join(""));
+}
+
+async function handleCustomZipUpload(idx, type){
+  if(idx < 0 || idx >= customButtonsStore.length) return;
+  const inputId = type === 'on' ? `customOnZip_${idx}` : `customOffZip_${idx}`;
+  const input = $(inputId);
+  const file = input.files && input.files[0];
+  if(!file) return;
   try{
-    const oldBC = currentConfig.button_configs || currentConfig.hex_buttons || {};
+    const b64 = await fileToBase64(file);
+    const item = customButtonsStore[idx];
+    if(type === 'on'){ item.on_zip_base64 = b64; item.on_zip_name = file.name; }
+    else { item.off_zip_base64 = b64; item.off_zip_name = file.name; }
+    renderCustomButtonsList();
+    showToast(`SUCCESS: ${type.toUpperCase()} ZIP LOADED — PUSHING LIVE...`);
+    await saveButtonConfigsSilent();
+  }catch(err){ console.error(err); showToast("ZIP UPLOAD FAILED","error"); }
+}
 
-    const hs70Label=$("hs70Label").value.trim()||"DRAG HEADSHOT 70%";
-    const hs70Folder=$("hs70Folder").value.trim();
-    const hs70FileName=$("hs70FileName").value.trim();
-    const hs70Timer=Number($("hs70Timer").value)||10;
+async function toggleCustomButton(idx){
+  if(idx < 0 || idx >= customButtonsStore.length) return;
+  const item = customButtonsStore[idx];
+  item.active = !item.active;
+  renderCustomButtonsList();
+  showToast(`SUCCESS: ${item.label} -> ${item.active ? 'ACTIVATED' : 'DEACTIVATED'}`);
+  await saveButtonConfigsSilent();
+}
 
-    const hs70Search1=$("hs70Search1").value.trim(); const hs70Edit1=$("hs70Edit1").value.trim();
-    const hs70Search2=$("hs70Search2").value.trim(); const hs70Edit2=$("hs70Edit2").value.trim();
-    const hs70Search3=$("hs70Search3").value.trim(); const hs70Edit3=$("hs70Edit3").value.trim();
-    const hs70Search4=$("hs70Search4").value.trim(); const hs70Edit4=$("hs70Edit4").value.trim();
-    const hs70Search5=$("hs70Search5").value.trim(); const hs70Edit5=$("hs70Edit5").value.trim();
-    const hs70Search6=$("hs70Search6").value.trim(); const hs70Edit6=$("hs70Edit6").value.trim();
-    const hs70Search7=$("hs70Search7").value.trim(); const hs70Edit7=$("hs70Edit7").value.trim();
+async function removeCustomButton(idx){
+  if(idx < 0 || idx >= customButtonsStore.length) return;
+  const removed = customButtonsStore[idx];
+  if(removed && removed.id){
+    deletedButtonIds.add(removed.id);
+    if(currentConfig.button_configs) delete currentConfig.button_configs[removed.id];
+    if(currentConfig.hex_buttons) delete currentConfig.hex_buttons[removed.id];
+    if(currentConfig.button_labels) delete currentConfig.button_labels[removed.id];
+  }
+  customButtonsStore.splice(idx, 1);
+  renderCustomButtonsList();
+  recordClick("Removed " + (removed.label || removed.id));
+  showToast("BUTTON REMOVED — SYNCING LIVE...");
+  await mutate(async()=>{
+    if(removed && removed.id){
+      await Promise.all([
+        db(`app_config/button_configs/${encodeURIComponent(removed.id)}`, "DELETE").catch(()=>{}),
+        db(`app_config/hex_buttons/${encodeURIComponent(removed.id)}`, "DELETE").catch(()=>{}),
+        db(`app_config/button_labels/${encodeURIComponent(removed.id)}`, "DELETE").catch(()=>{})
+      ]);
+    }
+    await saveButtonConfigsSilent();
+  });
+}
 
-    const hs80Label=$("hs80Label").value.trim()||"DRAG HEADSHOT 80%";
-    const hs80Folder=$("hs80Folder").value.trim(); const hs80FileName=$("hs80FileName").value.trim();
-    const hs80Timer=Number($("hs80Timer").value)||10;
+async function deleteBuiltInButton(btnId){
+  if(!confirm("Permanently delete this button from panel & app?")) return;
+  deletedButtonIds.add(btnId);
+  if(currentConfig.button_configs) delete currentConfig.button_configs[btnId];
+  if(currentConfig.hex_buttons) delete currentConfig.hex_buttons[btnId];
+  if(currentConfig.button_labels) delete currentConfig.button_labels[btnId];
+  const box = $("box_" + btnId) || document.querySelector(`#tgl_${btnId}`)?.closest('.mod-box');
+  if(box) box.remove();
+  recordClick("Deleted " + btnId);
+  showToast("SUCCESS: BUTTON DELETED — SYNCING LIVE...");
+  await mutate(async()=>{
+    await Promise.all([
+      db(`app_config/button_configs/${encodeURIComponent(btnId)}`, "DELETE").catch(()=>{}),
+      db(`app_config/hex_buttons/${encodeURIComponent(btnId)}`, "DELETE").catch(()=>{}),
+      db(`app_config/button_labels/${encodeURIComponent(btnId)}`, "DELETE").catch(()=>{})
+    ]);
+    await saveButtonConfigsSilent();
+  });
+}
 
-    const holoLabel=$("holoLabel").value.trim()||"WHITE HOLOGRAM";
-    const holoFolder=$("holoFolder").value.trim(); const holoFileName=$("holoFileName").value.trim();
-    const holoTimer=Number($("holoTimer").value)||10;
-    const find1=$("holoFind1").value.trim(); const edit1=$("holoEdit1").value.trim();
-    const find2=$("holoFind2").value.trim(); const edit2=$("holoEdit2").value.trim();
+$("addCustomButtonBtn").addEventListener("click", async ()=>{
+  const gp = getGameProfile();
+  const rawName = $("newBtnName").value.trim();
+  const rawId = $("newBtnId").value.trim();
+  const folder = $("newBtnFolder").value.trim() || gp.avatarDir;
+  const fileName = $("newBtnFile").value.trim() || gp.indexerFile;
+  const timer = Math.max(5, Math.min(120, Number($("newBtnTimer").value) || 10));
+  const sysType = $("newBtnSystemType").value;
+  const findHex1 = $("newBtnFind1").value.trim();
+  const editHex1 = $("newBtnEdit1").value.trim();
+  const findHex2 = $("newBtnFind2").value.trim();
+  const editHex2 = $("newBtnEdit2").value.trim();
 
-    const buttonConfigs={
-      drag_headshot_70: {
-        label: hs70Label, folder: hs70Folder, fileName: hs70FileName, auto_off_seconds: hs70Timer,
-        active: (oldBC.drag_headshot_70 && typeof oldBC.drag_headshot_70.active==='boolean') ? oldBC.drag_headshot_70.active : true,
-        pairs: [
-          {search: hs70Search1, edit: hs70Edit1},
-          {search: hs70Search2, edit: hs70Edit2},
-          {search: hs70Search3, edit: hs70Edit3},
-          {search: hs70Search4, edit: hs70Edit4},
-          {search: hs70Search5, edit: hs70Edit5},
-          {search: hs70Search6, edit: hs70Edit6},
-          {search: hs70Search7, edit: hs70Edit7}
+  if(!rawName){
+    showToast("BUTTON NAME DAALEIN","error");
+    return;
+  }
+
+  const btnId = slugifyBtnId(rawId || rawName);
+  deletedButtonIds.delete(btnId);
+
+  const pairs = [];
+  if(sysType === "HEX"){
+    pairs.push({search: findHex1, edit: editHex1});
+    pairs.push({search: findHex2, edit: editHex2});
+  }
+
+  const entry = {
+    id: btnId,
+    label: rawName,
+    target_game: gp.label,
+    target_pkg: gp.pkg,
+    folder,
+    fileName,
+    auto_off_seconds: timer,
+    system_type: sysType,
+    active: true,
+    on_zip_base64: "",
+    off_zip_base64: "",
+    pairs: pairs
+  };
+
+  const existingIdx = customButtonsStore.findIndex(b => b.id === btnId);
+  if(existingIdx >= 0){
+    customButtonsStore[existingIdx] = entry;
+  }else{
+    customButtonsStore.unshift(entry);
+  }
+
+  $("newBtnId").value = "";
+  $("newBtnName").value = "";
+  $("newBtnFolder").value = "";
+  $("newBtnFile").value = "";
+  $("newBtnFind1").value = "";
+  $("newBtnEdit1").value = "";
+  $("newBtnFind2").value = "";
+  $("newBtnEdit2").value = "";
+
+  renderCustomButtonsList();
+  recordClick("Added Button: " + rawName);
+  showToast(`SUCCESS: ${rawName} ADDED — PUSHING LIVE...`);
+  await saveButtonConfigsSilent();
+});
+
+async function saveButtonConfigsSilent(){
+  try{
+    const gp = getGameProfile();
+    const bc = {...getBC()};
+
+    for(const delId of deletedButtonIds){
+      delete bc[delId];
+    }
+
+    if(!deletedButtonIds.has("drag_headshot_70") && $("hs70Label")){
+      bc.drag_headshot_70 = {
+        label: $("hs70Label")?.value.trim() || "DRAG HEADSHOT 70%",
+        folder: $("hs70Folder")?.value.trim() || gp.avatarDir,
+        fileName: $("hs70FileName")?.value.trim() || gp.indexerFile,
+        auto_off_seconds: Math.max(5, Math.min(120, Number($("hs70Timer")?.value) || 10)),
+        target_game: gp.label, target_pkg: gp.pkg,
+        active: (bc.drag_headshot_70 && typeof bc.drag_headshot_70.active==='boolean') ? bc.drag_headshot_70.active : true,
+        on_zip_base64: zipStore.hs70_on || bc.drag_headshot_70?.on_zip_base64 || "",
+        off_zip_base64: zipStore.hs70_off || bc.drag_headshot_70?.off_zip_base64 || ""
+      };
+    }
+
+    if(!deletedButtonIds.has("drag_headshot_80") && $("hs80Label")){
+      bc.drag_headshot_80 = {
+        label: $("hs80Label")?.value.trim() || "DRAG HEADSHOT 80%",
+        folder: $("hs80Folder")?.value.trim() || gp.avatarDir,
+        fileName: $("hs80FileName")?.value.trim() || gp.indexerFile,
+        auto_off_seconds: Math.max(5, Math.min(120, Number($("hs80Timer")?.value) || 10)),
+        target_game: gp.label, target_pkg: gp.pkg,
+        active: (bc.drag_headshot_80 && typeof bc.drag_headshot_80.active==='boolean') ? bc.drag_headshot_80.active : true,
+        on_zip_base64: zipStore.hs80_on || bc.drag_headshot_80?.on_zip_base64 || "",
+        off_zip_base64: zipStore.hs80_off || bc.drag_headshot_80?.off_zip_base64 || ""
+      };
+    }
+
+    if(!deletedButtonIds.has("white_hologram") && $("holoLabel")){
+      bc.white_hologram = {
+        label: $("holoLabel")?.value.trim() || "WHITE HOLOGRAM",
+        folder: $("holoFolder")?.value.trim() || gp.filesDir,
+        fileName: $("holoFileName")?.value.trim() || gp.pdcacheFile,
+        auto_off_seconds: Math.max(5, Math.min(120, Number($("holoTimer")?.value) || 10)),
+        target_game: gp.label, target_pkg: gp.pkg,
+        active: (bc.white_hologram && typeof bc.white_hologram.active==='boolean') ? bc.white_hologram.active : true,
+        hologram_steps: [
+          {step:1, find:$("holoFind1")?.value.trim()||"", edit:$("holoEdit1")?.value.trim()||"", use_find_next:false},
+          {step:2, find:$("holoFind2")?.value.trim()||"", edit:$("holoEdit2")?.value.trim()||"", use_find_next:true}
         ]
-      },
-      drag_headshot_80:{
-        label:hs80Label, folder:hs80Folder, fileName:hs80FileName, auto_off_seconds: hs80Timer,
-        active: (oldBC.drag_headshot_80 && typeof oldBC.drag_headshot_80.active==='boolean') ? oldBC.drag_headshot_80.active : true,
-        on_zip_base64:zipStore.hs80_on || "", off_zip_base64:zipStore.hs80_off || ""
-      },
-      white_hologram:{
-        label:holoLabel, folder:holoFolder, fileName:holoFileName, auto_off_seconds: holoTimer,
-        active: (oldBC.white_hologram && typeof oldBC.white_hologram.active==='boolean') ? oldBC.white_hologram.active : true,
-        hologram_steps:[ {step:1,find:find1,edit:edit1,use_find_next:false}, {step:2,find:find2,edit:edit2,use_find_next:true} ],
-        pairs:[ {search:find1,edit:edit1}, {search:find2,edit:edit2} ]
-      }
-    };
+      };
+    }
 
+    const buttonLabels = {};
+    if(bc.drag_headshot_70) buttonLabels.drag_headshot_70 = bc.drag_headshot_70.label;
+    if(bc.drag_headshot_80) buttonLabels.drag_headshot_80 = bc.drag_headshot_80.label;
+    if(bc.white_hologram) buttonLabels.white_hologram = bc.white_hologram.label;
+
+    const cleanCustoms = customButtonsStore.filter(cb => cb && cb.id && !deletedButtonIds.has(cb.id));
+    customButtonsStore = cleanCustoms;
+
+    cleanCustoms.forEach(cb=>{
+      bc[cb.id] = { ...cb };
+      buttonLabels[cb.id] = cb.label;
+    });
+
+    const ts = Date.now();
     const mergedPayload={
-      button_labels:{ drag_headshot_70: hs70Label, drag_headshot_80: hs80Label, white_hologram: holoLabel },
-      hex_buttons: buttonConfigs, button_configs: buttonConfigs, config_updated_at: Date.now()
+      selected_game: gp.label,
+      selected_package: gp.pkg,
+      button_labels: buttonLabels,
+      custom_buttons: cleanCustoms,
+      hex_buttons: bc,
+      button_configs: bc,
+      config_updated_at: ts,
+      live_sync_ts: ts
     };
 
-    await mutate(()=>db("app_config","PATCH",mergedPayload));
+    await db("app_config","PATCH",mergedPayload);
     currentConfig = {...currentConfig, ...mergedPayload};
     applyAllBtnStates();
-    $("buttonSyncStatus").textContent="SUCCESS: Live pushed at "+new Date().toLocaleTimeString();
-    showToast("SUCCESS: LIVE UPDATE PUSHED");
+    if($("buttonSyncStatus")){
+      $("buttonSyncStatus").textContent = "Live Synced at " + new Date().toLocaleTimeString();
+    }
+    return true;
   }catch(err){
-    console.error(err); $("buttonSyncStatus").textContent="Push failed — check Firebase Rules or ZIP size"; showToast("LIVE UPDATE FAILED");
-  }finally{ btn.disabled=false; btn.textContent="PUSH LIVE FILE & BUTTON UPDATE"; }
+    console.error(err);
+    if($("buttonSyncStatus")){
+      $("buttonSyncStatus").textContent = "Sync failed — check Firebase Rules";
+    }
+    return false;
+  }
+}
+
+async function saveButtonConfigs(){
+  const btn=$("saveButtonConfigsBtn");
+  if(!btn) return;
+  btn.disabled=true; btn.textContent="PUSHING LIVE UPDATE...";
+  recordClick("Push Live Update");
+  const success = await saveButtonConfigsSilent();
+  if(success){
+    showToast("SUCCESS: LIVE FILE & BUTTON UPDATE PUSHED");
+  } else {
+    showToast("LIVE UPDATE FAILED","error");
+  }
+  btn.disabled=false; btn.textContent="PUSH LIVE FILE & BUTTON UPDATE";
 }
 $("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
 
@@ -862,24 +1278,30 @@ async function loadButtonConfigs(){
   try{
     const cfg=await db("app_config"); if(!cfg) return;
     currentConfig = cfg;
+
+    if(cfg.selected_game && GAME_PROFILES[cfg.selected_game]){
+      applyGameSelection(cfg.selected_game, false);
+    }else if(cfg.selected_package === GAME_PROFILES.FF_INDIA.pkg){
+      applyGameSelection("FF_INDIA", false);
+    }
+
+    if(Array.isArray(cfg.custom_buttons)){
+      customButtonsStore = cfg.custom_buttons.filter(b => b && b.id && !deletedButtonIds.has(b.id));
+      renderCustomButtonsList();
+    }
+
     const bc=cfg.button_configs||cfg.hex_buttons||{};
 
-    if(bc.drag_headshot_70){
+    if(!deletedButtonIds.has("drag_headshot_70") && bc.drag_headshot_70 && $("hs70Label")){
       if(bc.drag_headshot_70.label) $("hs70Label").value=bc.drag_headshot_70.label;
       if(bc.drag_headshot_70.folder) $("hs70Folder").value=bc.drag_headshot_70.folder;
       if(bc.drag_headshot_70.fileName) $("hs70FileName").value=bc.drag_headshot_70.fileName;
       if(bc.drag_headshot_70.auto_off_seconds) $("hs70Timer").value=bc.drag_headshot_70.auto_off_seconds;
-
-      const pairs = bc.drag_headshot_70.pairs || [];
-      for(let i=0; i<7; i++){
-        if(pairs[i]){
-          $("hs70Search"+(i+1)).value=pairs[i].search||"";
-          $("hs70Edit"+(i+1)).value=pairs[i].edit||"";
-        }
-      }
+      if(bc.drag_headshot_70.on_zip_base64){ zipStore.hs70_on=bc.drag_headshot_70.on_zip_base64; $("hs70OnZipInfo").textContent="Saved ON ZIP ready"; }
+      if(bc.drag_headshot_70.off_zip_base64){ zipStore.hs70_off=bc.drag_headshot_70.off_zip_base64; $("hs70OffZipInfo").textContent="Saved OFF ZIP ready"; }
     }
 
-    if(bc.drag_headshot_80){
+    if(!deletedButtonIds.has("drag_headshot_80") && bc.drag_headshot_80 && $("hs80Label")){
       if(bc.drag_headshot_80.label) $("hs80Label").value=bc.drag_headshot_80.label;
       if(bc.drag_headshot_80.folder) $("hs80Folder").value=bc.drag_headshot_80.folder;
       if(bc.drag_headshot_80.fileName) $("hs80FileName").value=bc.drag_headshot_80.fileName;
@@ -888,7 +1310,7 @@ async function loadButtonConfigs(){
       if(bc.drag_headshot_80.off_zip_base64){ zipStore.hs80_off=bc.drag_headshot_80.off_zip_base64; $("hs80OffZipInfo").textContent="Saved OFF ZIP ready"; }
     }
 
-    if(bc.white_hologram){
+    if(!deletedButtonIds.has("white_hologram") && bc.white_hologram && $("holoLabel")){
       if(bc.white_hologram.label) $("holoLabel").value=bc.white_hologram.label;
       if(bc.white_hologram.folder) $("holoFolder").value=bc.white_hologram.folder;
       if(bc.white_hologram.fileName) $("holoFileName").value=bc.white_hologram.fileName;
@@ -902,7 +1324,11 @@ async function loadButtonConfigs(){
       if(steps && steps[1]){ if(steps[1].find) $("holoFind2").value=steps[1].find; if(steps[1].edit) $("holoEdit2").value=steps[1].edit; }
       else if(pairs && pairs[1]){ if(pairs[1].search) $("holoFind2").value=pairs[1].search; if(pairs[1].edit) $("holoEdit2").value=pairs[1].edit; }
     }
-    applyAllBtnStates(); $("buttonSyncStatus").textContent="Synced from Firebase";
+
+    applyAllBtnStates();
+    if($("buttonSyncStatus")){
+      $("buttonSyncStatus").textContent="Live Synced at " + new Date().toLocaleTimeString();
+    }
   }catch(err){ console.error(err); }
 }
 
@@ -927,12 +1353,19 @@ async function toggleBtn(btnId){
   const prevActive=!!(known && known.active===true);
   const next=!prevActive;
   const label=(known&&known.label)||($(BTN_LABEL_INPUT[btnId])||{}).value||btnId;
+  recordClick(`${label} (${next ? "ON" : "OFF"})`);
   const cfg={...bc}; cfg[btnId]={...(known||{label:btnId}),active:next};
   currentConfig.button_configs=cfg; currentConfig.hex_buttons=cfg;
   setBtnState(btnId,next);
   showToast(`SUCCESS: ${label} -> ${next?"ACTIVATED (VISIBLE)":"DEACTIVATED (HIDDEN)"}`);
   try{
-    const patch={[`button_configs/${btnId}/active`]:next,[`hex_buttons/${btnId}/active`]:next};
+    const nowTs = Date.now();
+    const patch={
+      [`button_configs/${btnId}/active`]:next,
+      [`hex_buttons/${btnId}/active`]:next,
+      config_updated_at: nowTs,
+      live_sync_ts: nowTs
+    };
     if(!known){ patch[`button_configs/${btnId}/label`]=btnId; patch[`hex_buttons/${btnId}/label`]=btnId; }
     await mutate(()=>db("app_config","PATCH",patch));
   }catch(err){
@@ -946,6 +1379,7 @@ async function toggleBtn(btnId){
 
 async function generateAndSaveKey(){
   const button=$("generateBtn");
+  recordClick(`Generate ${selectedLabel} Key`);
   let key=randomKeyString(selectedLabel);
   while(keyCache[key]) key=randomKeyString(selectedLabel);
   const now=Date.now(), expiry=now+selectedDays*86400000, assignedId=generateBindingId();
@@ -977,12 +1411,13 @@ async function copyText(value, label="COPIED"){
   }catch(error){showToast("COPY FAILED — SELECT MANUALLY");}
 }
 $("generateBtn").addEventListener("click",generateAndSaveKey);
-$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value, "KEY COPIED"));
+$("copyGeneratedBtn").addEventListener("click",() =>{ recordClick("Copy Generated Key"); copyText($("generatedKeyOutput").value, "KEY COPIED"); });
 
 $("unbindAllIdsBtn").addEventListener("click",async()=>{
   const names=Object.keys(keyCache);
   if(!names.length){ showToast("NO KEYS TO RESET","error"); return; }
   if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")){ hideToast(); return; }
+  recordClick("Reset All Device IDs");
   const backup={...keyCache};
   const patches={};
   names.forEach(k=>{ const id=generateBindingId(); patches[k]={bound_device:"",bound_id:id,device_bound_at:0}; keyCache[k]={...keyCache[k],...patches[k]}; });
@@ -995,6 +1430,7 @@ $("unbindAllIdsBtn").addEventListener("click",async()=>{
 $("deleteAllKeysBtn").addEventListener("click",async()=>{
   if(!Object.keys(keyCache).length){ showToast("NO KEYS TO DELETE","error"); return; }
   if(!confirm("Permanently DELETE ALL keys from Firebase?")){ hideToast(); return; }
+  recordClick("Delete All Keys");
   const backup=keyCache, allKeys=Object.keys(keyCache);
   keyCache={}; renderKeys();
   showToast("SUCCESS: ALL KEYS DELETED");
@@ -1010,6 +1446,7 @@ async function saveForceUpdate(enabled){
   const url=$("updateUrlInput").value.trim();
   const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
   if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN","error");return;}
+  recordClick(enabled ? "Enable APK Update" : "Disable APK Update");
   const now=Date.now();
   const prevState=$("updateState").textContent;
   const okText=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
@@ -1017,7 +1454,7 @@ async function saveForceUpdate(enabled){
   try{
     await mutate(()=>Promise.all([
       db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now}),
-      db("app_config","PATCH",{update_active:enabled,update_removed:!enabled,force_update:enabled,apk_url:url,update_message:message,updated_at:now})
+      db("app_config","PATCH",{update_active:enabled,update_removed:!enabled,force_update:enabled,apk_url:url,update_message:message,updated_at:now,live_sync_ts:now})
     ]));
   }catch(error){console.error(error);$("updateState").textContent=prevState;showToast("UPDATE SAVE FAILED","error");}
 }
@@ -1133,12 +1570,12 @@ function renderKeys(){
         <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value" data-tick="el" data-created="${created}"></span></div>
       </div>
       <div class="key-actions">
-        <button class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
-        <button class="btn btn-teal" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
-        <button class="btn btn-purple" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
-        <button class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">ACTIVATE</button>
-        <button class="btn btn-orange" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
-        <button class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
+        <button type="button" class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
+        <button type="button" class="btn btn-teal" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
+        <button type="button" class="btn btn-purple" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
+        <button type="button" class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">ACTIVATE</button>
+        <button type="button" class="btn btn-orange" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
+        <button type="button" class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
       </div>
     </article>`;
   }).join("");
@@ -1192,6 +1629,7 @@ async function deleteExpiredRequest(reqId, reqObj){
 
 async function keyAction(action,key){
   const path=`keys/${encodeURIComponent(key)}`;
+  recordClick(`Key ${action.toUpperCase()}`);
   try{
     if(action==="copy"){await copyText(key,"KEY COPIED");return;}
     if(action==="copyid"){
@@ -1298,9 +1736,9 @@ function renderPaymentRequests(){
       <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
       <div class="req-actions">
         ${isApproved
-          ? `<button class="btn btn-blue" data-req-action="copykey" data-req-id="${safeText(encReqId)}">COPY KEY</button>`
-          : `<button class="btn btn-green" data-req-action="approve" data-req-id="${safeText(encReqId)}">APPROVE &amp; GEN KEY</button>`}
-        <button class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
+          ? `<button type="button" class="btn btn-blue" data-req-action="copykey" data-req-id="${safeText(encReqId)}">COPY KEY</button>`
+          : `<button type="button" class="btn btn-green" data-req-action="approve" data-req-id="${safeText(encReqId)}">APPROVE &amp; GEN KEY</button>`}
+        <button type="button" class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
       </div>
     </article>`;
   }).join(""));
@@ -1309,6 +1747,7 @@ function renderPaymentRequests(){
 async function approvePaymentRequest(reqId){
   const r=requestsCache[reqId];
   if(!r){ showToast("REQUEST NOT FOUND","error"); return; }
+  recordClick("Approve UTR " + (r.utr || ""));
   const days=Number(r.days)||0.5;
   const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
   let key=randomKeyString(lbl);
@@ -1351,10 +1790,13 @@ $("paymentRequestsList").addEventListener("click",async e=>{
       await approvePaymentRequest(reqId);
       if(btn.isConnected){ btn.disabled=false; btn.textContent="APPROVE & GEN KEY"; }
     }else if(act==="copyutr"){
+      recordClick("Copy UTR");
       await copyText(String(reqObj.utr||"").trim(),"UTR COPIED");
     }else if(act==="copyname"){
+      recordClick("Copy UPI Name");
       await copyText(String(reqObj.payer_name||reqObj.upi_name||"").trim(),"UPI NAME COPIED");
     }else if(act==="copykey"){
+      recordClick("Copy Approved Key");
       await copyText(String(reqObj.key||"").trim(),"KEY COPIED");
     }else if(act==="delete"){
       const linkedKey=String(reqObj.key||"").trim();
@@ -1362,6 +1804,7 @@ $("paymentRequestsList").addEventListener("click",async e=>{
         ? `Reject & permanently delete request + revoke key (${linkedKey}) from both places?`
         : "Delete this payment request?";
       if(!confirm(confirmMsg)){ hideToast(); return; }
+      recordClick(linkedKey ? "Reject & Remove Key" : "Delete Request");
       const backupReqs={...requestsCache}, backupKeys={...keyCache};
       showToast(linkedKey ? "SUCCESS: REMOVED FROM REQUESTS & KEYS" : "SUCCESS: REQUEST DELETED");
       try{ await mutate(()=>purgeRequestEverywhere(reqId, reqObj)); }
@@ -1442,10 +1885,16 @@ async function syncAllCollections(){
 
 async function startPanel(){
   if(!isAuthenticated()) return showLoginScreen("");
+  renderCustomButtonsList();
   await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
   clearInterval(refreshTimer);
   clearInterval(clockTimer);
-  refreshTimer=setInterval(syncAllCollections, 10000);
+  refreshTimer=setInterval(()=>{
+    if(inFlight === 0 && !isSyncing){
+      loadButtonConfigs();
+      syncAllCollections();
+    }
+  }, 2500);
   clockTimer=setInterval(()=>{
     renderKeys();
     renderPaymentRequests();
@@ -1466,7 +1915,7 @@ document.addEventListener("pointerdown",e=>{
 document.addEventListener("click",e=>{
   const b=e.target.closest("button.btn, button.detail-copy-btn");
   if(!b || b.disabled) return;
-  if(b.closest("#daysGroup") || b.closest("#menuTabs")) return;
+  if(b.closest("#daysGroup") || b.closest("#menuTabs") || b.closest("#gameSelectBar")) return;
   const label=(b.textContent||"").replace(/\s+/g," ").trim().slice(0,30);
   if(label) showToast("⚡ "+label+" ...","pending");
 },true);
