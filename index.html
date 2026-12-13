@@ -537,8 +537,8 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
             <span class="mod-tag">PER-GAME ONLY</span>
           </div>
           <div class="grid two-col">
-            <div class="field-gap"><label class="field-label">Button ID (Optional)</label><input class="field" type="text" id="newBtnId" placeholder="e.g. magic_bullet_v1"></div>
-            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="newBtnName" placeholder="e.g. MAGIC BULLET VIP"></div>
+            <div class="field-gap"><label class="field-label">Button ID (Optional)</label><input class="field" type="text" id="newBtnId" placeholder="e.g. magic_bullet_500"></div>
+            <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="newBtnName" placeholder="e.g. MAGIC BULLET 500"></div>
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.garena.game.ffi/files/..."></div>
@@ -679,7 +679,6 @@ let requestsCache = {};
 let revokedSet = new Set();
 let currentConfig = {};
 
-/* Strictly isolated stores per game so editing FF_INDIA never alters FF_MAX and vice versa */
 const gameStores = {
   FF_MAX: {
     buttons: {},
@@ -699,6 +698,64 @@ const gameStores = {
 
 function getStore(gKey = selectedGameKey){
   return gameStores[gKey] || gameStores.FF_MAX;
+}
+
+function joinTargetPath(folder, fileName){
+  const f = String(folder || "").trim().replace(/\/+$/g, "");
+  const n = String(fileName || "").trim().replace(/^\/+/g, "");
+  if(!f) return n;
+  if(!n) return f;
+  return `${f}/${n}`;
+}
+
+function buildNormalizedButtonRecord(baseObj, gp, extra = {}){
+  const folder = String((extra.folder ?? baseObj.folder ?? "")).trim();
+  const fileName = String((extra.fileName ?? baseObj.fileName ?? "")).trim();
+  const fullPath = joinTargetPath(folder, fileName);
+
+  const pairs = Array.isArray(extra.pairs)
+    ? extra.pairs
+    : (Array.isArray(baseObj.pairs) ? baseObj.pairs : []);
+
+  const steps = Array.isArray(extra.hologram_steps)
+    ? extra.hologram_steps
+    : (Array.isArray(baseObj.hologram_steps)
+        ? baseObj.hologram_steps
+        : (pairs.length
+            ? pairs.map((p, i)=>({
+                step: i + 1,
+                find: String(p?.search || p?.find || ""),
+                edit: String(p?.edit || ""),
+                use_find_next: i > 0
+              }))
+            : []));
+
+  const f1 = String(steps[0]?.find ?? pairs[0]?.search ?? "");
+  const e1 = String(steps[0]?.edit ?? pairs[0]?.edit ?? "");
+  const f2 = String(steps[1]?.find ?? pairs[1]?.search ?? "");
+  const e2 = String(steps[1]?.edit ?? pairs[1]?.edit ?? "");
+
+  return {
+    ...baseObj,
+    ...extra,
+    folder,
+    fileName,
+    file_path: fullPath,
+    target_path: fullPath,
+    full_path: fullPath,
+    target_file: fullPath,
+    lib_path: fullPath,
+    path: fullPath,
+    target_game: gp.label,
+    target_pkg: gp.pkg,
+    auto_off_seconds: Math.max(5, Math.min(120, Number(extra.auto_off_seconds ?? baseObj.auto_off_seconds ?? 10) || 10)),
+    pairs,
+    hologram_steps: steps,
+    find1: f1,
+    edit1: e1,
+    find2: f2,
+    edit2: e2
+  };
 }
 
 const pendingDeletes = new Set();
@@ -727,44 +784,42 @@ function getGameProfile(gKey = selectedGameKey){
 function defaultButtonMapForGame(gKey){
   const gp = getGameProfile(gKey);
   return {
-    drag_headshot_70: {
+    drag_headshot_70: buildNormalizedButtonRecord({
       id: "drag_headshot_70",
       label: "DRAG HEADSHOT 70%",
       folder: gp.avatarDir,
       fileName: gp.indexerFile,
       auto_off_seconds: 10,
-      target_game: gp.label,
-      target_pkg: gp.pkg,
       active: false,
       on_zip_base64: "",
       off_zip_base64: ""
-    },
-    drag_headshot_80: {
+    }, gp),
+    drag_headshot_80: buildNormalizedButtonRecord({
       id: "drag_headshot_80",
       label: "DRAG HEADSHOT 80%",
       folder: gp.avatarDir,
       fileName: gp.indexerFile,
       auto_off_seconds: 10,
-      target_game: gp.label,
-      target_pkg: gp.pkg,
       active: false,
       on_zip_base64: "",
       off_zip_base64: ""
-    },
-    white_hologram: {
+    }, gp),
+    white_hologram: buildNormalizedButtonRecord({
       id: "white_hologram",
       label: "WHITE HOLOGRAM",
       folder: gp.filesDir,
       fileName: gp.pdcacheFile,
       auto_off_seconds: 10,
-      target_game: gp.label,
-      target_pkg: gp.pkg,
       active: false,
+      pairs: [
+        {search:"b1fe63da2accef64a82dde86162deb99", edit:"216a7113b7f1bc74eb2289d47f2a406d"},
+        {search:"216a7113b7f1bc74eb2289d47f2a406d", edit:"b1fe63da2accef64a82dde86162deb99"}
+      ],
       hologram_steps: [
         {step:1, find:"b1fe63da2accef64a82dde86162deb99", edit:"216a7113b7f1bc74eb2289d47f2a406d", use_find_next:false},
         {step:2, find:"216a7113b7f1bc74eb2289d47f2a406d", edit:"b1fe63da2accef64a82dde86162deb99", use_find_next:true}
       ]
-    }
+    }, gp)
   };
 }
 
@@ -780,64 +835,59 @@ function ensureStorePopulated(gKey){
   }
 }
 
-/* Snapshot current form fields into the currently selected game's store before switching or saving */
 function snapshotFormIntoStore(gKey){
   const gp = getGameProfile(gKey);
   const st = getStore(gKey);
   ensureStorePopulated(gKey);
+  const defs = defaultButtonMapForGame(gKey);
 
   if(!st.deletedIds.has("drag_headshot_70") && $("hs70Label")){
-    const prev = st.buttons.drag_headshot_70 || defaultButtonMapForGame(gKey).drag_headshot_70;
-    st.buttons.drag_headshot_70 = {
-      ...prev,
+    const prev = st.buttons.drag_headshot_70 || defs.drag_headshot_70;
+    st.buttons.drag_headshot_70 = buildNormalizedButtonRecord(prev, gp, {
       id: "drag_headshot_70",
       label: $("hs70Label").value.trim() || "DRAG HEADSHOT 70%",
       folder: $("hs70Folder").value.trim() || gp.avatarDir,
       fileName: $("hs70FileName").value.trim() || gp.indexerFile,
       auto_off_seconds: Math.max(5, Math.min(120, Number($("hs70Timer").value) || 10)),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
       on_zip_base64: st.zips.hs70_on || prev.on_zip_base64 || "",
       off_zip_base64: st.zips.hs70_off || prev.off_zip_base64 || ""
-    };
+    });
   }
 
   if(!st.deletedIds.has("drag_headshot_80") && $("hs80Label")){
-    const prev = st.buttons.drag_headshot_80 || defaultButtonMapForGame(gKey).drag_headshot_80;
-    st.buttons.drag_headshot_80 = {
-      ...prev,
+    const prev = st.buttons.drag_headshot_80 || defs.drag_headshot_80;
+    st.buttons.drag_headshot_80 = buildNormalizedButtonRecord(prev, gp, {
       id: "drag_headshot_80",
       label: $("hs80Label").value.trim() || "DRAG HEADSHOT 80%",
       folder: $("hs80Folder").value.trim() || gp.avatarDir,
       fileName: $("hs80FileName").value.trim() || gp.indexerFile,
       auto_off_seconds: Math.max(5, Math.min(120, Number($("hs80Timer").value) || 10)),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
       on_zip_base64: st.zips.hs80_on || prev.on_zip_base64 || "",
       off_zip_base64: st.zips.hs80_off || prev.off_zip_base64 || ""
-    };
+    });
   }
 
   if(!st.deletedIds.has("white_hologram") && $("holoLabel")){
-    const prev = st.buttons.white_hologram || defaultButtonMapForGame(gKey).white_hologram;
+    const prev = st.buttons.white_hologram || defs.white_hologram;
     const f1 = $("holoFind1") ? $("holoFind1").value.trim() : "b1fe63da2accef64a82dde86162deb99";
     const e1 = $("holoEdit1") ? $("holoEdit1").value.trim() : "216a7113b7f1bc74eb2289d47f2a406d";
     const f2 = $("holoFind2") ? $("holoFind2").value.trim() : "216a7113b7f1bc74eb2289d47f2a406d";
     const e2 = $("holoEdit2") ? $("holoEdit2").value.trim() : "b1fe63da2accef64a82dde86162deb99";
-    st.buttons.white_hologram = {
-      ...prev,
+    st.buttons.white_hologram = buildNormalizedButtonRecord(prev, gp, {
       id: "white_hologram",
       label: $("holoLabel").value.trim() || "WHITE HOLOGRAM",
       folder: $("holoFolder").value.trim() || gp.filesDir,
       fileName: $("holoFileName").value.trim() || gp.pdcacheFile,
       auto_off_seconds: Math.max(5, Math.min(120, Number($("holoTimer").value) || 10)),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
+      pairs: [
+        {search: f1, edit: e1},
+        {search: f2, edit: e2}
+      ],
       hologram_steps: [
         {step:1, find:f1, edit:e1, use_find_next:false},
         {step:2, find:f2, edit:e2, use_find_next:true}
       ]
-    };
+    });
   }
 }
 
@@ -1182,15 +1232,15 @@ function renderCustomButtonsList(){
         <div class="step-box">
           <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
           <div class="grid two-col">
-            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.search || '')}" readonly>
-            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.edit || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.search || item.find1 || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[0]?.edit || item.edit1 || '')}" readonly>
           </div>
         </div>
         <div class="step-box">
           <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
           <div class="grid two-col">
-            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.search || '')}" readonly>
-            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.edit || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.search || item.find2 || '')}" readonly>
+            <input class="field" type="text" value="${safeText(item.pairs?.[1]?.edit || item.edit2 || '')}" readonly>
           </div>
         </div>
       `;
@@ -1221,6 +1271,7 @@ function renderCustomButtonsList(){
       </div>
       <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" value="${safeText(item.folder || '')}" readonly></div>
       <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" value="${safeText(item.fileName || '')}" readonly></div>
+      <div class="field-gap"><label class="field-label">Full Target Path</label><input class="field" type="text" value="${safeText(item.file_path || joinTargetPath(item.folder, item.fileName))}" readonly></div>
       <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" value="${Number(item.auto_off_seconds || 10)}" readonly></div>
       ${contentHtml}
       <button type="button" class="btn btn-gold btn-full mt-2" onclick="toggleCustomButton(${idx})">${item.active ? 'DEACTIVATE ('+safeText(gp.label)+')' : 'ACTIVATE ('+safeText(gp.label)+')'}</button>
@@ -1231,6 +1282,7 @@ function renderCustomButtonsList(){
 
 async function handleCustomZipUpload(idx, type){
   const gKey = selectedGameKey;
+  const gp = getGameProfile(gKey);
   const st = getStore(gKey);
   if(idx < 0 || idx >= st.customButtons.length) return;
   const inputId = type === 'on' ? `customOnZip_${idx}` : `customOffZip_${idx}`;
@@ -1242,27 +1294,29 @@ async function handleCustomZipUpload(idx, type){
     const item = st.customButtons[idx];
     if(type === 'on'){ item.on_zip_base64 = b64; item.on_zip_name = file.name; }
     else { item.off_zip_base64 = b64; item.off_zip_name = file.name; }
+    st.customButtons[idx] = buildNormalizedButtonRecord(item, gp);
     if(st.buttons[item.id]){
-      st.buttons[item.id].on_zip_base64 = item.on_zip_base64;
-      st.buttons[item.id].off_zip_base64 = item.off_zip_base64;
+      st.buttons[item.id] = { ...st.customButtons[idx] };
     }
     renderCustomButtonsList();
-    showToast(`SUCCESS: ${type.toUpperCase()} ZIP LOADED FOR ${getGameProfile(gKey).label}`);
+    showToast(`SUCCESS: ${type.toUpperCase()} ZIP LOADED FOR ${gp.label}`);
     await saveButtonConfigsSilent(gKey);
   }catch(err){ console.error(err); showToast("ZIP UPLOAD FAILED","error"); }
 }
 
 async function toggleCustomButton(idx){
   const gKey = selectedGameKey;
+  const gp = getGameProfile(gKey);
   const st = getStore(gKey);
   if(idx < 0 || idx >= st.customButtons.length) return;
   const item = st.customButtons[idx];
   item.active = !item.active;
+  st.customButtons[idx] = buildNormalizedButtonRecord(item, gp);
   if(st.buttons[item.id]){
-    st.buttons[item.id].active = item.active;
+    st.buttons[item.id] = { ...st.customButtons[idx] };
   }
   renderCustomButtonsList();
-  showToast(`SUCCESS: [${getGameProfile(gKey).label}] ${item.label} -> ${item.active ? 'ACTIVATED' : 'DEACTIVATED'}`);
+  showToast(`SUCCESS: [${gp.label}] ${item.label} -> ${item.active ? 'ACTIVATED' : 'DEACTIVATED'}`);
   await saveButtonConfigsSilent(gKey);
 }
 
@@ -1301,8 +1355,8 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
   const st = getStore(gKey);
   const rawName = $("newBtnName").value.trim();
   const rawId = $("newBtnId").value.trim();
-  const folder = $("newBtnFolder").value.trim() || gp.avatarDir;
-  const fileName = $("newBtnFile").value.trim() || gp.indexerFile;
+  const folder = $("newBtnFolder").value.trim() || gp.filesDir;
+  const fileName = $("newBtnFile").value.trim() || gp.pdcacheFile;
   const timer = Math.max(5, Math.min(120, Number($("newBtnTimer").value) || 10));
   const sysType = $("newBtnSystemType").value;
   const findHex1 = $("newBtnFind1").value.trim();
@@ -1324,11 +1378,9 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
     pairs.push({search: findHex2, edit: editHex2});
   }
 
-  const entry = {
+  const entry = buildNormalizedButtonRecord({
     id: btnId,
     label: rawName,
-    target_game: gp.label,
-    target_pkg: gp.pkg,
     folder,
     fileName,
     auto_off_seconds: timer,
@@ -1336,8 +1388,8 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
     active: true,
     on_zip_base64: "",
     off_zip_base64: "",
-    pairs: pairs
-  };
+    pairs
+  }, gp);
 
   const existingIdx = st.customButtons.findIndex(b => b.id === btnId);
   if(existingIdx >= 0){
@@ -1370,17 +1422,19 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       snapshotFormIntoStore(gKey);
     }
 
-    const cleanCustoms = (st.customButtons || []).filter(cb => cb && cb.id && !st.deletedIds.has(cb.id));
+    const cleanCustoms = (st.customButtons || [])
+      .filter(cb => cb && cb.id && !st.deletedIds.has(cb.id))
+      .map(cb => buildNormalizedButtonRecord(cb, gp));
     st.customButtons = cleanCustoms;
 
     const gameMap = {};
     Object.entries(st.buttons || {}).forEach(([k, v])=>{
       if(!st.deletedIds.has(k) && v && typeof v === "object"){
-        gameMap[k] = { ...v, target_game: gp.label, target_pkg: gp.pkg };
+        gameMap[k] = buildNormalizedButtonRecord(v, gp, { id: k });
       }
     });
     cleanCustoms.forEach(cb=>{
-      gameMap[cb.id] = { ...cb, target_game: gp.label, target_pkg: gp.pkg };
+      gameMap[cb.id] = { ...cb };
     });
     st.buttons = gameMap;
 
@@ -1483,23 +1537,17 @@ function parseGameDataFromConfig(cfg, gKey){
       return;
     }
     if(rawButtons[id] && typeof rawButtons[id] === "object"){
-      mergedButtons[id] = {
-        ...defs[id],
+      mergedButtons[id] = buildNormalizedButtonRecord(defs[id], gp, {
         ...rawButtons[id],
         id,
-        target_game: gp.label,
-        target_pkg: gp.pkg,
         active: rawButtons[id].active === true
-      };
+      });
     }else if(st.buttons[id]){
-      mergedButtons[id] = {
-        ...defs[id],
+      mergedButtons[id] = buildNormalizedButtonRecord(defs[id], gp, {
         ...st.buttons[id],
         id,
-        target_game: gp.label,
-        target_pkg: gp.pkg,
         active: st.buttons[id].active === true
-      };
+      });
     }
   });
 
@@ -1515,26 +1563,20 @@ function parseGameDataFromConfig(cfg, gKey){
     if(cb && cb.id && !st.deletedIds.has(cb.id)){
       const bState = rawButtons[cb.id];
       const activeVal = typeof bState?.active === "boolean" ? bState.active : (cb.active === true);
-      customMap.set(cb.id, {
-        ...cb,
-        target_game: gp.label,
-        target_pkg: gp.pkg,
+      customMap.set(cb.id, buildNormalizedButtonRecord(cb, gp, {
         active: activeVal
-      });
+      }));
     }
   });
   Object.entries(rawButtons || {}).forEach(([k, v])=>{
     if(!builtInSet.has(k) && !st.deletedIds.has(k) && v && typeof v === "object"){
       const existing = customMap.get(k) || {};
-      customMap.set(k, {
-        ...existing,
+      customMap.set(k, buildNormalizedButtonRecord(existing, gp, {
         ...v,
         id: k,
         label: v.label || existing.label || k,
-        target_game: gp.label,
-        target_pkg: gp.pkg,
         active: v.active === true
-      });
+      }));
     }
   });
 
@@ -1590,18 +1632,19 @@ async function toggleBtn(btnId){
   const gp = getGameProfile(gKey);
   const st = getStore(gKey);
   ensureStorePopulated(gKey);
+  if(gKey === selectedGameKey) snapshotFormIntoStore(gKey);
+
   const known = st.buttons[btnId] || defaultButtonMapForGame(gKey)[btnId];
   const prevActive = !!(known && known.active===true);
   const next = !prevActive;
   const label = (known&&known.label)||($(BTN_LABEL_INPUT[btnId])||{}).value||btnId;
 
   recordClick(`${label} (${next ? "ON" : "OFF"})`);
-  st.buttons[btnId] = {
-    ...(known || {id: btnId, label: btnId}),
-    target_game: gp.label,
-    target_pkg: gp.pkg,
+  const fullRecord = buildNormalizedButtonRecord(known || {id: btnId, label: btnId}, gp, {
+    id: btnId,
     active: next
-  };
+  });
+  st.buttons[btnId] = fullRecord;
 
   setBtnState(btnId, next);
   showToast(`SUCCESS: [${gp.label}] ${label} -> ${next?"ACTIVATED":"DEACTIVATED"}`);
@@ -1609,14 +1652,12 @@ async function toggleBtn(btnId){
   try{
     const nowTs = Date.now();
     const payload = {
-      [`games/${gKey}/button_configs/${btnId}/active`]: next,
-      [`games/${gKey}/hex_buttons/${btnId}/active`]: next,
-      [`games/${gKey}/button_configs/${btnId}/target_game`]: gp.label,
-      [`games/${gKey}/button_configs/${btnId}/target_pkg`]: gp.pkg,
+      [`games/${gKey}/button_configs/${btnId}`]: fullRecord,
+      [`games/${gKey}/hex_buttons/${btnId}`]: fullRecord,
       [`games/${gKey}/updated_at`]: nowTs,
       ...(gKey === selectedGameKey ? {
-        [`button_configs/${btnId}/active`]: next,
-        [`hex_buttons/${btnId}/active`]: next
+        [`button_configs/${btnId}`]: fullRecord,
+        [`hex_buttons/${btnId}`]: fullRecord
       } : {}),
       config_updated_at: nowTs,
       live_sync_ts: nowTs
