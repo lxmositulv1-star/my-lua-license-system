@@ -443,11 +443,11 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 
         <div class="game-pill">
           <span class="game-pill-text" id="selectedGameSummary">Game: FF MAX • Package: com.dts.freefiremax</span>
-          <span class="game-pill-click" id="lastClickedTracker">FF MAX • Independent Sync</span>
+          <span class="game-pill-click" id="lastClickedTracker">FF MAX • Independent Connection</span>
         </div>
 
         <p class="notice" style="margin-top:0;margin-bottom:12px">
-          <b>FF MAX</b> aur <b>FF INDIA</b> dono ka config, ON/OFF state, ZIP aur custom button <b>bilkul alag-alag</b> save aur sync hota hai. Ek mein change karne se dusre mein automatic nahi badlega.
+          <b>FF MAX</b> aur <b>FF INDIA</b> ka connection <b>100% alag</b> hai. <b>FF INDIA</b> mein folder path, file name, ID/hex ya naya button badalne par <b>FF MAX</b> mein koi change nahi hoga.
         </p>
 
         <!-- DYNAMIC CUSTOM BUTTONS GO HERE (AT TOP) -->
@@ -459,7 +459,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
             <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="state-pill" id="pill_drag_headshot_70">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
             <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs70Label" value="DRAG HEADSHOT 70%"></div>
             <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs70Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
+            <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs70Timer" value="10" min="5" max="120"></div>
             <div class="grid two-col">
               <div class="zip-slot">
@@ -484,7 +484,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
             <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="state-pill" id="pill_drag_headshot_80">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
             <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%"></div>
             <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
+            <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs80Timer" value="10" min="5" max="120"></div>
             <div class="grid two-col">
               <div class="zip-slot">
@@ -509,7 +509,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
             <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
             <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
             <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files"></div>
-            <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
+            <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="holoTimer" value="10" min="5" max="120"></div>
             <div class="step-box">
               <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
@@ -534,7 +534,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         <div class="mod-box" id="customButtonBuilderBox" style="margin-top:20px;">
           <div class="mod-head">
             <span class="mod-name">+ ADD NEW CUSTOM BUTTON</span>
-            <span class="mod-tag">PER-GAME SYNC</span>
+            <span class="mod-tag">PER-GAME ONLY</span>
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Button ID (Optional)</label><input class="field" type="text" id="newBtnId" placeholder="e.g. magic_bullet_v1"></div>
@@ -542,7 +542,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.garena.game.ffi/files/..."></div>
-            <div class="field-gap"><label class="field-label">Target File Name</label><input class="field" type="text" id="newBtnFile" placeholder="assetindexer....~3D or .pdcache"></div>
+            <div class="field-gap"><label class="field-label">Target File Name / Pad ID</label><input class="field" type="text" id="newBtnFile" placeholder="assetindexer....~3D or .pdcache"></div>
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Sec)</label><input class="field" type="number" id="newBtnTimer" value="10" min="5" max="120"></div>
@@ -679,19 +679,21 @@ let requestsCache = {};
 let revokedSet = new Set();
 let currentConfig = {};
 
-/* Per-game isolated stores so FF_MAX and FF_INDIA never overwrite each other */
+/* Strictly isolated stores per game so editing FF_INDIA never alters FF_MAX and vice versa */
 const gameStores = {
   FF_MAX: {
     buttons: {},
     customButtons: [],
     deletedIds: new Set(),
-    zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" }
+    zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" },
+    initializedFromDb: false
   },
   FF_INDIA: {
     buttons: {},
     customButtons: [],
     deletedIds: new Set(),
-    zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" }
+    zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" },
+    initializedFromDb: false
   }
 };
 
@@ -766,15 +768,88 @@ function defaultButtonMapForGame(gKey){
   };
 }
 
+function ensureStorePopulated(gKey){
+  const st = getStore(gKey);
+  const defs = defaultButtonMapForGame(gKey);
+  if(!Object.keys(st.buttons).length){
+    st.buttons = {
+      drag_headshot_70: { ...defs.drag_headshot_70 },
+      drag_headshot_80: { ...defs.drag_headshot_80 },
+      white_hologram:  { ...defs.white_hologram }
+    };
+  }
+}
+
+/* Snapshot current form fields into the currently selected game's store before switching or saving */
+function snapshotFormIntoStore(gKey){
+  const gp = getGameProfile(gKey);
+  const st = getStore(gKey);
+  ensureStorePopulated(gKey);
+
+  if(!st.deletedIds.has("drag_headshot_70") && $("hs70Label")){
+    const prev = st.buttons.drag_headshot_70 || defaultButtonMapForGame(gKey).drag_headshot_70;
+    st.buttons.drag_headshot_70 = {
+      ...prev,
+      id: "drag_headshot_70",
+      label: $("hs70Label").value.trim() || "DRAG HEADSHOT 70%",
+      folder: $("hs70Folder").value.trim() || gp.avatarDir,
+      fileName: $("hs70FileName").value.trim() || gp.indexerFile,
+      auto_off_seconds: Math.max(5, Math.min(120, Number($("hs70Timer").value) || 10)),
+      target_game: gp.label,
+      target_pkg: gp.pkg,
+      on_zip_base64: st.zips.hs70_on || prev.on_zip_base64 || "",
+      off_zip_base64: st.zips.hs70_off || prev.off_zip_base64 || ""
+    };
+  }
+
+  if(!st.deletedIds.has("drag_headshot_80") && $("hs80Label")){
+    const prev = st.buttons.drag_headshot_80 || defaultButtonMapForGame(gKey).drag_headshot_80;
+    st.buttons.drag_headshot_80 = {
+      ...prev,
+      id: "drag_headshot_80",
+      label: $("hs80Label").value.trim() || "DRAG HEADSHOT 80%",
+      folder: $("hs80Folder").value.trim() || gp.avatarDir,
+      fileName: $("hs80FileName").value.trim() || gp.indexerFile,
+      auto_off_seconds: Math.max(5, Math.min(120, Number($("hs80Timer").value) || 10)),
+      target_game: gp.label,
+      target_pkg: gp.pkg,
+      on_zip_base64: st.zips.hs80_on || prev.on_zip_base64 || "",
+      off_zip_base64: st.zips.hs80_off || prev.off_zip_base64 || ""
+    };
+  }
+
+  if(!st.deletedIds.has("white_hologram") && $("holoLabel")){
+    const prev = st.buttons.white_hologram || defaultButtonMapForGame(gKey).white_hologram;
+    const f1 = $("holoFind1") ? $("holoFind1").value.trim() : "b1fe63da2accef64a82dde86162deb99";
+    const e1 = $("holoEdit1") ? $("holoEdit1").value.trim() : "216a7113b7f1bc74eb2289d47f2a406d";
+    const f2 = $("holoFind2") ? $("holoFind2").value.trim() : "216a7113b7f1bc74eb2289d47f2a406d";
+    const e2 = $("holoEdit2") ? $("holoEdit2").value.trim() : "b1fe63da2accef64a82dde86162deb99";
+    st.buttons.white_hologram = {
+      ...prev,
+      id: "white_hologram",
+      label: $("holoLabel").value.trim() || "WHITE HOLOGRAM",
+      folder: $("holoFolder").value.trim() || gp.filesDir,
+      fileName: $("holoFileName").value.trim() || gp.pdcacheFile,
+      auto_off_seconds: Math.max(5, Math.min(120, Number($("holoTimer").value) || 10)),
+      target_game: gp.label,
+      target_pkg: gp.pkg,
+      hologram_steps: [
+        {step:1, find:f1, edit:e1, use_find_next:false},
+        {step:2, find:f2, edit:e2, use_find_next:true}
+      ]
+    };
+  }
+}
+
 function hydrateFormFromCurrentGame(){
   const gp = getGameProfile(selectedGameKey);
+  ensureStorePopulated(selectedGameKey);
   const st = getStore(selectedGameKey);
   const defs = defaultButtonMapForGame(selectedGameKey);
   const b70 = st.buttons.drag_headshot_70 || defs.drag_headshot_70;
   const b80 = st.buttons.drag_headshot_80 || defs.drag_headshot_80;
   const bh  = st.buttons.white_hologram  || defs.white_hologram;
 
-  // Toggle visibility of built-in boxes if deleted for this game
   ["drag_headshot_70", "drag_headshot_80", "white_hologram"].forEach(id=>{
     const box = $("box_" + id);
     if(box) box.style.display = st.deletedIds.has(id) ? "none" : "";
@@ -822,6 +897,10 @@ function hydrateFormFromCurrentGame(){
 
 function applyGameSelection(gameKey, shouldNotify=true){
   if(!GAME_PROFILES[gameKey]) return;
+  const prevGameKey = selectedGameKey;
+  if(prevGameKey !== gameKey && $("adminShell")?.style.display !== "none"){
+    snapshotFormIntoStore(prevGameKey);
+  }
   selectedGameKey = gameKey;
   const gp = getGameProfile(gameKey);
 
@@ -1141,7 +1220,7 @@ function renderCustomButtonsList(){
         <span class="mod-tag">${isHex ? '2-STEP HEX' : 'ON + OFF ZIP'}</span>
       </div>
       <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" value="${safeText(item.folder || '')}" readonly></div>
-      <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" value="${safeText(item.fileName || '')}" readonly></div>
+      <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" value="${safeText(item.fileName || '')}" readonly></div>
       <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" value="${Number(item.auto_off_seconds || 10)}" readonly></div>
       ${contentHtml}
       <button type="button" class="btn btn-gold btn-full mt-2" onclick="toggleCustomButton(${idx})">${item.active ? 'DEACTIVATE ('+safeText(gp.label)+')' : 'ACTIVATE ('+safeText(gp.label)+')'}</button>
@@ -1279,94 +1358,31 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
 
   renderCustomButtonsList();
   recordClick("Added Button: " + rawName);
-  showToast(`SUCCESS: ${rawName} ADDED TO ${gp.label}`);
+  showToast(`SUCCESS: ${rawName} ADDED TO ${gp.label} ONLY`);
   await saveButtonConfigsSilent(gKey);
 });
-
-function collectGameMapFromForm(gKey){
-  const gp = getGameProfile(gKey);
-  const st = getStore(gKey);
-  const defs = defaultButtonMapForGame(gKey);
-  const prevMap = st.buttons || {};
-  const nextMap = {};
-
-  const isSelected = (gKey === selectedGameKey);
-
-  if(!st.deletedIds.has("drag_headshot_70")){
-    const prev = prevMap.drag_headshot_70 || defs.drag_headshot_70;
-    nextMap.drag_headshot_70 = {
-      id: "drag_headshot_70",
-      label: isSelected && $("hs70Label") ? ($("hs70Label").value.trim() || "DRAG HEADSHOT 70%") : (prev.label || "DRAG HEADSHOT 70%"),
-      folder: isSelected && $("hs70Folder") ? ($("hs70Folder").value.trim() || gp.avatarDir) : (prev.folder || gp.avatarDir),
-      fileName: isSelected && $("hs70FileName") ? ($("hs70FileName").value.trim() || gp.indexerFile) : (prev.fileName || gp.indexerFile),
-      auto_off_seconds: isSelected && $("hs70Timer") ? Math.max(5, Math.min(120, Number($("hs70Timer").value) || 10)) : (prev.auto_off_seconds || 10),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
-      active: typeof prev.active === "boolean" ? prev.active : false,
-      on_zip_base64: st.zips.hs70_on || prev.on_zip_base64 || "",
-      off_zip_base64: st.zips.hs70_off || prev.off_zip_base64 || ""
-    };
-  }
-
-  if(!st.deletedIds.has("drag_headshot_80")){
-    const prev = prevMap.drag_headshot_80 || defs.drag_headshot_80;
-    nextMap.drag_headshot_80 = {
-      id: "drag_headshot_80",
-      label: isSelected && $("hs80Label") ? ($("hs80Label").value.trim() || "DRAG HEADSHOT 80%") : (prev.label || "DRAG HEADSHOT 80%"),
-      folder: isSelected && $("hs80Folder") ? ($("hs80Folder").value.trim() || gp.avatarDir) : (prev.folder || gp.avatarDir),
-      fileName: isSelected && $("hs80FileName") ? ($("hs80FileName").value.trim() || gp.indexerFile) : (prev.fileName || gp.indexerFile),
-      auto_off_seconds: isSelected && $("hs80Timer") ? Math.max(5, Math.min(120, Number($("hs80Timer").value) || 10)) : (prev.auto_off_seconds || 10),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
-      active: typeof prev.active === "boolean" ? prev.active : false,
-      on_zip_base64: st.zips.hs80_on || prev.on_zip_base64 || "",
-      off_zip_base64: st.zips.hs80_off || prev.off_zip_base64 || ""
-    };
-  }
-
-  if(!st.deletedIds.has("white_hologram")){
-    const prev = prevMap.white_hologram || defs.white_hologram;
-    const f1 = isSelected && $("holoFind1") ? $("holoFind1").value.trim() : (prev.hologram_steps?.[0]?.find || "b1fe63da2accef64a82dde86162deb99");
-    const e1 = isSelected && $("holoEdit1") ? $("holoEdit1").value.trim() : (prev.hologram_steps?.[0]?.edit || "216a7113b7f1bc74eb2289d47f2a406d");
-    const f2 = isSelected && $("holoFind2") ? $("holoFind2").value.trim() : (prev.hologram_steps?.[1]?.find || "216a7113b7f1bc74eb2289d47f2a406d");
-    const e2 = isSelected && $("holoEdit2") ? $("holoEdit2").value.trim() : (prev.hologram_steps?.[1]?.edit || "b1fe63da2accef64a82dde86162deb99");
-
-    nextMap.white_hologram = {
-      id: "white_hologram",
-      label: isSelected && $("holoLabel") ? ($("holoLabel").value.trim() || "WHITE HOLOGRAM") : (prev.label || "WHITE HOLOGRAM"),
-      folder: isSelected && $("holoFolder") ? ($("holoFolder").value.trim() || gp.filesDir) : (prev.folder || gp.filesDir),
-      fileName: isSelected && $("holoFileName") ? ($("holoFileName").value.trim() || gp.pdcacheFile) : (prev.fileName || gp.pdcacheFile),
-      auto_off_seconds: isSelected && $("holoTimer") ? Math.max(5, Math.min(120, Number($("holoTimer").value) || 10)) : (prev.auto_off_seconds || 10),
-      target_game: gp.label,
-      target_pkg: gp.pkg,
-      active: typeof prev.active === "boolean" ? prev.active : false,
-      hologram_steps: [
-        {step:1, find:f1, edit:e1, use_find_next:false},
-        {step:2, find:f2, edit:e2, use_find_next:true}
-      ]
-    };
-  }
-
-  const cleanCustoms = (st.customButtons || []).filter(cb => cb && cb.id && !st.deletedIds.has(cb.id));
-  st.customButtons = cleanCustoms;
-
-  cleanCustoms.forEach(cb=>{
-    nextMap[cb.id] = {
-      ...cb,
-      target_game: gp.label,
-      target_pkg: gp.pkg
-    };
-  });
-
-  st.buttons = nextMap;
-  return nextMap;
-}
 
 async function saveButtonConfigsSilent(gKey = selectedGameKey){
   try{
     const gp = getGameProfile(gKey);
     const st = getStore(gKey);
-    const gameMap = collectGameMapFromForm(gKey);
+    if(gKey === selectedGameKey){
+      snapshotFormIntoStore(gKey);
+    }
+
+    const cleanCustoms = (st.customButtons || []).filter(cb => cb && cb.id && !st.deletedIds.has(cb.id));
+    st.customButtons = cleanCustoms;
+
+    const gameMap = {};
+    Object.entries(st.buttons || {}).forEach(([k, v])=>{
+      if(!st.deletedIds.has(k) && v && typeof v === "object"){
+        gameMap[k] = { ...v, target_game: gp.label, target_pkg: gp.pkg };
+      }
+    });
+    cleanCustoms.forEach(cb=>{
+      gameMap[cb.id] = { ...cb, target_game: gp.label, target_pkg: gp.pkg };
+    });
+    st.buttons = gameMap;
 
     const labels = {};
     Object.entries(gameMap).forEach(([k, v])=>{
@@ -1379,18 +1395,17 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       game_label: gp.label,
       package_name: gp.pkg,
       button_labels: labels,
-      custom_buttons: st.customButtons,
+      custom_buttons: cleanCustoms,
       button_configs: gameMap,
       hex_buttons: gameMap,
       updated_at: ts
     };
 
-    // Also mirror currently selected game at top-level for legacy readers without overwriting the other game
     const topMirror = (gKey === selectedGameKey) ? {
       selected_game: gp.label,
       selected_package: gp.pkg,
       button_labels: labels,
-      custom_buttons: st.customButtons,
+      custom_buttons: cleanCustoms,
       button_configs: gameMap,
       hex_buttons: gameMap
     } : {};
@@ -1457,7 +1472,7 @@ function parseGameDataFromConfig(cfg, gKey){
   let rawButtons = {};
   if(gameNode && typeof gameNode === "object"){
     rawButtons = gameNode.button_configs || gameNode.hex_buttons || {};
-  }else if(cfg?.selected_game === gp.label || cfg?.selected_package === gp.pkg){
+  }else if(!st.initializedFromDb && (cfg?.selected_game === gp.label || cfg?.selected_package === gp.pkg)){
     rawButtons = cfg.button_configs || cfg.hex_buttons || {};
   }
 
@@ -1488,14 +1503,12 @@ function parseGameDataFromConfig(cfg, gKey){
     }
   });
 
-  // Load custom buttons for this game
   let rawCustoms = Array.isArray(gameNode?.custom_buttons)
     ? gameNode.custom_buttons
-    : (Array.isArray(cfg?.custom_buttons)
-        ? cfg.custom_buttons.filter(cb => (!cb.target_game && !cb.target_pkg) || cb.target_game === gp.label || cb.target_pkg === gp.pkg)
-        : []);
+    : (!st.initializedFromDb && Array.isArray(cfg?.custom_buttons)
+        ? cfg.custom_buttons.filter(cb => cb && (cb.target_game === gp.label || cb.target_pkg === gp.pkg))
+        : (st.customButtons || []));
 
-  // Also include any custom keys in rawButtons not in built-ins
   const builtInSet = new Set(["drag_headshot_70", "drag_headshot_80", "white_hologram"]);
   const customMap = new Map();
   rawCustoms.forEach(cb=>{
@@ -1531,6 +1544,7 @@ function parseGameDataFromConfig(cfg, gKey){
   });
 
   st.buttons = mergedButtons;
+  st.initializedFromDb = true;
 }
 
 async function loadButtonConfigs(){
@@ -1542,7 +1556,11 @@ async function loadButtonConfigs(){
     parseGameDataFromConfig(cfg, "FF_MAX");
     parseGameDataFromConfig(cfg, "FF_INDIA");
 
-    hydrateFormFromCurrentGame();
+    if(document.activeElement && document.activeElement.closest("#dynamicButtonsContainer")){
+      applyAllBtnStates();
+    } else {
+      hydrateFormFromCurrentGame();
+    }
 
     if($("buttonSyncStatus")){
       $("buttonSyncStatus").textContent=`[${getGameProfile(selectedGameKey).label}] Live Synced at ` + new Date().toLocaleTimeString();
@@ -1571,8 +1589,8 @@ async function toggleBtn(btnId){
   const gKey = selectedGameKey;
   const gp = getGameProfile(gKey);
   const st = getStore(gKey);
-  const defs = defaultButtonMapForGame(gKey);
-  const known = st.buttons[btnId] || defs[btnId];
+  ensureStorePopulated(gKey);
+  const known = st.buttons[btnId] || defaultButtonMapForGame(gKey)[btnId];
   const prevActive = !!(known && known.active===true);
   const next = !prevActive;
   const label = (known&&known.label)||($(BTN_LABEL_INPUT[btnId])||{}).value||btnId;
@@ -1590,24 +1608,16 @@ async function toggleBtn(btnId){
 
   try{
     const nowTs = Date.now();
-    const gamePatch = {
-      [`button_configs/${btnId}/active`]: next,
-      [`hex_buttons/${btnId}/active`]: next,
-      [`button_configs/${btnId}/target_game`]: gp.label,
-      [`button_configs/${btnId}/target_pkg`]: gp.pkg,
-      updated_at: nowTs
-    };
-    const rootPatch = {
-      ...gamePatch,
-      config_updated_at: nowTs,
-      live_sync_ts: nowTs
-    };
-    // Only write top-level button_configs if currently viewing that game
     const payload = {
-      ...(gKey === selectedGameKey ? rootPatch : {}),
       [`games/${gKey}/button_configs/${btnId}/active`]: next,
       [`games/${gKey}/hex_buttons/${btnId}/active`]: next,
+      [`games/${gKey}/button_configs/${btnId}/target_game`]: gp.label,
+      [`games/${gKey}/button_configs/${btnId}/target_pkg`]: gp.pkg,
       [`games/${gKey}/updated_at`]: nowTs,
+      ...(gKey === selectedGameKey ? {
+        [`button_configs/${btnId}/active`]: next,
+        [`hex_buttons/${btnId}/active`]: next
+      } : {}),
       config_updated_at: nowTs,
       live_sync_ts: nowTs
     };
@@ -2128,6 +2138,8 @@ async function syncAllCollections(){
 
 async function startPanel(){
   if(!isAuthenticated()) return showLoginScreen("");
+  ensureStorePopulated("FF_MAX");
+  ensureStorePopulated("FF_INDIA");
   renderCustomButtonsList();
   await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
   clearInterval(refreshTimer);
