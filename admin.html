@@ -123,7 +123,7 @@ button,input,select,label{font:inherit}
 }
 .sub{font-size:11px;line-height:1.45;color:var(--goldSoft);letter-spacing:.5px;margin-top:3px;font-weight:700;overflow-wrap:anywhere}
 
-/* Game Selector Bar (FF MAX / FF INDIA — Always Clear & Visible Label) */
+/* Game Selector Bar (FF MAX / FF INDIA) */
 .game-bar{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px;
 }
@@ -437,7 +437,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         <h2 class="section-title">Menu 1 — Target Selector, File &amp; Live Control</h2>
 
         <div class="game-bar" id="gameSelectBar">
-          <button type="button" class="btn btn-dark game-btn selected" data-game="FF_MAX" id="selectFfMaxBtn">FF MAX</button>
+          <button type="button" class="btn btn-dark game-btn selected" data-game="FF_MAX" id="selectFfMaxBtn">✓ FF MAX</button>
           <button type="button" class="btn btn-dark game-btn" data-game="FF_INDIA" id="selectFfIndiaBtn">FF INDIA</button>
         </div>
 
@@ -447,7 +447,7 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         </div>
 
         <p class="notice" style="margin-top:0;margin-bottom:12px">
-          <b>FF MAX</b> aur <b>FF INDIA</b> ka connection <b>100% alag</b> hai. <b>FF INDIA</b> mein folder path, file name, ID/hex ya naya button badalne par <b>FF MAX</b> mein koi change nahi hoga.
+          <b>FF MAX</b> aur <b>FF INDIA</b> ka connection <b>100% alag</b> hai. <b>WHITE HOLOGRAM</b> ke liye dono games ka file path pehle se fixed hai — sirf <b>Hex Edit Code</b> aur timer update karein.
         </p>
 
         <!-- DYNAMIC CUSTOM BUTTONS GO HERE (AT TOP) -->
@@ -475,8 +475,8 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
                 <div class="zip-info" id="hs70OffZipInfo">No OFF ZIP selected</div>
               </div>
             </div>
-            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
-            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('drag_headshot_70')">DELETE THIS BUTTON</button>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" data-toggle-btn="drag_headshot_70">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" data-delete-builtin="drag_headshot_70">DELETE THIS BUTTON</button>
           </div>
 
           <!-- DRAG HEADSHOT 80% -->
@@ -500,16 +500,17 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
                 <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
               </div>
             </div>
-            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
-            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('drag_headshot_80')">DELETE THIS BUTTON</button>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" data-toggle-btn="drag_headshot_80">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" data-delete-builtin="drag_headshot_80">DELETE THIS BUTTON</button>
           </div>
 
-          <!-- WHITE HOLOGRAM (NO ZIP) -->
+          <!-- WHITE HOLOGRAM (FIXED LOCATION PER GAME, HEX CODE ONLY UPDATE) -->
           <div class="mod-box" id="box_white_hologram">
-            <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
+            <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">FIXED PATH • 2-STEP HEX</span></div>
+            <div class="id-box" id="holoFixedLocationBadge" style="margin-top:0;margin-bottom:10px;">
+              LOCKED FILE: /data/user/0/com.dts.freefiremax/files/split_asset_pack_install_time.apk.pdcache
+            </div>
             <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
-            <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefiremax/files"></div>
-            <div class="field-gap"><label class="field-label">File Name / Pad ID</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="holoTimer" value="10" min="5" max="120"></div>
             <div class="step-box">
               <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
@@ -525,8 +526,8 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
                 <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
               </div>
             </div>
-            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
-            <button type="button" class="btn btn-red btn-full mt-2" onclick="deleteBuiltInButton('white_hologram')">DELETE THIS BUTTON</button>
+            <button type="button" class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" data-toggle-btn="white_hologram">ACTIVATE / DEACTIVATE</button>
+            <button type="button" class="btn btn-red btn-full mt-2" data-delete-builtin="white_hologram">DELETE THIS BUTTON</button>
           </div>
         </div>
 
@@ -542,13 +543,13 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.garena.game.ffi/files/..."></div>
-            <div class="field-gap"><label class="field-label">Target File Name / Pad ID</label><input class="field" type="text" id="newBtnFile" placeholder="assetindexer....~3D or .pdcache"></div>
+            <div class="field-gap"><label class="field-label">Target File Name / Pad ID</label><input class="field" type="text" id="newBtnFile" placeholder="split_asset_pack_install_time.apk.pdcache"></div>
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Auto-Off Timer (Sec)</label><input class="field" type="number" id="newBtnTimer" value="10" min="5" max="120"></div>
             <div class="field-gap">
               <label class="field-label">System Type</label>
-              <select class="field" id="newBtnSystemType" onchange="toggleNewBtnInputs()">
+              <select class="field" id="newBtnSystemType">
                 <option value="ZIP">ZIP Upload System</option>
                 <option value="HEX">Hex Edit System</option>
               </select>
@@ -649,7 +650,10 @@ const GAME_PROFILES = {
     avatarDir: "/data/user/0/com.dts.freefiremax/files/contentcache/Compulsory/android/gameassetbundles/avatar",
     filesDir: "/data/user/0/com.dts.freefiremax/files",
     indexerFile: "assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D",
-    pdcacheFile: "split_asset_pack_install_time.apk.pdcache"
+    pdcacheFile: "split_asset_pack_install_time.apk.pdcache",
+    hologramFolder: "/data/user/0/com.dts.freefiremax/files",
+    hologramFileName: "split_asset_pack_install_time.apk.pdcache",
+    hologramFullPath: "/data/user/0/com.dts.freefiremax/files/split_asset_pack_install_time.apk.pdcache"
   },
   FF_INDIA: {
     key: "FF_INDIA",
@@ -658,7 +662,10 @@ const GAME_PROFILES = {
     avatarDir: "/data/user/0/com.garena.game.ffi/files/contentcache/Compulsory/android/gameassetbundles/avatar",
     filesDir: "/data/user/0/com.garena.game.ffi/files",
     indexerFile: "assetindexer.JmRaFcMzOTGGfaDFykNaobjaaSw~3D",
-    pdcacheFile: "split_asset_pack_install_time.apk.pdcache"
+    pdcacheFile: "split_asset_pack_install_time.apk.pdcache",
+    hologramFolder: "/data/user/0/com.garena.game.ffi/files",
+    hologramFileName: "split_asset_pack_install_time.apk.pdcache",
+    hologramFullPath: "/data/user/0/com.garena.game.ffi/files/split_asset_pack_install_time.apk.pdcache"
   }
 };
 
@@ -685,14 +692,16 @@ const gameStores = {
     customButtons: [],
     deletedIds: new Set(),
     zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" },
-    initializedFromDb: false
+    initializedFromDb: false,
+    dirty: false
   },
   FF_INDIA: {
     buttons: {},
     customButtons: [],
     deletedIds: new Set(),
     zips: { hs70_on: "", hs70_off: "", hs80_on: "", hs80_off: "" },
-    initializedFromDb: false
+    initializedFromDb: false,
+    dirty: false
   }
 };
 
@@ -708,10 +717,23 @@ function joinTargetPath(folder, fileName){
   return `${f}/${n}`;
 }
 
+function resolveLockedFolder(btnId, gp, rawFolder){
+  if(btnId === "white_hologram") return gp.hologramFolder;
+  const val = String(rawFolder || "").trim();
+  return val || gp.filesDir;
+}
+
+function resolveLockedFileName(btnId, gp, rawFileName){
+  if(btnId === "white_hologram") return gp.hologramFileName;
+  const val = String(rawFileName || "").trim();
+  return val || gp.pdcacheFile;
+}
+
 function buildNormalizedButtonRecord(baseObj, gp, extra = {}){
-  const folder = String((extra.folder ?? baseObj.folder ?? "")).trim();
-  const fileName = String((extra.fileName ?? baseObj.fileName ?? "")).trim();
-  const fullPath = joinTargetPath(folder, fileName);
+  const btnId = String(extra.id ?? baseObj.id ?? "").trim();
+  const folder = resolveLockedFolder(btnId, gp, extra.folder ?? baseObj.folder);
+  const fileName = resolveLockedFileName(btnId, gp, extra.fileName ?? baseObj.fileName);
+  const fullPath = btnId === "white_hologram" ? gp.hologramFullPath : joinTargetPath(folder, fileName);
 
   const pairs = Array.isArray(extra.pairs)
     ? extra.pairs
@@ -738,6 +760,7 @@ function buildNormalizedButtonRecord(baseObj, gp, extra = {}){
   return {
     ...baseObj,
     ...extra,
+    id: btnId,
     folder,
     fileName,
     file_path: fullPath,
@@ -807,8 +830,8 @@ function defaultButtonMapForGame(gKey){
     white_hologram: buildNormalizedButtonRecord({
       id: "white_hologram",
       label: "WHITE HOLOGRAM",
-      folder: gp.filesDir,
-      fileName: gp.pdcacheFile,
+      folder: gp.hologramFolder,
+      fileName: gp.hologramFileName,
       auto_off_seconds: 10,
       active: false,
       pairs: [
@@ -876,8 +899,8 @@ function snapshotFormIntoStore(gKey){
     st.buttons.white_hologram = buildNormalizedButtonRecord(prev, gp, {
       id: "white_hologram",
       label: $("holoLabel").value.trim() || "WHITE HOLOGRAM",
-      folder: $("holoFolder").value.trim() || gp.filesDir,
-      fileName: $("holoFileName").value.trim() || gp.pdcacheFile,
+      folder: gp.hologramFolder,
+      fileName: gp.hologramFileName,
       auto_off_seconds: Math.max(5, Math.min(120, Number($("holoTimer").value) || 10)),
       pairs: [
         {search: f1, edit: e1},
@@ -898,7 +921,8 @@ function hydrateFormFromCurrentGame(){
   const defs = defaultButtonMapForGame(selectedGameKey);
   const b70 = st.buttons.drag_headshot_70 || defs.drag_headshot_70;
   const b80 = st.buttons.drag_headshot_80 || defs.drag_headshot_80;
-  const bh  = st.buttons.white_hologram  || defs.white_hologram;
+  const bh  = buildNormalizedButtonRecord(st.buttons.white_hologram || defs.white_hologram, gp, {id:"white_hologram"});
+  st.buttons.white_hologram = bh;
 
   ["drag_headshot_70", "drag_headshot_80", "white_hologram"].forEach(id=>{
     const box = $("box_" + id);
@@ -919,9 +943,10 @@ function hydrateFormFromCurrentGame(){
   if($("hs80OnZipInfo")) $("hs80OnZipInfo").textContent = (st.zips.hs80_on || b80.on_zip_base64) ? `Saved ON ZIP ready (${gp.label})` : "No ON ZIP selected";
   if($("hs80OffZipInfo")) $("hs80OffZipInfo").textContent = (st.zips.hs80_off || b80.off_zip_base64) ? `Saved OFF ZIP ready (${gp.label})` : "No OFF ZIP selected";
 
+  if($("holoFixedLocationBadge")){
+    $("holoFixedLocationBadge").textContent = `LOCKED FILE [${gp.label}]: ${gp.hologramFullPath}`;
+  }
   if($("holoLabel")) $("holoLabel").value = bh.label || "WHITE HOLOGRAM";
-  if($("holoFolder")) $("holoFolder").value = bh.folder || gp.filesDir;
-  if($("holoFileName")) $("holoFileName").value = bh.fileName || gp.pdcacheFile;
   if($("holoTimer")) $("holoTimer").value = bh.auto_off_seconds || 10;
 
   const steps = Array.isArray(bh.hologram_steps) ? bh.hologram_steps : null;
@@ -983,6 +1008,24 @@ function applyGameSelection(gameKey, shouldNotify=true){
 $("selectFfMaxBtn").addEventListener("click", ()=> applyGameSelection("FF_MAX", true));
 $("selectFfIndiaBtn").addEventListener("click", ()=> applyGameSelection("FF_INDIA", true));
 
+document.querySelectorAll("#dynamicButtonsContainer input").forEach(inp=>{
+  inp.addEventListener("input", ()=>{
+    getStore(selectedGameKey).dirty = true;
+  });
+});
+
+$("dynamicButtonsContainer").addEventListener("click", e=>{
+  const tgl = e.target.closest("[data-toggle-btn]");
+  if(tgl){
+    toggleBtn(tgl.dataset.toggleBtn);
+    return;
+  }
+  const del = e.target.closest("[data-delete-builtin]");
+  if(del){
+    deleteBuiltInButton(del.dataset.deleteBuiltin);
+  }
+});
+
 const TOAST_ICONS={success:"✔",error:"✖",pending:"⏳"};
 function showToast(message,type){
   const box=$("toastBox"), msg=String(message||"");
@@ -990,10 +1033,10 @@ function showToast(message,type){
   box.className="toast show "+type;
   box.innerHTML='<span class="ti">'+TOAST_ICONS[type]+'</span><span>'+safeText(msg)+'</span>';
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(hideToast,type==="pending"?5000:2400);
+  toastTimer=setTimeout(closeToast,type==="pending"?5000:2400);
   if(type==="success" && navigator.vibrate){ try{navigator.vibrate([10,40,10]);}catch(_){} }
 }
-function hideToast(){ clearTimeout(toastTimer); $("toastBox").classList.remove("show"); }
+function closeToast(){ clearTimeout(toastTimer); $("toastBox").classList.remove("show"); }
 
 function isAuthenticated(){
   return sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
@@ -1212,6 +1255,7 @@ function toggleNewBtnInputs(){
   const hexInputs = $("newBtnHexInputs");
   if(hexInputs) hexInputs.style.display = (type === "HEX") ? "block" : "none";
 }
+$("newBtnSystemType").addEventListener("change", toggleNewBtnInputs);
 
 function renderCustomButtonsList(){
   const box = $("customButtonsList");
@@ -1250,13 +1294,13 @@ function renderCustomButtonsList(){
           <div class="zip-slot">
             <span class="zip-slot-title zip-on-title">ON ZIP (${safeText(gp.label)})</span>
             <label class="btn btn-green btn-full btn-sm" for="customOnZip_${idx}">UPLOAD ON ZIP</label>
-            <input type="file" id="customOnZip_${idx}" accept=".zip" style="display:none" onchange="handleCustomZipUpload(${idx},'on')">
+            <input type="file" id="customOnZip_${idx}" accept=".zip" style="display:none" data-custom-zip-idx="${idx}" data-custom-zip-type="on">
             <div class="zip-info" id="customOnZipInfo_${idx}">${safeText(item.on_zip_name || (item.on_zip_base64 ? 'Saved ON ZIP ready' : 'No ON ZIP'))}</div>
           </div>
           <div class="zip-slot">
             <span class="zip-slot-title zip-off-title">OFF ZIP (${safeText(gp.label)})</span>
             <label class="btn btn-orange btn-full btn-sm" for="customOffZip_${idx}">UPLOAD OFF ZIP</label>
-            <input type="file" id="customOffZip_${idx}" accept=".zip" style="display:none" onchange="handleCustomZipUpload(${idx},'off')">
+            <input type="file" id="customOffZip_${idx}" accept=".zip" style="display:none" data-custom-zip-idx="${idx}" data-custom-zip-type="off">
             <div class="zip-info" id="customOffZipInfo_${idx}">${safeText(item.off_zip_name || (item.off_zip_base64 ? 'Saved OFF ZIP ready' : 'No OFF ZIP'))}</div>
           </div>
         </div>
@@ -1274,11 +1318,29 @@ function renderCustomButtonsList(){
       <div class="field-gap"><label class="field-label">Full Target Path</label><input class="field" type="text" value="${safeText(item.file_path || joinTargetPath(item.folder, item.fileName))}" readonly></div>
       <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" value="${Number(item.auto_off_seconds || 10)}" readonly></div>
       ${contentHtml}
-      <button type="button" class="btn btn-gold btn-full mt-2" onclick="toggleCustomButton(${idx})">${item.active ? 'DEACTIVATE ('+safeText(gp.label)+')' : 'ACTIVATE ('+safeText(gp.label)+')'}</button>
-      <button type="button" class="btn btn-red btn-full mt-2" onclick="removeCustomButton(${idx})">DELETE THIS BUTTON (${safeText(gp.label)})</button>
+      <button type="button" class="btn btn-gold btn-full mt-2" data-custom-toggle="${idx}">${item.active ? 'DEACTIVATE ('+safeText(gp.label)+')' : 'ACTIVATE ('+safeText(gp.label)+')'}</button>
+      <button type="button" class="btn btn-red btn-full mt-2" data-custom-remove="${idx}">DELETE THIS BUTTON (${safeText(gp.label)})</button>
     </div>`;
   }).join(""));
 }
+
+$("customButtonsList").addEventListener("change", e=>{
+  const inp = e.target.closest("input[data-custom-zip-idx]");
+  if(!inp) return;
+  handleCustomZipUpload(Number(inp.dataset.customZipIdx), inp.dataset.customZipType);
+});
+
+$("customButtonsList").addEventListener("click", e=>{
+  const tgl = e.target.closest("[data-custom-toggle]");
+  if(tgl){
+    toggleCustomButton(Number(tgl.dataset.customToggle));
+    return;
+  }
+  const rem = e.target.closest("[data-custom-remove]");
+  if(rem){
+    removeCustomButton(Number(rem.dataset.customRemove));
+  }
+});
 
 async function handleCustomZipUpload(idx, type){
   const gKey = selectedGameKey;
@@ -1287,7 +1349,7 @@ async function handleCustomZipUpload(idx, type){
   if(idx < 0 || idx >= st.customButtons.length) return;
   const inputId = type === 'on' ? `customOnZip_${idx}` : `customOffZip_${idx}`;
   const input = $(inputId);
-  const file = input.files && input.files[0];
+  const file = input && input.files && input.files[0];
   if(!file) return;
   try{
     const b64 = await fileToBase64(file);
@@ -1355,8 +1417,8 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
   const st = getStore(gKey);
   const rawName = $("newBtnName").value.trim();
   const rawId = $("newBtnId").value.trim();
-  const folder = $("newBtnFolder").value.trim() || gp.filesDir;
-  const fileName = $("newBtnFile").value.trim() || gp.pdcacheFile;
+  const folder = $("newBtnFolder").value.trim() || gp.hologramFolder;
+  const fileName = $("newBtnFile").value.trim() || gp.hologramFileName;
   const timer = Math.max(5, Math.min(120, Number($("newBtnTimer").value) || 10));
   const sysType = $("newBtnSystemType").value;
   const findHex1 = $("newBtnFind1").value.trim();
@@ -1448,6 +1510,9 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       game_key: gp.key,
       game_label: gp.label,
       package_name: gp.pkg,
+      hologram_path: gp.hologramFullPath,
+      hologram_folder: gp.hologramFolder,
+      hologram_file: gp.hologramFileName,
       button_labels: labels,
       custom_buttons: cleanCustoms,
       button_configs: gameMap,
@@ -1475,6 +1540,7 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
     };
 
     await db("app_config", "PATCH", mergedPayload);
+    st.dirty = false;
     currentConfig = {
       ...currentConfig,
       ...mergedPayload,
@@ -1595,10 +1661,15 @@ async function loadButtonConfigs(){
     const cfg=await db("app_config"); if(!cfg) return;
     currentConfig = cfg;
 
+    const prevMaxDirty = gameStores.FF_MAX.dirty;
+    const prevIndiaDirty = gameStores.FF_INDIA.dirty;
+
     parseGameDataFromConfig(cfg, "FF_MAX");
     parseGameDataFromConfig(cfg, "FF_INDIA");
 
-    if(document.activeElement && document.activeElement.closest("#dynamicButtonsContainer")){
+    const curStore = getStore(selectedGameKey);
+    const isEditingInside = Boolean(document.activeElement && document.activeElement.closest("#dynamicButtonsContainer"));
+    if(isEditingInside || curStore.dirty || (selectedGameKey === "FF_MAX" && prevMaxDirty) || (selectedGameKey === "FF_INDIA" && prevIndiaDirty)){
       applyAllBtnStates();
     } else {
       hydrateFormFromCurrentGame();
@@ -1663,6 +1734,7 @@ async function toggleBtn(btnId){
       live_sync_ts: nowTs
     };
     await mutate(()=>db("app_config","PATCH",payload));
+    st.dirty = false;
   }catch(err){
     console.error(err);
     st.buttons[btnId] = { ...known, active: prevActive };
@@ -1710,7 +1782,7 @@ $("copyGeneratedBtn").addEventListener("click",() =>{ recordClick("Copy Generate
 $("unbindAllIdsBtn").addEventListener("click",async()=>{
   const names=Object.keys(keyCache);
   if(!names.length){ showToast("NO KEYS TO RESET","error"); return; }
-  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")){ hideToast(); return; }
+  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")){ closeToast(); return; }
   recordClick("Reset All Device IDs");
   const backup={...keyCache};
   const patches={};
@@ -1723,7 +1795,7 @@ $("unbindAllIdsBtn").addEventListener("click",async()=>{
 
 $("deleteAllKeysBtn").addEventListener("click",async()=>{
   if(!Object.keys(keyCache).length){ showToast("NO KEYS TO DELETE","error"); return; }
-  if(!confirm("Permanently DELETE ALL keys from Firebase?")){ hideToast(); return; }
+  if(!confirm("Permanently DELETE ALL keys from Firebase?")){ closeToast(); return; }
   recordClick("Delete All Keys");
   const backup=keyCache, allKeys=Object.keys(keyCache);
   keyCache={}; renderKeys();
@@ -1937,7 +2009,7 @@ async function keyAction(action,key){
       if(isKeyExpired(cur, Date.now())){deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED","error");return;}
     }
     if(action==="remove"){
-      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`)){hideToast();return;}
+      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`)){closeToast();return;}
       const backupReqs={...requestsCache}, backupKey=cur;
       showToast("SUCCESS: KEY REMOVED EVERYWHERE");
       try{ await mutate(()=>purgeKeyEverywhere(key)); }
@@ -1946,7 +2018,7 @@ async function keyAction(action,key){
     }
     let patch, okMsg;
     if(action==="unbind"){
-      if(!confirm(`Reset device binding and assign new ID for ${key}?`)){hideToast();return;}
+      if(!confirm(`Reset device binding and assign new ID for ${key}?`)){closeToast();return;}
       const newId=generateBindingId();
       patch={bound_device:"",bound_id:newId,device_bound_at:0}; okMsg=`SUCCESS: DEVICE RESET • ${newId}`;
     }else if(action==="activate"){
@@ -2097,7 +2169,7 @@ $("paymentRequestsList").addEventListener("click",async e=>{
       const confirmMsg=linkedKey
         ? `Reject & permanently delete request + revoke key (${linkedKey}) from both places?`
         : "Delete this payment request?";
-      if(!confirm(confirmMsg)){ hideToast(); return; }
+      if(!confirm(confirmMsg)){ closeToast(); return; }
       recordClick(linkedKey ? "Reject & Remove Key" : "Delete Request");
       const backupReqs={...requestsCache}, backupKeys={...keyCache};
       showToast(linkedKey ? "SUCCESS: REMOVED FROM REQUESTS & KEYS" : "SUCCESS: REQUEST DELETED");
