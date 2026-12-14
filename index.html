@@ -404,11 +404,11 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
         <div>
           <div class="title">RAJ MODS ROYAL INDIAN ADMIN</div>
-          <div class="sub" id="activeGameBanner">TARGET: FF MAX (com.dts.freefiremax) • SEPARATE LIVE SYNC</div>
+          <div class="sub" id="activeGameBanner">TARGET: FF MAX (com.dts.freefiremax) • REAL-TIME LIVE SYNC</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="badge badge-on">LIVE SYNC</span>
+        <span class="badge badge-on" id="headerAutoUpdateBadge">AUTO UPDATE: SYNC</span>
         <button type="button" class="btn btn-red btn-sm" id="lockBtn">LOCK</button>
       </div>
     </section>
@@ -428,13 +428,13 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
       </button>
       <button type="button" class="menu-tab" data-menu="menu3">
         MENU 3
-        <span class="tab-sub">APK UPDATE</span>
+        <span class="tab-sub">AUTO UPDATE</span>
       </button>
     </nav>
 
     <div class="menu-panel active" id="menu1">
       <section class="card">
-        <h2 class="section-title">Menu 1 — Target Selector, File &amp; Live Control</h2>
+        <h2 class="section-title">Menu 1 — Target Selector, File &amp; Real-Time Control</h2>
 
         <div class="game-bar" id="gameSelectBar">
           <button type="button" class="btn btn-dark game-btn selected" data-game="FF_MAX" id="selectFfMaxBtn">✓ FF MAX</button>
@@ -443,12 +443,34 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 
         <div class="game-pill">
           <span class="game-pill-text" id="selectedGameSummary">Game: FF MAX • Package: com.dts.freefiremax</span>
-          <span class="game-pill-click" id="lastClickedTracker">FF MAX • Independent Connection</span>
+          <span class="game-pill-click" id="lastClickedTracker">FF MAX • Real-Time Live Sync</span>
         </div>
 
         <p class="notice" style="margin-top:0;margin-bottom:12px">
-          <b>FF MAX</b> aur <b>FF INDIA</b> ka connection <b>100% alag</b> hai. <b>WHITE HOLOGRAM</b> ke liye dono games ka file path pehle se fixed hai — sirf <b>Hex Edit Code</b> aur timer update karein.
+          <b>FF MAX</b> aur <b>FF INDIA</b> ka connection <b>100% alag</b> hai. Kisi bhi button ko <b>Add / Edit / Activate / Delete</b> karne par turant real-time sync hota hai.
         </p>
+
+        <!-- LIVE LOGO & QR SYNC -->
+        <div class="mod-box" id="mediaSyncBox">
+          <div class="mod-head">
+            <span class="mod-name">LIVE LOGO &amp; PAYMENT QR SYNC</span>
+            <span class="mod-tag">APP PHOTO SYNC</span>
+          </div>
+          <div class="grid two-col" style="margin-bottom:0">
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-on-title">APP LOGO PHOTO</span>
+              <label class="btn btn-cyan btn-full btn-sm" for="adminLogoFile">UPLOAD LOGO</label>
+              <input type="file" id="adminLogoFile" accept="image/*" style="display:none">
+              <div class="zip-info" id="adminLogoInfo">Default / Saved Logo</div>
+            </div>
+            <div class="zip-slot">
+              <span class="zip-slot-title zip-off-title">PAYMENT QR PHOTO</span>
+              <label class="btn btn-amber btn-full btn-sm" for="adminQrFile">UPLOAD QR</label>
+              <input type="file" id="adminQrFile" accept="image/*" style="display:none">
+              <div class="zip-info" id="adminQrInfo">Default / Saved QR</div>
+            </div>
+          </div>
+        </div>
 
         <!-- DYNAMIC CUSTOM BUTTONS GO HERE (AT TOP) -->
         <div id="customButtonsList" style="margin-bottom:14px;"></div>
@@ -535,14 +557,14 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
         <div class="mod-box" id="customButtonBuilderBox" style="margin-top:20px;">
           <div class="mod-head">
             <span class="mod-name">+ ADD NEW CUSTOM BUTTON</span>
-            <span class="mod-tag">PER-GAME ONLY</span>
+            <span class="mod-tag">LIVE REAL-TIME</span>
           </div>
           <div class="grid two-col">
             <div class="field-gap"><label class="field-label">Button ID (Optional)</label><input class="field" type="text" id="newBtnId" placeholder="e.g. magic_bullet_500"></div>
             <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="newBtnName" placeholder="e.g. MAGIC BULLET 500"></div>
           </div>
           <div class="grid two-col">
-            <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.garena.game.ffi/files/..."></div>
+            <div class="field-gap"><label class="field-label">Target Folder Path</label><input class="field" type="text" id="newBtnFolder" placeholder="/data/user/0/com.dts.freefiremax/files"></div>
             <div class="field-gap"><label class="field-label">Target File Name / Pad ID</label><input class="field" type="text" id="newBtnFile" placeholder="split_asset_pack_install_time.apk.pdcache"></div>
           </div>
           <div class="grid two-col">
@@ -550,17 +572,17 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
             <div class="field-gap">
               <label class="field-label">System Type</label>
               <select class="field" id="newBtnSystemType">
-                <option value="ZIP">ZIP Upload System</option>
                 <option value="HEX">Hex Edit System</option>
+                <option value="ZIP">ZIP Upload System</option>
               </select>
             </div>
           </div>
-          <div id="newBtnHexInputs" style="display:none;">
+          <div id="newBtnHexInputs">
             <div class="step-box">
               <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
               <div class="grid two-col">
-                <input class="field" type="text" id="newBtnFind1" placeholder="Find Hex">
-                <input class="field" type="text" id="newBtnEdit1" placeholder="Edit Hex">
+                <input class="field" type="text" id="newBtnFind1" placeholder="Find Hex (e.g. b1fe63da...)">
+                <input class="field" type="text" id="newBtnEdit1" placeholder="Edit Hex (e.g. 216a7113...)">
               </div>
             </div>
             <div class="step-box">
@@ -571,11 +593,11 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
               </div>
             </div>
           </div>
-          <button type="button" class="btn btn-cyan btn-full" id="addCustomButtonBtn">+ ADD BUTTON TO CURRENT GAME</button>
+          <button type="button" class="btn btn-cyan btn-full" id="addCustomButtonBtn">+ ADD &amp; PUSH BUTTON LIVE</button>
         </div>
 
         <button type="button" class="btn btn-pink btn-full" id="saveButtonConfigsBtn" style="margin-top:14px;">PUSH LIVE UPDATE FOR SELECTED GAME</button>
-        <div class="statusline"><span id="buttonSyncStatus">Ready for separate game sync</span><span>REALTIME DB</span></div>
+        <div class="statusline"><span id="buttonSyncStatus">Ready for real-time game sync</span><span>REALTIME DB</span></div>
       </section>
     </div>
 
@@ -621,14 +643,29 @@ button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
 
     <div class="menu-panel" id="menu3">
       <section class="card">
-        <h2 class="section-title">Menu 3 — APK Force Update</h2>
-        <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
-        <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
-        <div class="grid two-col" style="margin-bottom:0">
-          <button type="button" class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
-          <button type="button" class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
+        <h2 class="section-title">Menu 3 — Auto System Update &amp; APK Control</h2>
+        <div class="id-box" id="autoUpdateLiveCard" style="margin-top:0;margin-bottom:12px;">
+          <div class="detail-row">
+            <span><b>AUTO SYSTEM SYNC:</b> <span id="autoUpdateModeLabel">CONNECTED (app_update + app_config)</span></span>
+            <span class="badge badge-off" id="autoUpdateBadge">CHECKING</span>
+          </div>
+          <div class="detail-row">
+            <span><b>LAST PUSHED:</b> <span id="autoUpdateLastTime">Not recorded</span></span>
+          </div>
         </div>
-        <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
+        <div class="field-gap">
+          <label class="field-label" for="updateUrlInput">New APK Download Link</label>
+          <input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)">
+        </div>
+        <div class="field-gap">
+          <label class="field-label" for="updateMsgInput">Update Message</label>
+          <input class="field" type="text" id="updateMsgInput" placeholder="Update message">
+        </div>
+        <div class="grid two-col" style="margin-bottom:0">
+          <button type="button" class="btn btn-green" id="enableUpdateBtn">ENABLE AUTO UPDATE</button>
+          <button type="button" class="btn btn-red" id="disableUpdateBtn">DISABLE AUTO UPDATE</button>
+        </div>
+        <div class="statusline"><span id="updateState">Update setting loading...</span><span id="autoUpdateSyncMeta">AUTO SYSTEM SYNC</span></div>
       </section>
     </div>
   </div>
@@ -680,7 +717,6 @@ let selectedLabel = "12H";
 let refreshTimer = null;
 let clockTimer = null;
 let toastTimer = null;
-let isSyncing = false;
 let keyCache = {};
 let requestsCache = {};
 let revokedSet = new Set();
@@ -788,7 +824,7 @@ const BTN_LABEL_INPUT = {drag_headshot_70:"hs70Label",drag_headshot_80:"hs80Labe
 async function mutate(fn){
   epoch++; inFlight++;
   try{ return await fn(); }
-  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,250); }
+  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,200); }
 }
 function setHTML(el,html){ if(el && el._sig!==html){ el.innerHTML=html; el._sig=html; } }
 
@@ -986,7 +1022,7 @@ function applyGameSelection(gameKey, shouldNotify=true){
   });
 
   if($("activeGameBanner")){
-    $("activeGameBanner").textContent = `TARGET: ${gp.label} (${gp.pkg}) • SEPARATE LIVE SYNC`;
+    $("activeGameBanner").textContent = `TARGET: ${gp.label} (${gp.pkg}) • REAL-TIME LIVE SYNC`;
   }
   if($("selectedGameSummary")){
     $("selectedGameSummary").textContent = `Game: ${gp.label} • Package: ${gp.pkg}`;
@@ -1000,7 +1036,8 @@ function applyGameSelection(gameKey, shouldNotify=true){
     db("app_config", "PATCH", {
       selected_game: gp.label,
       selected_package: gp.pkg,
-      config_updated_at: Date.now()
+      config_updated_at: Date.now(),
+      live_sync_ts: Date.now()
     }).catch(()=>{});
   }
 }
@@ -1169,7 +1206,7 @@ function bindZipUploader(inputId, infoId, zipKey, tagLabel){
       $(infoId).textContent=`${tagLabel} [${gp.label}]: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
       recordClick(`${tagLabel} (${file.name})`);
       showToast(`SUCCESS: ${tagLabel} LOADED FOR ${gp.label} — PUSHING...`);
-      await saveButtonConfigsSilent(gKey);
+      await mutate(()=> saveButtonConfigsSilent(gKey));
     }catch(err){
       console.error(err);
       showToast("ZIP FILE READ FAILED","error");
@@ -1180,6 +1217,35 @@ bindZipUploader("hs70OnZipFile","hs70OnZipInfo","hs70_on","HS70 ON ZIP");
 bindZipUploader("hs70OffZipFile","hs70OffZipInfo","hs70_off","HS70 OFF ZIP");
 bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","HS80 ON ZIP");
 bindZipUploader("hs80OffZipFile","hs80OffZipInfo","hs80_off","HS80 OFF ZIP");
+
+async function bindMediaUploader(inputId, infoId, payloadKey, labelText){
+  const inp = $(inputId);
+  if(!inp) return;
+  inp.addEventListener("change", async e=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    try{
+      const b64 = await fileToBase64(file);
+      const ts = Date.now();
+      await mutate(()=> db("app_config", "PATCH", {
+        [payloadKey]: b64,
+        config_updated_at: ts,
+        live_sync_ts: ts
+      }));
+      if($(infoId)) $(infoId).textContent = `${labelText}: ${file.name}`;
+      if(payloadKey === "logo_base64" && $("adminLogo")){
+        $("adminLogo").src = "data:image/png;base64," + b64;
+        $("adminLogo").style.display = "";
+      }
+      showToast(`SUCCESS: ${labelText} PUSHED LIVE`);
+    }catch(err){
+      console.error(err);
+      showToast(`${labelText} UPLOAD FAILED`, "error");
+    }
+  });
+}
+bindMediaUploader("adminLogoFile", "adminLogoInfo", "logo_base64", "APP LOGO");
+bindMediaUploader("adminQrFile", "adminQrInfo", "payment_qr_base64", "PAYMENT QR");
 
 async function db(path,method="GET",body){
   if(!isAuthenticated() && method !== "GET"){
@@ -1269,7 +1335,7 @@ function renderCustomButtonsList(){
   }
 
   setHTML(box, list.map((item, idx)=>{
-    const isHex = item.system_type === "HEX";
+    const isHex = item.system_type !== "ZIP";
     let contentHtml = '';
     if(isHex){
       contentHtml = `
@@ -1362,7 +1428,7 @@ async function handleCustomZipUpload(idx, type){
     }
     renderCustomButtonsList();
     showToast(`SUCCESS: ${type.toUpperCase()} ZIP LOADED FOR ${gp.label}`);
-    await saveButtonConfigsSilent(gKey);
+    await mutate(()=> saveButtonConfigsSilent(gKey));
   }catch(err){ console.error(err); showToast("ZIP UPLOAD FAILED","error"); }
 }
 
@@ -1379,7 +1445,7 @@ async function toggleCustomButton(idx){
   }
   renderCustomButtonsList();
   showToast(`SUCCESS: [${gp.label}] ${item.label} -> ${item.active ? 'ACTIVATED' : 'DEACTIVATED'}`);
-  await saveButtonConfigsSilent(gKey);
+  await mutate(()=> saveButtonConfigsSilent(gKey));
 }
 
 async function removeCustomButton(idx){
@@ -1436,8 +1502,8 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
 
   const pairs = [];
   if(sysType === "HEX"){
-    pairs.push({search: findHex1, edit: editHex1});
-    pairs.push({search: findHex2, edit: editHex2});
+    if(findHex1 && editHex1) pairs.push({search: findHex1, edit: editHex1});
+    if(findHex2 && editHex2) pairs.push({search: findHex2, edit: editHex2});
   }
 
   const entry = buildNormalizedButtonRecord({
@@ -1472,8 +1538,8 @@ $("addCustomButtonBtn").addEventListener("click", async ()=>{
 
   renderCustomButtonsList();
   recordClick("Added Button: " + rawName);
-  showToast(`SUCCESS: ${rawName} ADDED TO ${gp.label} ONLY`);
-  await saveButtonConfigsSilent(gKey);
+  showToast(`SUCCESS: ${rawName} PUSHED LIVE TO ${gp.label}`);
+  await mutate(()=> saveButtonConfigsSilent(gKey));
 });
 
 async function saveButtonConfigsSilent(gKey = selectedGameKey){
@@ -1505,6 +1571,7 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       labels[k] = v.label || k;
     });
 
+    const deletedArr = Array.from(st.deletedIds || []);
     const ts = Date.now();
     const gameNodePayload = {
       game_key: gp.key,
@@ -1515,6 +1582,7 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       hologram_file: gp.hologramFileName,
       button_labels: labels,
       custom_buttons: cleanCustoms,
+      deleted_buttons: deletedArr,
       button_configs: gameMap,
       hex_buttons: gameMap,
       updated_at: ts
@@ -1525,6 +1593,7 @@ async function saveButtonConfigsSilent(gKey = selectedGameKey){
       selected_package: gp.pkg,
       button_labels: labels,
       custom_buttons: cleanCustoms,
+      deleted_buttons: deletedArr,
       button_configs: gameMap,
       hex_buttons: gameMap
     } : {};
@@ -1573,7 +1642,7 @@ async function saveButtonConfigs(){
   const gp = getGameProfile(gKey);
   btn.disabled=true; btn.textContent=`PUSHING ${gp.label}...`;
   recordClick(`Push ${gp.label} Update`);
-  const success = await saveButtonConfigsSilent(gKey);
+  const success = await mutate(()=> saveButtonConfigsSilent(gKey));
   if(success){
     showToast(`SUCCESS: ${gp.label} CONFIG PUSHED LIVE`);
   } else {
@@ -1620,7 +1689,7 @@ function parseGameDataFromConfig(cfg, gKey){
   let rawCustoms = Array.isArray(gameNode?.custom_buttons)
     ? gameNode.custom_buttons
     : (!st.initializedFromDb && Array.isArray(cfg?.custom_buttons)
-        ? cfg.custom_buttons.filter(cb => cb && (cb.target_game === gp.label || cb.target_pkg === gp.pkg))
+        ? cfg.custom_buttons.filter(cb => cb && (!cb.target_pkg || cb.target_pkg === gp.pkg))
         : (st.customButtons || []));
 
   const builtInSet = new Set(["drag_headshot_70", "drag_headshot_80", "white_hologram"]);
@@ -1808,21 +1877,82 @@ $("deleteAllKeysBtn").addEventListener("click",async()=>{
   }catch(e){ console.error(e); keyCache=backup; renderKeys(); showToast("DELETE ALL FAILED","error"); }
 });
 
+function renderAutoUpdateStatusUI(enabled, updatedAt=0){
+  const badge = $("autoUpdateBadge");
+  const hdrBadge = $("headerAutoUpdateBadge");
+  const lastEl = $("autoUpdateLastTime");
+  const metaEl = $("autoUpdateSyncMeta");
+  const stateEl = $("updateState");
+
+  if(badge){
+    badge.textContent = enabled ? "AUTO UPDATE: ON" : "AUTO UPDATE: OFF";
+    badge.className = "badge " + (enabled ? "badge-on" : "badge-off");
+  }
+  if(hdrBadge){
+    hdrBadge.textContent = enabled ? "AUTO UPDATE: ON" : "AUTO UPDATE: OFF";
+    hdrBadge.className = "badge " + (enabled ? "badge-on" : "badge-pending");
+  }
+  if(lastEl){
+    lastEl.textContent = updatedAt ? dateText(updatedAt) : "Not recorded";
+  }
+  if(metaEl){
+    metaEl.textContent = enabled ? "AUTO PUSH ACTIVE" : "AUTO PUSH PAUSED";
+  }
+  if(stateEl){
+    stateEl.textContent = enabled ? "AUTO UPDATE ENABLED (LIVE)" : "AUTO UPDATE DISABLED";
+  }
+}
+
 async function saveForceUpdate(enabled){
   const url=$("updateUrlInput").value.trim();
   const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
   if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN","error");return;}
-  recordClick(enabled ? "Enable APK Update" : "Disable APK Update");
+  recordClick(enabled ? "Enable Auto Update" : "Disable Auto Update");
   const now=Date.now();
   const prevState=$("updateState").textContent;
-  const okText=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
-  $("updateState").textContent=okText; showToast(okText);
+  const okText=enabled?"SUCCESS: AUTO UPDATE ENABLED":"SUCCESS: AUTO UPDATE DISABLED";
+  renderAutoUpdateStatusUI(enabled, now);
+  $("updateState").textContent=okText;
+  showToast(okText);
+
+  const updatePayload = {
+    force_update: enabled,
+    auto_update: enabled,
+    update_available: enabled,
+    update_mode: enabled ? "FORCE" : "OFF",
+    apk_url: url,
+    download_url: url,
+    apk_link: url,
+    message,
+    updated_at: now
+  };
+
+  const configPayload = {
+    update_active: enabled,
+    update_removed: !enabled,
+    force_update: enabled,
+    auto_update: enabled,
+    update_available: enabled,
+    update_mode: enabled ? "FORCE" : "OFF",
+    apk_url: url,
+    download_url: url,
+    apk_link: url,
+    update_message: message,
+    updated_at: now,
+    live_sync_ts: now
+  };
+
   try{
     await mutate(()=>Promise.all([
-      db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now}),
-      db("app_config","PATCH",{update_active:enabled,update_removed:!enabled,force_update:enabled,apk_url:url,update_message:message,updated_at:now,live_sync_ts:now})
+      db("app_update","PUT",updatePayload),
+      db("app_config","PATCH",configPayload)
     ]));
-  }catch(error){console.error(error);$("updateState").textContent=prevState;showToast("UPDATE SAVE FAILED","error");}
+    currentConfig = { ...currentConfig, ...configPayload };
+  }catch(error){
+    console.error(error);
+    $("updateState").textContent=prevState;
+    showToast("UPDATE SAVE FAILED","error");
+  }
 }
 $("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
 $("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
@@ -1830,13 +1960,25 @@ $("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
 async function loadUpdateConfig(){
   try{
     const [data,cfg]=await Promise.all([db("app_update"),db("app_config")]);
-    const enabled=Boolean((data && data.force_update) || (cfg && cfg.update_active && !cfg.update_removed));
-    const url=(data && data.apk_url) || (cfg && cfg.apk_url) || "";
+    if(cfg && typeof cfg === "object") currentConfig = { ...currentConfig, ...cfg };
+    const enabled=Boolean(
+      (data && (data.force_update || data.auto_update)) ||
+      (cfg && (cfg.update_active || cfg.force_update || cfg.auto_update) && !cfg.update_removed)
+    );
+    const url=(data && (data.apk_url || data.download_url || data.apk_link)) || (cfg && (cfg.apk_url || cfg.download_url || cfg.apk_link)) || "";
     const msg=(data && data.message) || (cfg && cfg.update_message) || "";
-    $("updateUrlInput").value=url;
-    $("updateMsgInput").value=msg;
-    $("updateState").textContent=enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
-  }catch(error){$("updateState").textContent="UPDATE CONFIG LOAD FAILED";console.error(error);}
+    const updatedAt=Number((data && data.updated_at) || (cfg && cfg.updated_at) || 0);
+
+    const isEditingUpdate = document.activeElement === $("updateUrlInput") || document.activeElement === $("updateMsgInput");
+    if(!isEditingUpdate){
+      $("updateUrlInput").value=url;
+      $("updateMsgInput").value=msg;
+    }
+    renderAutoUpdateStatusUI(enabled, updatedAt);
+  }catch(error){
+    $("updateState").textContent="UPDATE CONFIG LOAD FAILED";
+    console.error(error);
+  }
 }
 
 function duration(ms){
@@ -2185,8 +2327,7 @@ $("paymentRequestsList").addEventListener("click",async e=>{
 
 async function syncAllCollections(){
   if(!isAuthenticated()) return;
-  if(isSyncing || inFlight>0){ syncAgain=true; return; }
-  isSyncing = true;
+  if(inFlight>0){ syncAgain=true; return; }
   const startEpoch = epoch;
   try{
     const [revData, rawKeys, rawReqs] = await Promise.all([
@@ -2244,7 +2385,6 @@ async function syncAllCollections(){
     $("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
     $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
   }finally{
-    isSyncing = false;
     if(syncAgain && inFlight===0){ syncAgain=false; setTimeout(syncAllCollections,60); }
   }
 }
@@ -2258,11 +2398,12 @@ async function startPanel(){
   clearInterval(refreshTimer);
   clearInterval(clockTimer);
   refreshTimer=setInterval(()=>{
-    if(inFlight === 0 && !isSyncing){
+    if(inFlight === 0){
+      loadUpdateConfig();
       loadButtonConfigs();
       syncAllCollections();
     }
-  }, 2500);
+  }, 2000);
   clockTimer=setInterval(()=>{
     renderKeys();
     renderPaymentRequests();
