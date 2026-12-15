@@ -1,1588 +1,1352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14040b">
-<title>RAJ MODS — PRO 3D RUBY ADMIN</title>
-<style>
-:root{
-  --bg:#09040b;--panel:#240814;--panel2:#09152b;--line:#fb7185;
-  --rose:#fb7185;--crimson:#e11d48;--ruby:#9f1239;--blue:#2563eb;--cyan:#38bdf8;
-  --ice:#ffe4e6;--green:#10b981;--text:#fff1f2;--muted:#fda4af;--red:#ff525d;--amber:#fbbf24;
-}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}
-body{
-  margin:0;min-height:100vh;padding:16px 12px 38px;color:var(--text);
-  font-family:"Segoe UI",Roboto,Arial,sans-serif;
-  background:radial-gradient(ellipse at 12% 0%,rgba(225,29,72,.28),transparent 42%),
-             radial-gradient(ellipse at 90% 14%,rgba(37,99,235,.22),transparent 44%),
-             radial-gradient(ellipse at 50% 100%,rgba(159,18,57,.22),transparent 48%),var(--bg);
-}
-button,input,label{font:inherit}
-.container{width:100%;max-width:740px;margin:0 auto}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAJ MODS VIP • Admin Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso-void: #140801;
+      --espresso-deep: #241003;
+      --espresso-mid: #3d1b04;
+      --haldi-dark: #713f12;
+      --haldi-mid: #a16207;
+      --gold-rich: #ca8a04;
+      --gold-bright: #facc15;
+      --gold-glow: #fef08a;
+      --cream-light: #fef9c3;
+    }
 
-/* ==================== RAJ MODS VIP LOGIN GATE ==================== */
-.vip-gate-wrap{
-  min-height:calc(100vh - 54px);
-  display:flex;align-items:center;justify-content:center;
-  padding:12px 4px;
-  background:radial-gradient(circle at 18% 12%,rgba(236,72,153,.14),transparent 42%),
-             radial-gradient(circle at 82% 24%,rgba(59,130,246,.12),transparent 45%),
-             linear-gradient(180deg,#120516 0%,#0b0311 55%,#07020c 100%);
-  border-radius:26px;
-}
-.vip-card{
-  width:100%;max-width:440px;
-  background:linear-gradient(180deg,#26092d 0%,#1a0622 65%,#14041b 100%);
-  border:2px solid rgba(244,114,182,.72);
-  border-radius:26px;
-  padding:26px 22px 24px;
-  box-shadow:0 0 28px rgba(236,72,153,.28),0 20px 45px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.08);
-}
-.vip-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 14px;border-radius:999px;
-  background:rgba(126,34,106,.45);
-  border:1.2px solid rgba(244,114,182,.45);
-  color:#f5d0fe;
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
-}
-.vip-title{
-  margin:18px 0 6px;
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:clamp(26px,7vw,34px);font-weight:900;font-style:italic;
-  letter-spacing:1px;color:#ffffff;text-transform:uppercase;line-height:1.08;
-}
-.vip-sub{
-  margin:0 0 24px;
-  font-size:11.5px;font-weight:800;letter-spacing:.75px;
-  color:#d8b4fe;text-transform:uppercase;line-height:1.45;
-}
-.vip-label{
-  display:block;
-  font-size:11px;font-weight:900;letter-spacing:1px;
-  color:#e9d5ff;margin-bottom:9px;text-transform:uppercase;
-}
-.vip-input{
-  width:100%;
-  background:rgba(15,4,22,.85);
-  border:1.5px solid rgba(216,180,254,.24);
-  border-radius:14px;
-  padding:14px 16px;
-  color:#ffffff;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:14px;font-weight:700;outline:none;
-  transition:border-color .15s ease,box-shadow .15s ease;
-}
-.vip-input::placeholder{color:rgba(216,180,254,.55);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
-.vip-input:focus{
-  border-color:#f472b6;
-  box-shadow:0 0 0 3px rgba(244,114,182,.22);
-}
-.vip-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 98px;
-  gap:12px;
-  margin-top:16px;
-}
-.vip-unlock-btn{
-  min-height:48px;border:none;border-radius:14px;cursor:pointer;
-  background:linear-gradient(90deg,#f43f8e 0%,#c04fd8 55%,#7c6cf0 100%);
-  color:#ffffff;
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
-  box-shadow:0 6px 20px rgba(225,29,72,.38);
-  transition:transform .12s ease,filter .12s ease;
-}
-.vip-unlock-btn:active{transform:translateY(2px);filter:brightness(.94)}
-.vip-show-btn{
-  min-height:48px;border-radius:14px;cursor:pointer;
-  background:rgba(36,9,45,.9);
-  border:1.5px solid rgba(216,180,254,.28);
-  color:#ffffff;
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
-  transition:transform .12s ease,border-color .15s ease;
-}
-.vip-show-btn:active{transform:translateY(2px)}
-.vip-error{
-  min-height:18px;margin-top:12px;
-  color:#ff758f;font-size:12px;font-weight:800;letter-spacing:.3px;
-}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.card{
-  background:linear-gradient(150deg,rgba(84,11,34,.92),rgba(7,21,46,.96));
-  border:1.5px solid rgba(251,113,133,.55);border-radius:22px;padding:18px;
-  margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.55),inset 0 1px rgba(255,228,230,.16);
-}
-.header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:rgba(251,113,133,.68)}
-.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
-.logo{
-  width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
-  border:2px solid var(--rose);background:#1b0711;box-shadow:0 0 18px rgba(251,113,133,.42)
-}
-.title{
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:clamp(19px,4.6vw,24px);font-weight:900;font-style:italic;letter-spacing:1.1px;
-  color:#ffe4e6;overflow-wrap:anywhere
-}
-.sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.7px;margin-top:4px;font-weight:700}
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(202, 138, 4, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 95%, rgba(161, 98, 7, 0.22), transparent 50%),
+        linear-gradient(160deg, #321603 0%, #1b0c02 52%, #110701 100%);
+      color: var(--cream-light);
+      overflow-x: hidden;
+    }
 
-.menu-tabs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
-  margin:0 0 16px;
-}
-.menu-tab{
-  min-height:52px;padding:9px 6px;border-radius:15px;cursor:pointer;
-  border:1.5px solid rgba(251,113,133,.38);background:linear-gradient(180deg,#2b0814,#08152b);
-  color:#ffe4e6;font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  box-shadow:0 4px 0 rgba(0,0,0,.48);transition:transform .12s ease,border-color .15s ease;
-}
-.menu-tab span.tab-sub{font-family:system-ui,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#fda4af}
-.menu-tab.active{
-  background:linear-gradient(135deg,#e11d48,#be123c,#1d4ed8);
-  color:#ffffff;border-color:#fda4af;
-  box-shadow:0 6px 18px rgba(225,29,72,.45);
-}
-.menu-tab.active span.tab-sub{color:#fff1f2}
-.menu-panel{display:none}
-.menu-panel.active{display:block}
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-.section-title{
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:16px;font-weight:900;letter-spacing:.9px;color:#ffe4e6;margin:0 0 12px;text-transform:uppercase
-}
-.grid{display:grid;gap:10px}
-.days{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
-.two-col{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
-.btn{
-  min-width:0;min-height:46px;padding:11px 8px;border:1.4px solid transparent;border-radius:14px;
-  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  font-size:11px;font-weight:900;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;
-  transition:transform .12s ease,filter .12s ease;touch-action:manipulation;
-  box-shadow:0 4px 0 rgba(0,0,0,.48),0 8px 16px rgba(0,0,0,.28);
-  display:inline-flex;align-items:center;justify-content:center;text-align:center;
-}
-.btn-sm{min-height:36px;padding:7px 11px;font-size:10px;border-radius:11px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
-.btn:active{transform:translateY(3px);filter:brightness(.92);box-shadow:0 1px 0 rgba(0,0,0,.48)}
-.btn-green{background:linear-gradient(180deg,#10b981,#047857);color:#ffffff;border-color:#a7f3d0}
-.btn-cyan{background:linear-gradient(135deg,#e11d48,#be123c,#1d4ed8);color:#ffffff;border-color:#fda4af}
-.btn-blue{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#ffffff;border-color:#93c5fd}
-.btn-red{background:linear-gradient(180deg,#f43f5e,#9f1239);color:#ffffff;border-color:#fda4af}
-.btn-amber{background:linear-gradient(180deg,#f59e0b,#b45309);color:#ffffff;border-color:#fde68a}
-.btn-dark{background:linear-gradient(180deg,#240814,#08152b);color:#ffe4e6;border-color:rgba(251,113,133,.36)}
-.btn-dark.selected{
-  background:linear-gradient(135deg,#881337,#132e5c);color:#ffffff;border-color:#fb7185;
-  box-shadow:0 0 12px rgba(251,113,133,.35)
-}
-.btn-full{width:100%}
-.field{
-  width:100%;min-width:0;background:#14050d;border:1.5px solid rgba(251,113,133,.45);border-radius:12px;
-  padding:12px 14px;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13px;font-weight:700;outline:none
-}
-.field::placeholder{color:#fda4af}
-.field:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(251,113,133,.22)}
-.field-gap{margin-bottom:10px}
-.field-label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:#fda4af;margin-bottom:5px;text-transform:uppercase}
-.generated{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
-.mod-box{
-  background:linear-gradient(145deg,rgba(46,8,21,.92),rgba(7,21,46,.95));
-  border:1.4px solid rgba(251,113,133,.4);border-radius:16px;padding:14px;margin-bottom:13px
-}
-.mod-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.mod-name{font-family:"Arial Narrow","Roboto Condensed",sans-serif;font-size:14px;font-weight:900;color:#ffe4e6;letter-spacing:.6px}
-.mod-tag{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;background:#2b0814;color:#fda4af;border:1px solid #fb7185}
-.step-box{
-  background:#12050c;border:1px solid rgba(251,113,133,.32);border-radius:12px;padding:10px;margin-bottom:10px
-}
-.step-title{font-size:10px;font-weight:900;letter-spacing:.7px;color:#fda4af;margin-bottom:8px;display:block}
-.zip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
-.zip-slot{background:#12050c;border:1px dashed rgba(251,113,133,.5);border-radius:12px;padding:10px}
-.zip-slot-title{font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:7px;display:block}
-.zip-on-title{color:#34d399}
-.zip-off-title{color:#fbbf24}
-.zip-info{font-size:10px;color:#fecdd3;margin-top:7px;word-break:break-all;line-height:1.4}
-.mt-2{margin-top:10px}
-.key-item{
-  background:linear-gradient(145deg,rgba(43,8,20,.94),rgba(8,21,43,.96));
-  border:1.5px solid rgba(251,113,133,.45);border-radius:16px;padding:14px;margin-top:12px;min-width:0
-}
-.key-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.key-code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:14px;font-weight:900;letter-spacing:.6px;overflow-wrap:anywhere;line-height:1.5;color:#ffffff
-}
-.badge{flex:0 0 auto;padding:5px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.5px}
-.badge-on{color:#a7f3d0;background:#065f4655;border:1px solid #10b981}
-.badge-pending{color:#fecdd3;background:#88133766;border:1px solid #fb7185}
-.badge-off{color:#ffe4e6;background:#9f123966;border:1px solid #f43f5e}
-.id-box{
-  background:#12050c;border:1px solid rgba(251,113,133,.36);border-radius:12px;padding:10px 12px;
-  font-size:11px;color:#ffe4e6;font-weight:700;line-height:1.65;margin:8px 0;overflow-wrap:anywhere
-}
-.detail-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:5px 0;border-bottom:1px solid rgba(251,113,133,.16)
-}
-.detail-row:last-child{border-bottom:none}
-.detail-copy-btn{
-  flex:0 0 auto;padding:5px 9px;border-radius:8px;border:1px solid #fda4af;
-  background:linear-gradient(90deg,#e11d48,#1d4ed8);color:#ffffff;
-  font-size:9.5px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-transform:uppercase
-}
-.meta{font-size:11px;color:var(--muted);line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
-.timer{
-  background:#12050c;border:1px solid rgba(251,113,133,.34);border-radius:12px;padding:10px 11px;
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px
-}
-.timer-label{display:block;color:#fda4af;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:4px}
-.timer-value{
-  display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  color:#fff1f2;font-size:12px;font-weight:900;line-height:1.5;overflow-wrap:anywhere
-}
-.timer .remaining .timer-value{color:#38bdf8}
-.key-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.key-actions .btn{min-height:40px;font-size:10px;padding:8px 6px}
-.req-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.empty,.loading{color:var(--muted);font-size:13px;padding:10px 2px}
-.statusline{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px;font-weight:700}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fb7185;margin-right:6px;box-shadow:0 0 8px #fb7185}
-.notice{font-size:11px;line-height:1.55;color:#fecdd3;margin-top:8px}
-@media(min-width:560px){
-  body{padding:22px 18px 42px}.card{padding:21px;margin-bottom:18px}
-  .key-actions{grid-template-columns:repeat(6,minmax(0,1fr))}
-}
-@media(max-width:560px){
-  .menu-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:520px){
-  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:460px){
-  .zip-grid{grid-template-columns:1fr}
-  .vip-row{grid-template-columns:1fr}
-}
-.toast{
-  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
-  z-index:99;max-width:calc(100vw - 28px);padding:12px 18px;border-radius:999px;
-  background:linear-gradient(90deg,#e11d48,#be123c,#1d4ed8);color:#ffffff;
-  border:1px solid #fda4af;font-size:12px;font-weight:900;text-align:center;
-  box-shadow:0 8px 24px rgba(225,29,72,.45);display:none
-}
+    /* Animated 3D Floating Golden Bubbles Canvas */
+    #bubbleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-/* ===================== RAJ 3D PRO BUTTON SYSTEM ===================== */
-button,.btn,label.btn{-webkit-tap-highlight-color:transparent}
-.btn,.menu-tab,.vip-unlock-btn,.vip-show-btn,.detail-copy-btn{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.btn{
-  --c1:#60a5fa;--c2:#2563eb;--edge:#1e3a8a;--glow:rgba(59,130,246,.5);--ink:#fff;--d:5px;
-  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
-  color:var(--ink);border:1.4px solid rgba(255,255,255,.4);
-  text-shadow:0 1px 2px rgba(0,0,0,.5);
-  box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 5px) 14px rgba(0,0,0,.5),0 0 14px var(--glow),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.25);
-  transition:transform .05s ease,box-shadow .05s ease,filter .1s ease;
-}
-.btn-sm{--d:3px}
-.btn:hover{filter:brightness(1.1)}
-.btn:active,.btn.pressed{
-  transform:translateY(calc(var(--d) - 1px));filter:brightness(.96);
-  box-shadow:0 1px 0 var(--edge),0 3px 6px rgba(0,0,0,.45),0 0 8px var(--glow),inset 0 3px 8px rgba(0,0,0,.35);
-}
-.btn:disabled{opacity:.75;cursor:progress;filter:saturate(.75);transform:translateY(calc(var(--d) - 2px));box-shadow:0 2px 0 var(--edge),inset 0 2px 6px rgba(0,0,0,.3)}
-.btn-green{--c1:#34d399;--c2:#059669;--edge:#064e3b;--glow:rgba(16,185,129,.5)}
-.btn-blue{--c1:#60a5fa;--c2:#2563eb;--edge:#1e3a8a;--glow:rgba(59,130,246,.5)}
-.btn-red{--c1:#fb7185;--c2:#e11d48;--edge:#7f1230;--glow:rgba(244,63,94,.5)}
-.btn-amber{--c1:#fbbf24;--c2:#d97706;--edge:#78350f;--glow:rgba(245,158,11,.5)}
-.btn-cyan{--c1:#67e8f9;--c2:#0891b2;--edge:#164e63;--glow:rgba(34,211,238,.5)}
-/* ---- NEW COLORS ---- */
-.btn-purple{--c1:#c084fc;--c2:#7c3aed;--edge:#3b0f8c;--glow:rgba(168,85,247,.55)}
-.btn-pink{--c1:#f472b6;--c2:#db2777;--edge:#7a0f45;--glow:rgba(236,72,153,.55)}
-.btn-teal{--c1:#5eead4;--c2:#0d9488;--edge:#0f3f3b;--glow:rgba(20,184,166,.5)}
-.btn-orange{--c1:#fb923c;--c2:#ea580c;--edge:#7c2d12;--glow:rgba(249,115,22,.55)}
-.btn-gold{--c1:#fde047;--c2:#ca8a04;--edge:#713f12;--glow:rgba(250,204,21,.5);--ink:#2b1a00}
-.btn-lime{--c1:#bef264;--c2:#65a30d;--edge:#2f4a0c;--glow:rgba(132,204,22,.5);--ink:#14290a}
-.btn-gold,.btn-lime{text-shadow:0 1px 0 rgba(255,255,255,.45)}
-.btn-dark{--c1:#4a1735;--c2:#101a3d;--edge:#05060f;--glow:rgba(0,0,0,0);border-color:rgba(251,113,133,.5);color:#ffe4e6}
-.btn-dark.selected{--c1:#38bdf8;--c2:#0369a1;--edge:#0b3a57;--glow:rgba(56,189,248,.65);color:#fff;border-color:#bae6fd;
-  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2))}
-.btn-full{width:100%}
+    /* High-Impact Haldi 3D Card */
+    .haldi-3d-card {
+      background: linear-gradient(170deg, rgba(161, 98, 7, 0.94) 0%, rgba(113, 63, 18, 0.96) 58%, rgba(66, 32, 6, 0.98) 100%);
+      border: 2px solid #fef08a;
+      border-radius: 26px;
+      box-shadow:
+        0 9px 0 #3b1b04,
+        0 18px 36px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(250, 204, 21, 0.22),
+        inset 0 2px 0 rgba(255, 251, 235, 0.65);
+    }
 
-/* tabs: each menu has its own 3D color */
-.menu-tab{
-  --c1:#60a5fa;--c2:#1d4ed8;--edge:#1e3a8a;--glow:rgba(59,130,246,.45);
-  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
-  border:1.5px solid rgba(255,255,255,.38);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
-  box-shadow:0 5px 0 var(--edge),0 10px 14px rgba(0,0,0,.45),0 0 12px var(--glow),inset 0 2px 0 rgba(255,255,255,.45);
-  transition:transform .05s ease,box-shadow .05s ease,filter .1s ease;
-}
-.menu-tab span.tab-sub{color:rgba(255,255,255,.9);text-shadow:none}
-.menu-tab[data-menu="menu1"]{--c1:#60a5fa;--c2:#1d4ed8;--edge:#1e3a8a;--glow:rgba(59,130,246,.5)}
-.menu-tab[data-menu="menu2"]{--c1:#c084fc;--c2:#7c3aed;--edge:#3b0f8c;--glow:rgba(168,85,247,.5)}
-.menu-tab[data-menu="menu4"]{--c1:#fbbf24;--c2:#ea580c;--edge:#7c2d12;--glow:rgba(249,115,22,.5)}
-.menu-tab[data-menu="menu3"]{--c1:#f472b6;--c2:#db2777;--edge:#7a0f45;--glow:rgba(236,72,153,.5)}
-.menu-tab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge),inset 0 3px 8px rgba(0,0,0,.35)}
-.menu-tab.active{
-  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,var(--c1),var(--c2));
-  border-color:#fff;transform:translateY(3px);filter:brightness(1.12);
-  box-shadow:0 2px 0 var(--edge),0 0 20px var(--glow),0 0 0 2px rgba(255,255,255,.55),inset 0 2px 6px rgba(0,0,0,.25);
-}
+    /* Deep Espresso Inner Vault Card */
+    .espresso-3d-box {
+      background: linear-gradient(180deg, rgba(66, 32, 6, 0.92) 0%, rgba(29, 13, 2, 0.97) 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      border-radius: 20px;
+      box-shadow:
+        0 5px 0 #140801,
+        0 12px 24px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(254, 249, 195, 0.28);
+    }
 
-/* login + copy buttons */
-.vip-unlock-btn{
-  background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#f472b6,#be185d);
-  border:1.4px solid rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,0,0,.5);
-  box-shadow:0 5px 0 #6b0f3a,0 10px 18px rgba(225,29,72,.4),inset 0 2px 0 rgba(255,255,255,.45);
-  transition:transform .05s ease,box-shadow .05s ease;
-}
-.vip-unlock-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #6b0f3a,inset 0 3px 8px rgba(0,0,0,.35);filter:none}
-.vip-unlock-btn:disabled{opacity:.8;cursor:progress}
-.vip-show-btn{
-  background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#a78bfa,#6d28d9);
-  border:1.4px solid rgba(255,255,255,.35);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
-  box-shadow:0 5px 0 #2e1065,0 9px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4);
-  transition:transform .05s ease,box-shadow .05s ease;
-}
-.vip-show-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2e1065,inset 0 3px 8px rgba(0,0,0,.35)}
-.detail-copy-btn{
-  background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 49%),linear-gradient(180deg,#5eead4,#0d9488);
-  border:1.2px solid rgba(255,255,255,.4);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
-  box-shadow:0 3px 0 #0f3f3b,0 6px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);
-  transition:transform .05s ease,box-shadow .05s ease;
-}
-.detail-copy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f3f3b,inset 0 2px 5px rgba(0,0,0,.35)}
+    /* Tactile 3D Gold Button */
+    .btn-gold-3d {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 22%, #facc15 62%, #ca8a04 100%);
+      color: #361702;
+      border: 1.8px solid #ffffff;
+      border-radius: 16px;
+      box-shadow:
+        0 6px 0 #713f12,
+        0 12px 22px rgba(0, 0, 0, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92);
+      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.09s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
 
-/* ON / OFF state pill on mod boxes */
-.state-pill{font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.25);background:#2b0814;color:#fda4af}
-.state-pill.on{background:linear-gradient(180deg,#34d399,#059669);color:#fff;border-color:#a7f3d0;box-shadow:0 0 10px rgba(16,185,129,.55)}
-.state-pill.off{background:linear-gradient(180deg,#fb7185,#be123c);color:#fff;border-color:#fecdd3}
+    .btn-gold-3d:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        0 7px 0 #713f12,
+        0 14px 26px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(250, 204, 21, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
 
-/* click ripple */
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(1);opacity:0}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.shake{animation:shake .4s ease}
+    .btn-gold-3d:active,
+    .btn-gold-3d.is-pressed {
+      transform: translateY(5px) scale(0.985);
+      box-shadow:
+        0 1px 0 #713f12,
+        0 3px 6px rgba(0, 0, 0, 0.42),
+        inset 0 2px 5px rgba(113, 63, 18, 0.35);
+    }
 
-/* instant toast */
-.toast{
-  display:flex;align-items:center;gap:9px;visibility:hidden;opacity:0;
-  transform:translate(-50%,16px) scale(.92);
-  transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;
-  background:linear-gradient(180deg,#34d399,#059669);border:1.5px solid #a7f3d0;
-  box-shadow:0 5px 0 #064e3b,0 12px 26px rgba(0,0,0,.5);
-}
-.toast.show{visibility:visible;opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .12s ease,transform .12s ease}
-.toast .ti{font-size:15px;line-height:1}
-.toast.error{background:linear-gradient(180deg,#fb7185,#be123c);border-color:#fecdd3;box-shadow:0 5px 0 #7f1230,0 12px 26px rgba(0,0,0,.5)}
-.toast.pending{background:linear-gradient(180deg,#c084fc,#6d28d9);border-color:#e9d5ff;box-shadow:0 5px 0 #3b0f8c,0 12px 26px rgba(0,0,0,.5)}
-@media (prefers-reduced-motion:reduce){.btn,.menu-tab,.ripple,.toast{transition:none;animation:none}}
-</style>
+    /* Tactile 3D Amber/Dark Button */
+    .btn-amber-3d {
+      background: linear-gradient(180deg, #9a5b11 0%, #6b3907 60%, #4a2503 100%);
+      color: #fef9c3;
+      border: 1.5px solid rgba(254, 240, 138, 0.78);
+      border-radius: 13px;
+      box-shadow:
+        0 4px 0 #230f01,
+        0 7px 14px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.09s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-amber-3d:hover {
+      filter: brightness(1.09);
+    }
+
+    .btn-amber-3d:active,
+    .btn-amber-3d.is-pressed {
+      transform: translateY(3px) scale(0.985);
+      box-shadow:
+        0 1px 0 #230f01,
+        0 2px 5px rgba(0, 0, 0, 0.35),
+        inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Tactile 3D Crimson Delete Button */
+    .btn-crimson-3d {
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 35%, #b91c1c 100%);
+      color: #ffffff;
+      border: 1.5px solid #fecaca;
+      border-radius: 13px;
+      box-shadow:
+        0 4px 0 #661111,
+        0 7px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.09s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-crimson-3d:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-crimson-3d:active,
+    .btn-crimson-3d.is-pressed {
+      transform: translateY(3px) scale(0.985);
+      box-shadow:
+        0 1px 0 #661111,
+        0 2px 5px rgba(0, 0, 0, 0.35),
+        inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Plan Card */
+    .vip-plan-card {
+      background: linear-gradient(180deg, rgba(133, 77, 14, 0.78) 0%, rgba(56, 26, 4, 0.92) 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.42);
+      border-radius: 18px;
+      box-shadow:
+        0 5px 0 #210e01,
+        0 8px 16px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(254, 249, 195, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .vip-plan-card:hover {
+      border-color: rgba(254, 240, 138, 0.85);
+    }
+
+    .vip-plan-card.active-plan {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 25%, #facc15 72%, #eab308 100%);
+      color: #361702;
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 6px 0 #713f12,
+        0 10px 24px rgba(250, 204, 21, 0.38),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    @keyframes floatCrest {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+
+    .crest-float {
+      animation: floatCrest 3s ease-in-out infinite;
+    }
+
+    #toastBanner {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
 </head>
-<body>
-<main class="container">
-  <!-- RAJ MODS VIP LOGIN GATE -->
-  <div class="vip-gate-wrap" id="loginGate">
-    <section class="vip-card" aria-label="RAJ MODS VIP Gate">
-      <span class="vip-pill">RAJ MODS • VIP GATE</span>
-      <h1 class="vip-title">RAJ MODS</h1>
-      <p class="vip-sub">ENTER ACCESS PASSWORD TO UNLOCK ADMIN</p>
+<body class="relative p-3 sm:p-6">
+  <!-- Animated Golden 3D Bubbles Background -->
+  <canvas id="bubbleCanvas"></canvas>
 
-      <form id="loginForm" autocomplete="off">
-        <label class="vip-label" for="passportInput">ADMIN PASSWORD</label>
-        <input class="vip-input" type="password" id="passportInput" placeholder="Enter password" required>
-
-        <div class="vip-row">
-          <button type="submit" class="vip-unlock-btn" id="unlockBtn">UNLOCK PANEL</button>
-          <button type="button" class="vip-show-btn" id="togglePassBtn">SHOW</button>
-        </div>
-        <div class="vip-error" id="authError"></div>
-      </form>
-    </section>
+  <!-- Floating Toast Feedback Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-28 opacity-0 z-50 w-[92%] max-w-md pointer-events-none">
+    <div id="toastInner" class="haldi-3d-card px-4 py-3 text-center text-xs sm:text-sm font-black text-[#fef9c3] tracking-wide">
+      Success!
+    </div>
   </div>
 
-  <!-- MAIN ADMIN PANEL (HIDDEN UNTIL PASSPORT VERIFIED) -->
-  <div id="adminShell" style="display:none">
-    <section class="card header">
-      <div class="brand">
-        <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
-        <div>
-          <div class="title">RAJ MODS 3D RUBY ADMIN</div>
-          <div class="sub">REALTIME FIREBASE SYNC • UPI APPROVAL &amp; KEY VAULT</div>
-        </div>
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="haldi-3d-card w-full max-w-sm p-5 text-center space-y-4">
+      <div id="confirmTitle" class="text-base font-black text-[#fef08a] uppercase tracking-wider">Confirm Action</div>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-[#fef9c3]/95 leading-relaxed">Are you sure?</p>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button id="confirmCancelBtn" type="button" class="btn-amber-3d py-2.5 px-3 text-xs font-extrabold uppercase">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="btn-crimson-3d py-2.5 px-3 text-xs font-extrabold uppercase">Confirm</button>
       </div>
-      <div class="header-actions">
-        <span class="badge badge-on">LIVE SYNC</span>
-        <button type="button" class="btn btn-red btn-sm" id="lockBtn">LOCK</button>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center px-3 py-6">
+    <div class="haldi-3d-card w-full max-w-md p-6 sm:p-8 relative overflow-hidden">
+      <!-- Top Header Pills -->
+      <div class="flex items-center justify-between gap-2 mb-6">
+        <span class="px-3 py-1 rounded-full bg-[#241003] border border-[#fef08a]/80 text-[10px] sm:text-[11px] font-black tracking-widest text-[#fef08a] uppercase shadow">
+          RAJ MODS • VIP
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#3d1b04] border border-[#facc15]/60 text-[10px] sm:text-[11px] font-mono-code font-bold text-[#fef9c3]">
+          MOSITUL ISLAM
+        </span>
       </div>
-    </section>
 
-    <nav class="menu-tabs" id="menuTabs" aria-label="Admin Menus">
-      <button type="button" class="menu-tab active" data-menu="menu1">
-        MENU 1
-        <span class="tab-sub">FILE &amp; ZIP</span>
-      </button>
-      <button type="button" class="menu-tab" data-menu="menu2">
-        MENU 2
-        <span class="tab-sub">KEYS &amp; ID</span>
-      </button>
-      <button type="button" class="menu-tab" data-menu="menu4">
-        PAYMENTS
-        <span class="tab-sub">UTR APPROVAL</span>
-      </button>
-      <button type="button" class="menu-tab" data-menu="menu3">
-        MENU 3
-        <span class="tab-sub">APK UPDATE</span>
-      </button>
-    </nav>
-
-    <div class="menu-panel active" id="menu1">
-      <section class="card">
-        <h2 class="section-title">Menu 1 — File & HEX Control (FF INDIA)</h2>
-        <p class="notice" style="margin-top:0;margin-bottom:12px">Yahan se tum saare buttons ka <b>Hex Code, File Path, ZIP</b> aur <b>Auto-Off Timer</b> control kar sakte ho.</p>
-        
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 70%</span><span class="state-pill" id="pill_drag_headshot_70">—</span><span class="mod-tag">HEX EDIT</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs70Label" value="DRAG HEADSHOT 70%"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs70Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs70FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs70Timer" value="10" min="5" max="60"></div>
-          <div class="step-box">
-            <span class="step-title">HEX PAIRS</span>
-            <div class="field-gap"><label class="field-label">Search 1</label><input class="field" type="text" id="hs70Search1" value="6F6E655F486561640000006E"></div>
-            <div class="field-gap"><label class="field-label">Edit 1</label><input class="field" type="text" id="hs70Edit1" value="6F6E655F4E65636B0000006E"></div>
-            <div class="field-gap"><label class="field-label">Search 2</label><input class="field" type="text" id="hs70Search2" value="316974EB4C7B5ABD0A5766BB1E2148BA2AC2CF3B96FB283DE8B117BDE3997F3F0400803F0100803FFCFF7F3F100000"></div>
-            <div class="field-gap"><label class="field-label">Edit 2</label><input class="field" type="text" id="hs70Edit2" value="316974EBE774BDBE16DC98BDBB8297B400000000BFB22F3F4332733666037B350100C03F0100C03F0100C03F100000"></div>
-            <div class="field-gap"><label class="field-label">Search 3</label><input class="field" type="text" id="hs70Search3" value="6F6E655F4C6566745F576561706F6E23AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Edit 3</label><input class="field" type="text" id="hs70Edit3" value="6F6E655F486561640000000000000023AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Search 4</label><input class="field" type="text" id="hs70Search4" value="23AAA6B8460ACD706BF908BE"></div>
-            <div class="field-gap"><label class="field-label">Edit 4</label><input class="field" type="text" id="hs70Edit4" value="23AAA6B8B2F71FA46BF908BE"></div>
-            <div class="field-gap"><label class="field-label">Search 5</label><input class="field" type="text" id="hs70Search5" value="316974EB477B5ABDAE5766BB5C1F48BA1BC0CF3B9CFB283DA2B117BDE4997F3F0400803F0000803FFEFF7F3F100000"></div>
-            <div class="field-gap"><label class="field-label">Edit 5</label><input class="field" type="text" id="hs70Edit5" value="316974EBE774BDBE16DC98BDBB8297B400000000BFB22F3F4332733666037B350100C03F0100C03F0100C03F100000"></div>
-            <div class="field-gap"><label class="field-label">Search 6</label><input class="field" type="text" id="hs70Search6" value="6F6E655F4C6566745F576561706F6E23AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Edit 6</label><input class="field" type="text" id="hs70Edit6" value="6F6E655F486561640000000000000023AAA6B8"></div>
-            <div class="field-gap"><label class="field-label">Search 7</label><input class="field" type="text" id="hs70Search7" value="23AAA6B8460ACD70859803BE"></div>
-            <div class="field-gap"><label class="field-label">Edit 7</label><input class="field" type="text" id="hs70Edit7" value="23AAA6B8B2F71FA4859803BE"></div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_70" onclick="toggleBtn('drag_headshot_70')">ACTIVATE / DEACTIVATE</button>
+      <!-- Crown Crest -->
+      <div class="text-center mb-6">
+        <div class="crest-float inline-flex items-center justify-center w-20 h-20 rounded-3xl btn-gold-3d text-4xl mb-4">
+          👑
         </div>
-
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">DRAG HEADSHOT 80%</span><span class="state-pill" id="pill_drag_headshot_80">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="hs80Label" value="DRAG HEADSHOT 80%"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="hs80Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="hs80FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="hs80Timer" value="10" min="5" max="60"></div>
-          <div class="grid two-col">
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-on-title">ON ZIP</span>
-              <label class="btn btn-green btn-full" for="hs80OnZipFile">UPLOAD ON ZIP</label>
-              <input type="file" id="hs80OnZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="hs80OnZipInfo">No ON ZIP selected</div>
-            </div>
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-off-title">OFF ZIP</span>
-              <label class="btn btn-orange btn-full" for="hs80OffZipFile">UPLOAD OFF ZIP</label>
-              <input type="file" id="hs80OffZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="hs80OffZipInfo">No OFF ZIP selected</div>
-            </div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_drag_headshot_80" onclick="toggleBtn('drag_headshot_80')">ACTIVATE / DEACTIVATE</button>
-        </div>
-
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">BODY HEADSHOT 90</span><span class="state-pill" id="pill_body_headshot_90">—</span><span class="mod-tag">ON + OFF ZIP</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="bh90Label" value="BODY HEADSHOT 90"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="bh90Folder" value="/data/user/0/com.dts.freefireth/files/contentcache/Compulsory/android/gameassetbundles/avatar"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="bh90FileName" value="assetindexer.U0jVgfPVdG5YZ2HvIuO5tFkQcCM~3D"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="bh90Timer" value="10" min="5" max="60"></div>
-          <div class="grid two-col">
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-on-title">ON ZIP</span>
-              <label class="btn btn-green btn-full" for="bh90OnZipFile">UPLOAD ON ZIP</label>
-              <input type="file" id="bh90OnZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="bh90OnZipInfo">No ON ZIP selected</div>
-            </div>
-            <div class="zip-slot">
-              <span class="zip-slot-title zip-off-title">OFF ZIP</span>
-              <label class="btn btn-orange btn-full" for="bh90OffZipFile">UPLOAD OFF ZIP</label>
-              <input type="file" id="bh90OffZipFile" accept=".zip" style="display:none">
-              <div class="zip-info" id="bh90OffZipInfo">No OFF ZIP selected</div>
-            </div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_body_headshot_90" onclick="toggleBtn('body_headshot_90')">ACTIVATE / DEACTIVATE</button>
-        </div>
-
-        <div class="mod-box">
-          <div class="mod-head"><span class="mod-name">WHITE HOLOGRAM</span><span class="state-pill" id="pill_white_hologram">—</span><span class="mod-tag">2-STEP HEX</span></div>
-          <div class="field-gap"><label class="field-label">Button Name</label><input class="field" type="text" id="holoLabel" value="WHITE HOLOGRAM"></div>
-          <div class="field-gap"><label class="field-label">Folder Path</label><input class="field" type="text" id="holoFolder" value="/data/user/0/com.dts.freefireth/files"></div>
-          <div class="field-gap"><label class="field-label">File Name</label><input class="field" type="text" id="holoFileName" value="split_asset_pack_install_time.apk.pdcache"></div>
-          <div class="field-gap"><label class="field-label">Auto-Off Timer (Seconds)</label><input class="field" type="number" id="holoTimer" value="10" min="5" max="60"></div>
-          <div class="step-box">
-            <span class="step-title">STEP 1: FIND &rarr; EDIT</span>
-            <div class="grid two-col">
-              <input class="field" type="text" id="holoFind1" value="b1fe63da2accef64a82dde86162deb99">
-              <input class="field" type="text" id="holoEdit1" value="216a7113b7f1bc74eb2289d47f2a406d">
-            </div>
-          </div>
-          <div class="step-box">
-            <span class="step-title">STEP 2: FIND NEXT &rarr; EDIT</span>
-            <div class="grid two-col">
-              <input class="field" type="text" id="holoFind2" value="216a7113b7f1bc74eb2289d47f2a406d">
-              <input class="field" type="text" id="holoEdit2" value="b1fe63da2accef64a82dde86162deb99">
-            </div>
-          </div>
-          <button class="btn btn-gold btn-full mt-2" id="tgl_white_hologram" onclick="toggleBtn('white_hologram')">ACTIVATE / DEACTIVATE</button>
-        </div>
-
-        <button class="btn btn-pink btn-full" id="saveButtonConfigsBtn" style="margin-top:20px;">PUSH LIVE FILE &amp; BUTTON UPDATE</button>
-        <div class="statusline"><span id="buttonSyncStatus">Ready for live sync</span><span>REALTIME DB</span></div>
-      </section>
-    </div>
-
-    <div class="menu-panel" id="menu2">
-      <section class="card">
-        <h2 class="section-title">Menu 2 — Key Generator &amp; Device ID Manager</h2>
-        <div class="grid days" id="daysGroup">
-          <button class="btn btn-dark selected" data-days="0.5" data-label="12H">12 HOURS</button>
-          <button class="btn btn-dark" data-days="3" data-label="3D">3 DAYS</button>
-          <button class="btn btn-dark" data-days="7" data-label="7D">7 DAYS</button>
-          <button class="btn btn-dark" data-days="15" data-label="15D">15 DAYS</button>
-          <button class="btn btn-dark" data-days="30" data-label="30D">30 DAYS</button>
-        </div>
-        <button class="btn btn-lime btn-full" id="generateBtn">GENERATE KEY</button>
-        <div class="generated">
-          <input class="field" id="generatedKeyOutput" readonly placeholder="Generated key yahan aayegi">
-          <button class="btn btn-teal" id="copyGeneratedBtn">COPY</button>
-        </div>
-
-        <div class="grid two-col" style="margin-top:14px;margin-bottom:0">
-          <button class="btn btn-purple" id="unbindAllIdsBtn">RESET / NEW ID ALL</button>
-          <button class="btn btn-red" id="deleteAllKeysBtn">DELETE ALL KEYS</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2 class="section-title">Active Keys &amp; Bound Device IDs</h2>
-        <div id="keysList" class="loading">Loading keys...</div>
-        <div class="statusline"><span><i class="dot"></i>LIVE EXPIRY &amp; ID SYNC</span><span id="lastRefresh">Waiting for sync</span></div>
-        <p class="notice">Jab kisi 1 device mein login hota hai, uski ID yahan show hoti hai. Dusra device usi key se login karega to block hoga.</p>
-      </section>
-    </div>
-
-    <div class="menu-panel" id="menu4">
-      <section class="card">
-        <h2 class="section-title">User Payment Requests (UTR &amp; UPI Name Approval)</h2>
-        <p class="notice" style="margin-top:0;margin-bottom:10px">
-          User ka <b>UTR</b> aur <b>UPI Name</b> yahan dikhta hai—dono ko alag se copy kar sakte hain. Plan expire hone ya <b>DELETE / REJECT</b> dabane par request aur key dono jagah se automatically remove ho jayenge.
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-[#fef9c3] drop-shadow">
+          RAJ MODS <span class="text-[#fef08a]">ADMIN</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-[#fef9c3]/85 mt-1.5 font-medium">
+          Sign in to access your VIP Key Generator &amp; Controls
         </p>
-        <div id="paymentRequestsList" class="loading">Loading payment requests...</div>
-      </section>
-    </div>
+      </div>
 
-    <div class="menu-panel" id="menu3">
-      <section class="card">
-        <h2 class="section-title">Menu 3 — APK Force Update</h2>
-        <div class="field-gap"><input class="field" type="url" id="updateUrlInput" placeholder="New APK Download Link (https://...)"></div>
-        <div class="field-gap"><input class="field" type="text" id="updateMsgInput" placeholder="Update message"></div>
-        <div class="grid two-col" style="margin-bottom:0">
-          <button class="btn btn-green" id="enableUpdateBtn">ENABLE UPDATE</button>
-          <button class="btn btn-red" id="disableUpdateBtn">DISABLE UPDATE</button>
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div class="espresso-3d-box p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="adminPasswordInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#fef08a]">
+              Admin Password
+            </label>
+            <span class="px-2.5 py-0.5 rounded-lg bg-[#241003] border border-[#fef08a]/40 text-[10px] font-mono-code font-bold text-[#fde047]">
+              PROTECTED
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <input
+              id="adminPasswordInput"
+              type="password"
+              value=""
+              autocomplete="current-password"
+              placeholder="Enter admin password"
+              class="w-full bg-[#140801] text-[#fef9c3] placeholder-[#eab308]/45 font-mono-code text-sm sm:text-base font-bold px-3.5 py-3 rounded-xl border border-[#fef08a]/65 focus:outline-none focus:border-white"
+            />
+            <button
+              id="togglePassVisibilityBtn"
+              type="button"
+              aria-label="Toggle password visibility"
+              class="btn-amber-3d px-3.5 py-3 text-sm font-bold shrink-0"
+            >
+              👁
+            </button>
+          </div>
+
+          <p id="loginFeedbackText" class="text-xs font-semibold text-[#fef9c3]/80 pt-0.5">
+            Enter your credentials to unlock the admin console.
+          </p>
         </div>
-        <div class="statusline"><span id="updateState">Update setting loading...</span><span>LIVE CONFIG</span></div>
-      </section>
+
+        <button
+          id="loginSubmitBtn"
+          type="submit"
+          class="btn-gold-3d w-full py-3.5 px-4 text-sm sm:text-base font-black uppercase tracking-wider"
+        >
+          ⚡ LOGIN TO ADMIN PANEL
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-[#fef08a]/25 flex items-center justify-between text-[11px] text-[#fef9c3]/80">
+        <span>FamPay Auto System</span>
+        <span class="font-mono-code text-[#fef08a] font-extrabold">MOSITUL ISLAM</span>
+      </div>
     </div>
-  </div>
-</main>
-<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+  </section>
 
-<script>
-"use strict";
-const DB_URL = "https://rajmods-1b050-default-rtdb.firebaseio.com";
-const ADMIN_PASSPORT = "RAJ11";
-const SERVER_GATE_NODE = "admin_security/server_gate";
-const SESSION_AUTH_KEY = `raj_mods_passport_ok_${btoa(DB_URL).replace(/[^A-Za-z0-9]/g, "")}`;
+  <!-- ==================== ADMIN DASHBOARD ==================== -->
+  <main id="adminDashboard" class="relative z-10 max-w-5xl mx-auto hidden space-y-5 pb-12">
+    <!-- Top Header -->
+    <header class="haldi-3d-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="crest-float w-13 h-13 w-12 h-12 rounded-2xl btn-gold-3d flex items-center justify-center text-2xl shrink-0">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black text-[#fef9c3] tracking-wide">RAJ MODS VIP ADMIN</h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#241003] border border-[#fef08a]/70 text-[10px] font-mono-code font-bold text-[#fef08a]">
+              MOSITUL ISLAM
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#fef9c3]/85">
+            One-Click Plan Key Generator • 1 Device / Unlimited • Instant Status Control
+          </p>
+        </div>
+      </div>
 
-const KEY_FIELD_NAMES = new Set([
-  "bound_id",
-  "bound_device",
-  "device_bound_at",
-  "active",
-  "status",
-  "days",
-  "duration_label",
-  "created_at",
-  "expiry",
-  "utr",
-  "payer_name",
-  "key"
-]);
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <span class="px-3 py-2 rounded-xl bg-[#241003] border border-[#fef08a]/65 text-[11px] font-mono-code font-extrabold text-emerald-300 flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span>AUTO SYNC ACTIVE</span>
+        </span>
+      </div>
+    </header>
 
-let selectedDays = 0.5;
-let selectedLabel = "12H";
-let refreshTimer = null;
-let clockTimer = null;
-let toastTimer = null;
-let isSyncing = false;
-let keyCache = {};
-let requestsCache = {};
-let revokedSet = new Set();
-let currentConfig = {};
-const pendingDeletes = new Set();
-let syncAgain = false, inFlight = 0, epoch = 0;
-const BTN_LABEL_INPUT = {drag_headshot_70:"hs70Label",drag_headshot_80:"hs80Label",body_headshot_90:"bh90Label",white_hologram:"holoLabel"};
+    <!-- Stats Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="espresso-3d-box p-3.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#fde047]">Total Keys</div>
+        <div id="statTotalKeys" class="text-2xl font-black text-[#fef9c3] font-mono-code mt-1">0</div>
+      </div>
+      <div class="espresso-3d-box p-3.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#fde047]">Active Keys</div>
+        <div id="statActiveKeys" class="text-2xl font-black text-emerald-300 font-mono-code mt-1">0</div>
+      </div>
+      <div class="espresso-3d-box p-3.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#fde047]">Deactivated</div>
+        <div id="statDisabledKeys" class="text-2xl font-black text-amber-300 font-mono-code mt-1">0</div>
+      </div>
+      <div class="espresso-3d-box p-3.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#fde047]">Total Value</div>
+        <div id="statRevenue" class="text-2xl font-black text-[#fef08a] font-mono-code mt-1">₹0</div>
+      </div>
+    </section>
 
-// every write goes through mutate(): blocks stale background sync from overwriting instant UI
-async function mutate(fn){
-  epoch++; inFlight++;
-  try{ return await fn(); }
-  finally{ inFlight--; epoch++; if(inFlight===0) setTimeout(syncAllCollections,400); }
-}
-// only touch the DOM when HTML really changed (buttons never get replaced mid-tap)
-function setHTML(el,html){ if(el._sig!==html){ el.innerHTML=html; el._sig=html; } }
+    <!-- Main Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Generator Column -->
+      <div class="haldi-3d-card p-4 sm:p-5 lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-[#fef9c3] uppercase tracking-wide">
+              💎 One-Click Key Generator
+            </h2>
+            <p class="text-[11px] text-[#fef9c3]/85">
+              Select plan &amp; tap Generate — no manual typing required
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-[#241003] border border-[#fef08a]/60 text-[11px] font-mono-code font-bold text-[#fef08a]">
+            AUTO-GEN
+          </span>
+        </div>
 
-const zipStore = {
-  hs80_on: "",
-  hs80_off: "",
-  bh90_on: "",
-  bh90_off: ""
-};
+        <!-- Plans List -->
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#fef08a] mb-2">
+            1. Choose Plan &amp; Price
+          </label>
+          <div id="planCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
 
-const $ = id => document.getElementById(id);
+        <!-- Device Limit & Batch Count -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="espresso-3d-box p-3">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#fde047] mb-2">
+              2. Device Limit
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                data-limit="1"
+                class="device-limit-btn btn-gold-3d py-2 px-2.5 text-xs font-black uppercase"
+              >
+                📱 1 Device
+              </button>
+              <button
+                type="button"
+                data-limit="unlimited"
+                class="device-limit-btn btn-amber-3d py-2 px-2.5 text-xs font-extrabold uppercase"
+              >
+                ♾️ Unlimited
+              </button>
+            </div>
+          </div>
 
-const TOAST_ICONS={success:"✔",error:"✖",pending:"⏳"};
-function showToast(message,type){
-  const box=$("toastBox"), msg=String(message||"");
-  if(!type) type=/FAIL|NOTHING|INVALID|NOT EXIST|VALID APK|WRONG|NOT FOUND/i.test(msg)?"error":"success";
-  box.className="toast show "+type;
-  box.innerHTML='<span class="ti">'+TOAST_ICONS[type]+'</span><span>'+safeText(msg)+'</span>';
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(hideToast,type==="pending"?8000:2600);
-  if(type==="success" && navigator.vibrate){ try{navigator.vibrate([10,40,10]);}catch(_){} }
-}
-function hideToast(){ clearTimeout(toastTimer); $("toastBox").classList.remove("show"); }
+          <div class="espresso-3d-box p-3">
+            <label for="batchCountSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#fde047] mb-2">
+              3. Quantity Per Click
+            </label>
+            <select
+              id="batchCountSelect"
+              class="w-full bg-[#140801] text-[#fef9c3] font-mono-code text-xs sm:text-sm font-bold px-3 py-2.5 rounded-xl border border-[#fef08a]/60 focus:outline-none focus:border-white"
+            >
+              <option value="1" selected>1 Key (Instant)</option>
+              <option value="3">3 Keys Batch</option>
+              <option value="5">5 Keys Batch</option>
+              <option value="10">10 Keys Batch</option>
+            </select>
+          </div>
+        </div>
 
-// ==================== SERVER-WIDE RAJ MODS PASSPORT GATE ====================
-function isAuthenticated(){
-  return sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
-}
+        <!-- Selected Plan Summary -->
+        <div class="espresso-3d-box px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[#fef9c3]/90">Plan: <strong id="summaryPlanText" class="text-[#fef08a]">12 Hours Access • ₹20</strong></span>
+          <span id="summaryLimitText" class="font-mono-code font-bold text-[#fde047]">1 Device • 0.5d</span>
+        </div>
 
-function showLoginScreen(errMsg=""){
-  clearInterval(refreshTimer);
-  clearInterval(clockTimer);
-  refreshTimer = null;
-  clockTimer = null;
-  $("adminShell").style.display = "none";
-  $("loginGate").style.display = "flex";
-  $("passportInput").type = "password";
-  $("togglePassBtn").textContent = "SHOW";
-  $("authError").textContent = errMsg;
-}
+        <!-- Primary Generate CTA -->
+        <button
+          id="generateKeyBtn"
+          type="button"
+          class="btn-gold-3d w-full py-4 px-5 text-sm sm:text-base font-black uppercase tracking-wider flex items-center justify-center gap-2"
+        >
+          <span>⚡ GENERATE KEY NOW</span>
+        </button>
+      </div>
 
-async function ensureServerGateRecord(){
-  try{
-    const existing = await db(SERVER_GATE_NODE);
-    if(!existing || typeof existing !== "object"){
-      await db(SERVER_GATE_NODE, "PUT", {
-        gate_enabled: true,
-        admin_brand: "RAJ MODS",
-        updated_at: Date.now()
+      <!-- Latest Generated Key Column -->
+      <div class="haldi-3d-card p-4 sm:p-5 lg:col-span-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-black text-[#fef9c3] uppercase tracking-wide">
+              🔑 Generated Key
+            </h2>
+            <span id="latestBadge" class="px-2.5 py-0.5 rounded-full bg-[#241003] border border-[#fef08a]/60 text-[10px] font-extrabold uppercase text-[#fef08a]">
+              READY
+            </span>
+          </div>
+
+          <div class="espresso-3d-box p-4 text-center space-y-2">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#fde047]">
+              Auto-Generated License Key
+            </div>
+            <div id="latestKeyDisplay" class="font-mono-code text-base sm:text-lg font-extrabold text-[#fef08a] break-all py-2.5 px-2.5 rounded-xl bg-[#140801] border border-[#fef08a]/40">
+              Tap "GENERATE KEY NOW"
+            </div>
+            <div id="latestMetaDisplay" class="text-[11px] text-[#fef9c3]/85 font-medium">
+              Plan price, validity &amp; device limit appear here automatically.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              id="copyLatestKeyBtn"
+              type="button"
+              class="btn-gold-3d py-2.5 px-3 text-xs font-black uppercase"
+            >
+              📋 Copy Key
+            </button>
+            <button
+              id="quickToggleLatestBtn"
+              type="button"
+              class="btn-amber-3d py-2.5 px-3 text-xs font-extrabold uppercase"
+            >
+              🔄 Active / Deactive
+            </button>
+          </div>
+        </div>
+
+        <!-- Batch Keys Box -->
+        <div id="batchResultBox" class="espresso-3d-box p-3 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold uppercase text-[#fef08a]">Batch Keys</span>
+            <button id="copyAllBatchBtn" type="button" class="text-[11px] font-bold underline text-[#fde047]">
+              Copy All
+            </button>
+          </div>
+          <pre id="batchKeysPre" class="font-mono-code text-[11px] text-[#fef9c3] bg-[#140801] p-2.5 rounded-xl max-h-32 overflow-y-auto whitespace-pre-wrap"></pre>
+        </div>
+
+        <!-- Merchant Account Details -->
+        <div class="espresso-3d-box p-3 text-[11px] text-[#fef9c3]/85 space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-[#fde047] font-bold">Account Name:</span>
+            <span class="font-mono-code font-extrabold text-[#fef9c3]">MOSITUL ISLAM</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#fde047] font-bold">Payment Mode:</span>
+            <span class="font-mono-code text-[#fef08a]">FamPay Auto QR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Manager Section -->
+    <section class="haldi-3d-card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-[#fef9c3] uppercase tracking-wide">
+            📋 Key Control Manager
+          </h2>
+          <p class="text-[11px] text-[#fef9c3]/85">
+            Activate / Deactivate, set 1 Device or Unlimited, unbind device, or remove key
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="searchKeyInput"
+            type="text"
+            placeholder="Search key or plan..."
+            class="bg-[#140801] text-[#fef9c3] placeholder-[#eab308]/60 font-mono-code text-xs px-3 py-2 rounded-xl border border-[#fef08a]/55 focus:outline-none focus:border-white w-full sm:w-48"
+          />
+          <select
+            id="filterStatusSelect"
+            class="bg-[#140801] text-[#fef9c3] text-xs font-bold px-3 py-2 rounded-xl border border-[#fef08a]/55 focus:outline-none focus:border-white"
+          >
+            <option value="ALL">All Keys</option>
+            <option value="ACTIVE">Active</option>
+            <option value="DISABLED">Deactivated</option>
+          </select>
+          <button
+            id="clearAllKeysBtn"
+            type="button"
+            class="btn-crimson-3d px-3 py-2 text-[11px] font-extrabold uppercase"
+          >
+            🗑 Delete All
+          </button>
+        </div>
+      </div>
+
+      <div id="keysListContainer" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIG & EXACT VIP PLANS
+    // =========================================================================
+    const ADMIN_PASSWORD = "RAJ11";
+    const ACCOUNT_HOLDER_NAME = "MOSITUL ISLAM";
+    const STORAGE_KEYS_LIST = "raj_mods_admin_keys_v2";
+    const STORAGE_AUTH_FLAG = "raj_mods_admin_auth_v2";
+    const ENC_DB_ROOT = "aHR0cHM6Ly9yYWptb2RzLTRmYTgyLWRlZmF1bHQtcnRkYi5maXJlYmFzZWlvLmNvbQ==";
+
+    const VIP_PLANS = [
+      { id: "12h_20", title: "12 Hours Access", durationLabel: "12H", amountInr: 20, days: 0.5, badge: "TRIAL" },
+      { id: "3d_40", title: "3 Days Access", durationLabel: "3D", amountInr: 40, days: 3.0, badge: "STARTER" },
+      { id: "7d_80", title: "7 Days Access", durationLabel: "7D", amountInr: 80, days: 7.0, badge: "VIP" },
+      { id: "15d_150", title: "15 Days Access", durationLabel: "15D", amountInr: 150, days: 15.0, badge: "PRO VIP" },
+      { id: "30d_250", title: "30 Days Access", durationLabel: "30D", amountInr: 250, days: 30.0, badge: "FULL BYPASS" }
+    ];
+
+    let selectedPlanIndex = 0;
+    let selectedDeviceLimit = "1"; // "1" | "unlimited"
+    let keysData = [];
+    const cloudSyncEnabled = true; // Always connected and automatic
+    let latestGeneratedRecord = null;
+    let lastBatchKeys = [];
+    let confirmCallback = null;
+
+    // =========================================================================
+    // ANIMATED GOLDEN 3D BUBBLES CANVAS
+    // =========================================================================
+    function init3DBubblesBackground() {
+      const canvas = document.getElementById("bubbleCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const count = Math.min(22, Math.max(10, Math.floor((width * height) / 48000)));
+      const bubbles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 7 + Math.random() * 14,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -(0.35 + Math.random() * 0.85),
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+          b.phase += 0.025;
+          b.x += b.vx + Math.sin(b.phase) * 0.25;
+          b.y += b.vy;
+
+          if (b.x < -b.r * 2) b.x = width + b.r;
+          if (b.x > width + b.r * 2) b.x = -b.r;
+          if (b.y < -b.r * 2.5) {
+            b.y = height + b.r * 1.5;
+            b.x = Math.random() * width;
+          }
+
+          // Subtle connecting gold lines
+          for (let j = i + 1; j < bubbles.length; j++) {
+            const b2 = bubbles[j];
+            const dist = Math.hypot(b.x - b2.x, b.y - b2.y);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.16;
+              ctx.strokeStyle = `rgba(254, 240, 138, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(b.x, b.y);
+              ctx.lineTo(b2.x, b2.y);
+              ctx.stroke();
+            }
+          }
+
+          // 3D Gold Sphere Gradient
+          const grad = ctx.createRadialGradient(
+            b.x - b.r * 0.32,
+            b.y - b.r * 0.32,
+            b.r * 0.12,
+            b.x,
+            b.y,
+            b.r
+          );
+          grad.addColorStop(0, "rgba(255, 251, 235, 0.92)");
+          grad.addColorStop(0.42, "rgba(250, 204, 21, 0.68)");
+          grad.addColorStop(0.82, "rgba(161, 98, 7, 0.42)");
+          grad.addColorStop(1, "rgba(66, 32, 6, 0.12)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(254, 240, 138, 0.45)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Gloss highlight dot
+          ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+          ctx.beginPath();
+          ctx.arc(b.x - b.r * 0.34, b.y - b.r * 0.34, Math.max(2, b.r * 0.2), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // =========================================================================
+    // TOAST, CONFIRM MODAL & CLIPBOARD HELPERS
+    // =========================================================================
+    function showToast(msg, isError = false) {
+      const banner = document.getElementById("toastBanner");
+      const inner = document.getElementById("toastInner");
+      if (!banner || !inner) return;
+      inner.textContent = msg;
+      inner.style.borderColor = isError ? "#fca5a5" : "#fef08a";
+      banner.classList.remove("-translate-y-28", "opacity-0");
+      banner.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(window.__rajToastTimer);
+      window.__rajToastTimer = setTimeout(() => {
+        banner.classList.remove("translate-y-0", "opacity-100");
+        banner.classList.add("-translate-y-28", "opacity-0");
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById("confirmModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById("confirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      confirmCallback = null;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg || "Success: Copied!"))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg || "Success: Copied!");
+      } catch (e) {
+        showToast("Copy failed", true);
+      }
+    }
+
+    function getDecodedDbBase() {
+      try {
+        return atob(ENC_DB_ROOT).replace(/\/+$/, "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function generateUniqueKeyString(durationLabel) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const tag = (durationLabel || "VIP").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      let block = "";
+      for (let i = 0; i < 4; i++) {
+        block += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `RAJ-${tag}-${block}-${num}`;
+    }
+
+    function formatRemaining(expiryMs) {
+      const diff = (expiryMs || 0) - Date.now();
+      if (diff <= 0) return "Expired";
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      if (d > 0) return `${d}d ${h}h left`;
+      if (h > 0) return `${h}h ${m}m left`;
+      return `${m}m left`;
+    }
+
+    // =========================================================================
+    // LOCAL STORAGE & FIREBASE SYNC
+    // =========================================================================
+    function saveKeysLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS_LIST, JSON.stringify(keysData));
+      } catch (e) {}
+    }
+
+    function loadKeysLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS_LIST);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            keysData = parsed.map((item) => {
+              const isExplicitlyDeactivated = item.active === false || item.status === "disabled" || item.status === "inactive";
+              return {
+                ...item,
+                active: !isExplicitlyDeactivated,
+                status: !isExplicitlyDeactivated ? "active" : "disabled"
+              };
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function syncKeyToFirebase(record) {
+      if (!record || !record.key) return;
+      const base = getDecodedDbBase();
+      if (!base) return;
+      try {
+        await fetch(`${base}/keys/${encodeURIComponent(record.key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+      } catch (e) {}
+    }
+
+    async function deleteKeyFromFirebase(keyStr) {
+      if (!keyStr) return;
+      const base = getDecodedDbBase();
+      if (!base) return;
+      try {
+        await fetch(`${base}/keys/${encodeURIComponent(keyStr)}.json`, {
+          method: "DELETE"
+        });
+      } catch (e) {}
+    }
+
+    async function fetchKeysFromFirebaseOnStart() {
+      const base = getDecodedDbBase();
+      if (!base) return;
+      try {
+        const res = await fetch(`${base}/keys.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          const remoteList = Object.values(json)
+            .filter((item) => item && typeof item === "object" && item.key)
+            .map((rk) => {
+              const isExplicitlyDeactivated = rk.active === false || rk.status === "disabled" || rk.status === "inactive";
+              return {
+                ...rk,
+                active: !isExplicitlyDeactivated,
+                status: !isExplicitlyDeactivated ? "active" : "disabled"
+              };
+            });
+          if (remoteList.length > 0) {
+            const map = new Map();
+            keysData.forEach((k) => map.set(k.key, k));
+            remoteList.forEach((rk) => {
+              const existing = map.get(rk.key);
+              if (!existing || (rk.updated_at || rk.created_at || 0) >= (existing.updated_at || existing.created_at || 0)) {
+                map.set(rk.key, rk);
+              }
+            });
+            keysData = Array.from(map.values()).sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+            saveKeysLocal();
+            renderAll();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // LOGIN FLOW (PASSWORD: RAJ11 -> INSTANT SUCCESS)
+    // =========================================================================
+    function completeAdminLoginSuccess() {
+      try {
+        sessionStorage.setItem(STORAGE_AUTH_FLAG, "1");
+      } catch (e) {}
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      renderPlanCards();
+      updateSelectedPlanSummary();
+      updateLatestKeyPanel();
+      renderAll();
+      fetchKeysFromFirebaseOnStart();
+      showToast("Login Successful! Admin Dashboard Unlocked.");
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminPasswordInput");
+      const feedback = document.getElementById("loginFeedbackText");
+      const entered = (input.value || "").trim().toUpperCase().replace(/\s+/g, "");
+
+      if (!entered) {
+        feedback.textContent = "Please enter the admin password.";
+        feedback.className = "text-xs font-bold text-amber-300 pt-0.5";
+        showToast("Please enter admin password", true);
+        return;
+      }
+
+      if (entered === ADMIN_PASSWORD) {
+        feedback.textContent = "Login Successful! Unlocking panel...";
+        feedback.className = "text-xs font-extrabold text-emerald-300 pt-0.5";
+        completeAdminLoginSuccess();
+      } else {
+        feedback.textContent = "Incorrect password. Please try again.";
+        feedback.className = "text-xs font-bold text-red-300 pt-0.5";
+        showToast("Incorrect password", true);
+      }
+    }
+
+    // =========================================================================
+    // PLAN SELECTOR & DEVICE LIMIT
+    // =========================================================================
+    function renderPlanCards() {
+      const container = document.getElementById("planCardsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      VIP_PLANS.forEach((plan, idx) => {
+        const selected = idx === selectedPlanIndex;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `vip-plan-card p-3.5 text-left flex flex-col justify-between ${selected ? "active-plan" : ""}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-xs sm:text-sm font-black ${selected ? "text-[#361702]" : "text-[#fef9c3]"}">
+              ${plan.title}
+            </span>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+              selected
+                ? "bg-[#361702] text-[#fef08a]"
+                : "bg-[#241003] text-[#fef08a] border border-[#fef08a]/40"
+            }">
+              ${plan.badge}
+            </span>
+          </div>
+          <div class="flex items-center justify-between mt-2.5 w-full">
+            <span class="font-mono-code text-base font-extrabold ${selected ? "text-[#241003]" : "text-[#fef08a]"}">
+              ₹${plan.amountInr}
+            </span>
+            <span class="font-mono-code text-[11px] font-bold ${selected ? "text-[#422006]" : "text-[#fde047]"}">
+              ${plan.durationLabel} (${plan.days}d)
+            </span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          selectedPlanIndex = idx;
+          renderPlanCards();
+          updateSelectedPlanSummary();
+        });
+        container.appendChild(card);
       });
     }
-  }catch(_){}
-}
 
-async function unlockRajPanel(fromSavedSession=false){
-  sessionStorage.setItem(SESSION_AUTH_KEY, "1");
-  $("passportInput").value = "";
-  $("passportInput").type = "password";
-  $("togglePassBtn").textContent = "SHOW";
-  $("authError").textContent = "";
-  $("loginGate").style.display = "none";
-  $("adminShell").style.display = "block";
-  if(!fromSavedSession) ensureServerGateRecord();      // background, no waiting
-  startPanel().catch(console.error);                   // panel opens instantly, data loads behind
-}
-
-function lockRajPanel(){
-  sessionStorage.removeItem(SESSION_AUTH_KEY);
-  $("passportInput").value = "";
-  showLoginScreen("");
-  showToast("PANEL LOCKED");
-}
-
-$("togglePassBtn").addEventListener("click",()=>{
-  const inp = $("passportInput");
-  const isPwd = inp.type === "password";
-  inp.type = isPwd ? "text" : "password";
-  $("togglePassBtn").textContent = isPwd ? "HIDE" : "SHOW";
-});
-
-$("loginForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const entered = String($("passportInput").value || "").trim();
-  if(entered === ADMIN_PASSPORT){
-    unlockRajPanel(false);
-    showToast("SUCCESS: RAJ MODS UNLOCKED");
-  }else{
-    $("authError").textContent = "Invalid password! Sirf RAJ MODS admin login kar sakta hai.";
-    showToast("WRONG PASSWORD","error");
-    const card=document.querySelector(".vip-card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-  }
-});
-
-$("lockBtn").addEventListener("click", lockRajPanel);
-
-// ==================== PANEL NAVIGATION & LOGIC ====================
-function switchMenu(menuId){
-  if(!isAuthenticated()) return showLoginScreen("Please login with RAJ11 first.");
-  document.querySelectorAll("#menuTabs .menu-tab").forEach(tab=>{
-    tab.classList.toggle("active", tab.dataset.menu === menuId);
-  });
-  document.querySelectorAll(".menu-panel").forEach(panel=>{
-    panel.classList.toggle("active", panel.id === menuId);
-  });
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-$("menuTabs").addEventListener("click", e=>{
-  const tab = e.target.closest("button[data-menu]");
-  if(!tab) return;
-  switchMenu(tab.dataset.menu);
-});
-
-function safeText(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function selectGroup(group,attribute,value){
-  document.querySelectorAll(`#${group} button`).forEach(button=>{
-    button.classList.toggle("selected",Number(button.dataset[attribute])===value);
-  });
-}
-$("daysGroup").addEventListener("click",e=>{
-  const button=e.target.closest("button[data-days]"); if(!button)return;
-  selectedDays=Number(button.dataset.days);
-  selectedLabel=String(button.dataset.label || (selectedDays===0.5 ? "12H" : `${selectedDays}D`));
-  selectGroup("daysGroup","days",selectedDays);
-  showToast("SUCCESS: "+button.textContent.trim()+" SELECTED");
-});
-
-function fileToBase64(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const res=String(reader.result||"");
-      const idx=res.indexOf(",");
-      resolve(idx>=0?res.slice(idx+1):res);
-    };
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function bindZipUploader(inputId, infoId, storeKey, tagLabel){
-  $(inputId).addEventListener("change",async e=>{
-    const file=e.target.files && e.target.files[0];
-    if(!file) return;
-    try{
-      const b64=await fileToBase64(file);
-      zipStore[storeKey]=b64;
-      $(infoId).textContent=`${tagLabel}: ${file.name} (${Math.max(1,Math.round(file.size/1024))} KB)`;
-      showToast(`SUCCESS: ${tagLabel} LOADED`);
-    }catch(err){
-      console.error(err);
-      showToast("ZIP FILE READ FAILED");
+    function updateSelectedPlanSummary() {
+      const plan = VIP_PLANS[selectedPlanIndex] || VIP_PLANS[0];
+      document.getElementById("summaryPlanText").textContent = `${plan.title} • ₹${plan.amountInr}`;
+      const limitLabel = selectedDeviceLimit === "unlimited" ? "Unlimited Devices" : "1 Device";
+      document.getElementById("summaryLimitText").textContent = `${limitLabel} • ${plan.days}d`;
     }
-  });
-}
-bindZipUploader("hs80OnZipFile","hs80OnZipInfo","hs80_on","ON ZIP");
-bindZipUploader("hs80OffZipFile","hs80OffZipInfo","hs80_off","OFF ZIP");
-bindZipUploader("bh90OnZipFile","bh90OnZipInfo","bh90_on","ON ZIP");
-bindZipUploader("bh90OffZipFile","bh90OffZipInfo","bh90_off","OFF ZIP");
 
-async function db(path,method="GET",body){
-  if(!isAuthenticated() && method !== "GET"){
-    throw new Error("Unauthorized action");
-  }
-  const options={method,headers:{"Content-Type":"application/json"}};
-  if(body!==undefined) options.body=JSON.stringify(body);
-  const response=await fetch(`${DB_URL}/${path}.json`,options);
-  if(!response.ok) throw new Error(`Firebase HTTP ${response.status}`);
-  return response.status===204?null:response.json();
-}
-
-function generateBindingId(){
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes=new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  const p1=Array.from(bytes.slice(0,4),n=>chars[n%chars.length]).join("");
-  const p2=Array.from(bytes.slice(4,8),n=>chars[n%chars.length]).join("");
-  return `ID-${p1}-${p2}`;
-}
-
-function randomKeyString(labelOverride){
-  const lbl = labelOverride || selectedLabel;
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
-  const part=(start)=>Array.from(bytes.slice(start,start+4),n=>chars[n%chars.length]).join("");
-  return `UP-${lbl}-${part(0)}-${part(4)}`;
-}
-
-async function unbindKeyDevice(key){
-  const freshId=generateBindingId();
-  await db(`keys/${encodeURIComponent(key)}`,"PATCH",{bound_device:"",bound_id:freshId,device_bound_at:0});
-  return freshId;
-}
-
-async function purgeKeyEverywhere(rawKey){
-  const normKey = String(rawKey || "").trim().toUpperCase();
-  if(!normKey) return;
-  const enc = encodeURIComponent(normKey);
-  revokedSet.add(normKey);
-  delete keyCache[normKey]; delete keyCache[rawKey];
-  const reqIds=[];
-  for(const [reqId, reqObj] of Object.entries(requestsCache)){
-    if(String(reqObj?.key || "").trim().toUpperCase() === normKey){ reqIds.push(reqId); delete requestsCache[reqId]; }
-  }
-  renderKeys(); renderPaymentRequests();
-  const jobs=[ db(`revoked_keys/${enc}`,"PUT",true), db(`keys/${enc}`,"DELETE"),
-               ...reqIds.map(id=>db(`payment_requests/${encodeURIComponent(id)}`,"DELETE")) ];
-  if(rawKey!==normKey) jobs.push(db(`keys/${encodeURIComponent(rawKey)}`,"DELETE"));
-  await Promise.all(jobs);
-}
-
-async function purgeRequestEverywhere(reqId, reqObj={}){
-  const cleanId = String(reqId || "").trim();
-  if(!cleanId) return;
-  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
-  delete requestsCache[cleanId];
-  if(linkedKey){ revokedSet.add(linkedKey); delete keyCache[linkedKey]; }
-  renderKeys(); renderPaymentRequests();
-  const jobs=[ db(`payment_requests/${encodeURIComponent(cleanId)}`,"DELETE") ];
-  if(linkedKey){
-    jobs.push(db(`revoked_keys/${encodeURIComponent(linkedKey)}`,"PUT",true));
-    jobs.push(db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE"));
-  }
-  await Promise.all(jobs);
-}
-
-async function saveButtonConfigs(){
-  const btn=$("saveButtonConfigsBtn"); btn.disabled=true; btn.textContent="PUSHING LIVE UPDATE...";
-  try{
-    const oldBC = currentConfig.button_configs || currentConfig.hex_buttons || {};
-    
-    const hs70Label=$("hs70Label").value.trim()||"DRAG HEADSHOT 70%";
-    const hs70Folder=$("hs70Folder").value.trim();
-    const hs70FileName=$("hs70FileName").value.trim();
-    const hs70Timer=Number($("hs70Timer").value)||10;
-    
-    const hs70Search1=$("hs70Search1").value.trim(); const hs70Edit1=$("hs70Edit1").value.trim();
-    const hs70Search2=$("hs70Search2").value.trim(); const hs70Edit2=$("hs70Edit2").value.trim();
-    const hs70Search3=$("hs70Search3").value.trim(); const hs70Edit3=$("hs70Edit3").value.trim();
-    const hs70Search4=$("hs70Search4").value.trim(); const hs70Edit4=$("hs70Edit4").value.trim();
-    const hs70Search5=$("hs70Search5").value.trim(); const hs70Edit5=$("hs70Edit5").value.trim();
-    const hs70Search6=$("hs70Search6").value.trim(); const hs70Edit6=$("hs70Edit6").value.trim();
-    const hs70Search7=$("hs70Search7").value.trim(); const hs70Edit7=$("hs70Edit7").value.trim();
-
-    const hs80Label=$("hs80Label").value.trim()||"DRAG HEADSHOT 80%";
-    const hs80Folder=$("hs80Folder").value.trim(); const hs80FileName=$("hs80FileName").value.trim();
-    const hs80Timer=Number($("hs80Timer").value)||10;
-
-    const bh90Label=$("bh90Label").value.trim()||"BODY HEADSHOT 90";
-    const bh90Folder=$("bh90Folder").value.trim(); const bh90FileName=$("bh90FileName").value.trim();
-    const bh90Timer=Number($("bh90Timer").value)||10;
-
-    const holoLabel=$("holoLabel").value.trim()||"WHITE HOLOGRAM";
-    const holoFolder=$("holoFolder").value.trim(); const holoFileName=$("holoFileName").value.trim();
-    const holoTimer=Number($("holoTimer").value)||10;
-    const find1=$("holoFind1").value.trim(); const edit1=$("holoEdit1").value.trim();
-    const find2=$("holoFind2").value.trim(); const edit2=$("holoEdit2").value.trim();
-
-    const buttonConfigs={
-      drag_headshot_70: {
-        label: hs70Label, folder: hs70Folder, fileName: hs70FileName, auto_off_seconds: hs70Timer,
-        active: (oldBC.drag_headshot_70 && typeof oldBC.drag_headshot_70.active==='boolean') ? oldBC.drag_headshot_70.active : true,
-        pairs: [
-          {search: hs70Search1, edit: hs70Edit1},
-          {search: hs70Search2, edit: hs70Edit2},
-          {search: hs70Search3, edit: hs70Edit3},
-          {search: hs70Search4, edit: hs70Edit4},
-          {search: hs70Search5, edit: hs70Edit5},
-          {search: hs70Search6, edit: hs70Edit6},
-          {search: hs70Search7, edit: hs70Edit7}
-        ]
-      },
-      drag_headshot_80:{ 
-        label:hs80Label, folder:hs80Folder, fileName:hs80FileName, auto_off_seconds: hs80Timer, 
-        active: (oldBC.drag_headshot_80 && typeof oldBC.drag_headshot_80.active==='boolean') ? oldBC.drag_headshot_80.active : true,
-        on_zip_base64:zipStore.hs80_on || "", off_zip_base64:zipStore.hs80_off || "" 
-      },
-      body_headshot_90:{ 
-        label:bh90Label, folder:bh90Folder, fileName:bh90FileName, auto_off_seconds: bh90Timer, 
-        active: (oldBC.body_headshot_90 && typeof oldBC.body_headshot_90.active==='boolean') ? oldBC.body_headshot_90.active : true,
-        on_zip_base64:zipStore.bh90_on || "", off_zip_base64:zipStore.bh90_off || "" 
-      },
-      white_hologram:{ 
-        label:holoLabel, folder:holoFolder, fileName:holoFileName, auto_off_seconds: holoTimer, 
-        active: (oldBC.white_hologram && typeof oldBC.white_hologram.active==='boolean') ? oldBC.white_hologram.active : true,
-        hologram_steps:[ {step:1,find:find1,edit:edit1,use_find_next:false}, {step:2,find:find2,edit:edit2,use_find_next:true} ], 
-        pairs:[ {search:find1,edit:edit1}, {search:find2,edit:edit2} ] 
-      }
-    };
-
-    const mergedPayload={ 
-      button_labels:{ drag_headshot_70: hs70Label, drag_headshot_80: hs80Label, body_headshot_90: bh90Label, white_hologram: holoLabel }, 
-      hex_buttons: buttonConfigs, button_configs: buttonConfigs, config_updated_at: Date.now() 
-    };
-
-    await mutate(()=>db("app_config","PATCH",mergedPayload));
-    currentConfig = {...currentConfig, ...mergedPayload};
-    applyAllBtnStates();
-    $("buttonSyncStatus").textContent="SUCCESS: Live pushed at "+new Date().toLocaleTimeString();
-    showToast("SUCCESS: LIVE UPDATE PUSHED");
-  }catch(err){
-    console.error(err); $("buttonSyncStatus").textContent="Push failed — check Firebase Rules or ZIP size"; showToast("LIVE UPDATE FAILED");
-  }finally{ btn.disabled=false; btn.textContent="PUSH LIVE FILE & BUTTON UPDATE"; }
-}
-$("saveButtonConfigsBtn").addEventListener("click",saveButtonConfigs);
-
-async function loadButtonConfigs(){
-  try{
-    const cfg=await db("app_config"); if(!cfg) return;
-    currentConfig = cfg;
-    const bc=cfg.button_configs||cfg.hex_buttons||{};
-    
-    if(bc.drag_headshot_70){
-      if(bc.drag_headshot_70.label) $("hs70Label").value=bc.drag_headshot_70.label;
-      if(bc.drag_headshot_70.folder) $("hs70Folder").value=bc.drag_headshot_70.folder;
-      if(bc.drag_headshot_70.fileName) $("hs70FileName").value=bc.drag_headshot_70.fileName;
-      if(bc.drag_headshot_70.auto_off_seconds) $("hs70Timer").value=bc.drag_headshot_70.auto_off_seconds;
-      
-      const pairs = bc.drag_headshot_70.pairs || [];
-      for(let i=0; i<7; i++){
-        if(pairs[i]){
-          $("hs70Search"+(i+1)).value=pairs[i].search||"";
-          $("hs70Edit"+(i+1)).value=pairs[i].edit||"";
+    function setDeviceLimitSelection(limitVal) {
+      selectedDeviceLimit = limitVal === "unlimited" ? "unlimited" : "1";
+      document.querySelectorAll(".device-limit-btn").forEach((btn) => {
+        const match = btn.getAttribute("data-limit") === selectedDeviceLimit;
+        btn.classList.remove("btn-gold-3d", "btn-amber-3d", "font-black", "font-extrabold");
+        if (match) {
+          btn.classList.add("btn-gold-3d", "font-black");
+        } else {
+          btn.classList.add("btn-amber-3d", "font-extrabold");
         }
+      });
+      updateSelectedPlanSummary();
+    }
+
+    // =========================================================================
+    // GENERATE KEYS & MANAGE STATUS / LIMIT / UNBIND / REMOVE
+    // =========================================================================
+    function handleGenerateKeys() {
+      const plan = VIP_PLANS[selectedPlanIndex] || VIP_PLANS[0];
+      const countSelect = document.getElementById("batchCountSelect");
+      const batchCount = Math.max(1, Math.min(25, parseInt(countSelect ? countSelect.value : "1", 10) || 1));
+
+      const nowMs = Date.now();
+      const expiryMs = nowMs + Math.round(plan.days * 86400000);
+      const createdBatch = [];
+
+      for (let i = 0; i < batchCount; i++) {
+        let keyStr = generateUniqueKeyString(plan.durationLabel);
+        while (keysData.some((k) => k.key === keyStr)) {
+          keyStr = generateUniqueKeyString(plan.durationLabel);
+        }
+
+        const record = {
+          key: keyStr,
+          active: true,
+          status: "active",
+          plan_id: plan.id,
+          plan_title: plan.title,
+          duration_label: plan.durationLabel,
+          days: plan.days,
+          amount: plan.amountInr,
+          device_limit: selectedDeviceLimit,
+          bound_device: "",
+          bound_devices: [],
+          account_name: ACCOUNT_HOLDER_NAME,
+          created_at: nowMs + i,
+          updated_at: nowMs + i,
+          expiry: expiryMs
+        };
+
+        keysData.unshift(record);
+        createdBatch.push(record);
+        syncKeyToFirebase(record);
+      }
+
+      saveKeysLocal();
+      latestGeneratedRecord = createdBatch[0];
+      lastBatchKeys = createdBatch.map((r) => r.key);
+
+      updateLatestKeyPanel();
+      renderAll();
+
+      const textToCopy = batchCount > 1 ? lastBatchKeys.join("\n") : createdBatch[0].key;
+      copyTextToClipboard(
+        textToCopy,
+        batchCount > 1
+          ? `Success: ${batchCount} Keys Generated & Copied!`
+          : `Success: Generated ${createdBatch[0].key}!`
+      );
+    }
+
+    function updateLatestKeyPanel() {
+      const display = document.getElementById("latestKeyDisplay");
+      const meta = document.getElementById("latestMetaDisplay");
+      const badge = document.getElementById("latestBadge");
+      const batchBox = document.getElementById("batchResultBox");
+      const batchPre = document.getElementById("batchKeysPre");
+
+      if (!latestGeneratedRecord && keysData.length > 0) {
+        latestGeneratedRecord = keysData[0];
+      }
+
+      if (!latestGeneratedRecord) {
+        display.textContent = 'Tap "GENERATE KEY NOW"';
+        meta.textContent = "Plan price, validity & device limit appear here automatically.";
+        badge.textContent = "READY";
+        batchBox.classList.add("hidden");
+        return;
+      }
+
+      const fresh = keysData.find((k) => k.key === latestGeneratedRecord.key);
+      if (fresh) latestGeneratedRecord = fresh;
+
+      display.textContent = latestGeneratedRecord.key;
+      const limitLabel = latestGeneratedRecord.device_limit === "unlimited" ? "Unlimited Devices" : "1 Device";
+      const stateLabel = latestGeneratedRecord.active ? "ACTIVE" : "DEACTIVATED";
+      meta.textContent = `₹${latestGeneratedRecord.amount} • ${latestGeneratedRecord.plan_title} • ${limitLabel} • ${stateLabel}`;
+      badge.textContent = latestGeneratedRecord.active ? "ACTIVE" : "DEACTIVATED";
+
+      if (lastBatchKeys.length > 1) {
+        batchBox.classList.remove("hidden");
+        batchPre.textContent = lastBatchKeys.join("\n");
+      } else {
+        batchBox.classList.add("hidden");
       }
     }
 
-    if(bc.drag_headshot_80){
-      if(bc.drag_headshot_80.label) $("hs80Label").value=bc.drag_headshot_80.label;
-      if(bc.drag_headshot_80.folder) $("hs80Folder").value=bc.drag_headshot_80.folder;
-      if(bc.drag_headshot_80.fileName) $("hs80FileName").value=bc.drag_headshot_80.fileName;
-      if(bc.drag_headshot_80.auto_off_seconds) $("hs80Timer").value=bc.drag_headshot_80.auto_off_seconds;
-      if(bc.drag_headshot_80.on_zip_base64){ zipStore.hs80_on=bc.drag_headshot_80.on_zip_base64; $("hs80OnZipInfo").textContent="Saved ON ZIP ready"; }
-      if(bc.drag_headshot_80.off_zip_base64){ zipStore.hs80_off=bc.drag_headshot_80.off_zip_base64; $("hs80OffZipInfo").textContent="Saved OFF ZIP ready"; }
+    function toggleKeyActive(keyStr) {
+      const idx = keysData.findIndex((k) => k.key === keyStr);
+      if (idx === -1) return;
+
+      const item = keysData[idx];
+      item.active = !item.active;
+      item.status = item.active ? "active" : "disabled";
+      item.updated_at = Date.now();
+
+      saveKeysLocal();
+      syncKeyToFirebase(item);
+      updateLatestKeyPanel();
+      renderAll();
+
+      if (item.active) {
+        showToast("Key Activated Successfully");
+      } else {
+        showToast("Key Deactivated Successfully");
+      }
     }
-    
-    if(bc.body_headshot_90){
-      if(bc.body_headshot_90.label) $("bh90Label").value=bc.body_headshot_90.label;
-      if(bc.body_headshot_90.folder) $("bh90Folder").value=bc.body_headshot_90.folder;
-      if(bc.body_headshot_90.fileName) $("bh90FileName").value=bc.body_headshot_90.fileName;
-      if(bc.body_headshot_90.auto_off_seconds) $("bh90Timer").value=bc.body_headshot_90.auto_off_seconds;
-      if(bc.body_headshot_90.on_zip_base64){ zipStore.bh90_on=bc.body_headshot_90.on_zip_base64; $("bh90OnZipInfo").textContent="Saved ON ZIP ready"; }
-      if(bc.body_headshot_90.off_zip_base64){ zipStore.bh90_off=bc.body_headshot_90.off_zip_base64; $("bh90OffZipInfo").textContent="Saved OFF ZIP ready"; }
+
+    function toggleKeyDeviceLimit(keyStr) {
+      const idx = keysData.findIndex((k) => k.key === keyStr);
+      if (idx === -1) return;
+
+      const item = keysData[idx];
+      item.device_limit = item.device_limit === "unlimited" ? "1" : "unlimited";
+      item.updated_at = Date.now();
+
+      saveKeysLocal();
+      syncKeyToFirebase(item);
+      updateLatestKeyPanel();
+      renderAll();
+
+      const label = item.device_limit === "unlimited" ? "Unlimited Devices" : "1 Device";
+      showToast(`Success: Device Limit Set to ${label}!`);
     }
-    
-    if(bc.white_hologram){
-      if(bc.white_hologram.label) $("holoLabel").value=bc.white_hologram.label;
-      if(bc.white_hologram.folder) $("holoFolder").value=bc.white_hologram.folder;
-      if(bc.white_hologram.fileName) $("holoFileName").value=bc.white_hologram.fileName;
-      if(bc.white_hologram.auto_off_seconds) $("holoTimer").value=bc.white_hologram.auto_off_seconds;
-      
-      const steps=Array.isArray(bc.white_hologram.hologram_steps) ? bc.white_hologram.hologram_steps : null;
-      const pairs=Array.isArray(bc.white_hologram.pairs) ? bc.white_hologram.pairs : null;
-      if(steps && steps[0]){ if(steps[0].find) $("holoFind1").value=steps[0].find; if(steps[0].edit) $("holoEdit1").value=steps[0].edit; }
-      else if(pairs && pairs[0]){ if(pairs[0].search) $("holoFind1").value=pairs[0].search; if(pairs[0].edit) $("holoEdit1").value=pairs[0].edit; }
-      
-      if(steps && steps[1]){ if(steps[1].find) $("holoFind2").value=steps[1].find; if(steps[1].edit) $("holoEdit2").value=steps[1].edit; }
-      else if(pairs && pairs[1]){ if(pairs[1].search) $("holoFind2").value=pairs[1].search; if(pairs[1].edit) $("holoEdit2").value=pairs[1].edit; }
+
+    function unbindKeyDevice(keyStr) {
+      const idx = keysData.findIndex((k) => k.key === keyStr);
+      if (idx === -1) return;
+
+      const item = keysData[idx];
+      item.bound_device = "";
+      item.bound_devices = [];
+      item.updated_at = Date.now();
+
+      saveKeysLocal();
+      syncKeyToFirebase(item);
+      updateLatestKeyPanel();
+      renderAll();
+      showToast(`Success: Device Unbound for ${item.key}!`);
     }
-    applyAllBtnStates(); $("buttonSyncStatus").textContent="Synced from Firebase";
-  }catch(err){ console.error(err); }
-}
 
-function getBC(){ return currentConfig.button_configs || currentConfig.hex_buttons || {}; }
-function setBtnState(id,active){
-  const pill=$("pill_"+id), b=$("tgl_"+id);
-  if(pill){ pill.textContent=active?"● LIVE ON":"○ OFF"; pill.className="state-pill "+(active?"on":"off"); }
-  if(b){
-    b.classList.remove("btn-gold","btn-green","btn-orange");
-    b.classList.add(active?"btn-orange":"btn-green");
-    b.textContent=active?"DEACTIVATE (HIDE)":"ACTIVATE (SHOW)";
-  }
-}
-function applyAllBtnStates(){
-  const bc=getBC();
-  Object.keys(BTN_LABEL_INPUT).forEach(id=>setBtnState(id, !!(bc[id] && bc[id].active===true)));
-}
-
-async function toggleBtn(btnId){
-  const bc=getBC();
-  const known=bc[btnId];
-  const prevActive=!!(known && known.active===true);
-  const next=!prevActive;
-  const label=(known&&known.label)||($(BTN_LABEL_INPUT[btnId])||{}).value||btnId;
-  // instant UI
-  const cfg={...bc}; cfg[btnId]={...(known||{label:btnId}),active:next};
-  currentConfig.button_configs=cfg; currentConfig.hex_buttons=cfg;
-  setBtnState(btnId,next);
-  showToast(`SUCCESS: ${label} -> ${next?"ACTIVATED (VISIBLE)":"DEACTIVATED (HIDDEN)"}`);
-  // network in background (tiny patch, no ZIP re-upload)
-  try{
-    const patch={[`button_configs/${btnId}/active`]:next,[`hex_buttons/${btnId}/active`]:next};
-    if(!known){ patch[`button_configs/${btnId}/label`]=btnId; patch[`hex_buttons/${btnId}/label`]=btnId; }
-    await mutate(()=>db("app_config","PATCH",patch));
-  }catch(err){
-    console.error(err);
-    const back={...cfg}; if(known) back[btnId]=known; else delete back[btnId];
-    currentConfig.button_configs=back; currentConfig.hex_buttons=back;
-    setBtnState(btnId,prevActive);
-    showToast("TOGGLE FAILED — CHECK RULES","error");
-  }
-}
-
-async function generateAndSaveKey(){
-  const button=$("generateBtn");
-  let key=randomKeyString(selectedLabel);
-  while(keyCache[key]) key=randomKeyString(selectedLabel);
-  const now=Date.now(), expiry=now+selectedDays*86400000, assignedId=generateBindingId();
-  const obj={key,active:true,status:"active",days:selectedDays,duration_label:selectedLabel,
-    bound_id:assignedId,bound_device:"",device_bound_at:0,created_at:now,expiry};
-  // instant: key shows right away, saved to Firebase behind the scenes
-  keyCache[key]=obj; renderKeys();
-  $("generatedKeyOutput").value=key;
-  showToast(`SUCCESS: ${selectedLabel} KEY GENERATED • ${assignedId}`);
-  button.disabled=true; button.textContent="SAVING...";
-  try{ await mutate(()=>db(`keys/${encodeURIComponent(key)}`,"PUT",obj)); }
-  catch(error){
-    console.error(error); delete keyCache[key]; renderKeys(); $("generatedKeyOutput").value="";
-    showToast("KEY SAVE FAILED — CHECK FIREBASE RULES","error");
-  }finally{ button.disabled=false; button.textContent="GENERATE KEY"; }
-}
-
-async function copyText(value, label="COPIED"){
-  const clean = String(value ?? "").trim();
-  if(!clean){showToast("NOTHING TO COPY");return;}
-  try{
-    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(clean);
-    else{
-      const temp=document.createElement("textarea");temp.value=clean;temp.style.position="fixed";temp.style.opacity="0";
-      document.body.appendChild(temp);temp.select();
-      if(!document.execCommand("copy")) throw new Error("Copy failed");
-      temp.remove();
+    function deleteSingleKey(keyStr) {
+      openConfirmModal(
+        "Remove Key",
+        `Remove key "${keyStr}" permanently?`,
+        () => {
+          keysData = keysData.filter((k) => k.key !== keyStr);
+          if (latestGeneratedRecord && latestGeneratedRecord.key === keyStr) {
+            latestGeneratedRecord = keysData[0] || null;
+          }
+          saveKeysLocal();
+          deleteKeyFromFirebase(keyStr);
+          updateLatestKeyPanel();
+          renderAll();
+          showToast(`Success: Key Removed (${keyStr})!`);
+        }
+      );
     }
-    showToast(`SUCCESS: ${label}`);
-  }catch(error){showToast("COPY FAILED — SELECT MANUALLY");}
-}
-$("generateBtn").addEventListener("click",generateAndSaveKey);
-$("copyGeneratedBtn").addEventListener("click",() => copyText($("generatedKeyOutput").value, "KEY COPIED"));
 
-$("unbindAllIdsBtn").addEventListener("click",async()=>{
-  const names=Object.keys(keyCache);
-  if(!names.length){ showToast("NO KEYS TO RESET","error"); return; }
-  if(!confirm("Reset device binding and assign fresh IDs for ALL keys?")){ hideToast(); return; }
-  const backup={...keyCache};
-  const patches={};
-  names.forEach(k=>{ const id=generateBindingId(); patches[k]={bound_device:"",bound_id:id,device_bound_at:0}; keyCache[k]={...keyCache[k],...patches[k]}; });
-  renderKeys();
-  showToast(`SUCCESS: ${names.length} DEVICE IDs RESET`);
-  try{ await mutate(()=>Promise.all(names.map(k=>db(`keys/${encodeURIComponent(k)}`,"PATCH",patches[k])))); }
-  catch(e){ console.error(e); keyCache=backup; renderKeys(); showToast("RESET ALL FAILED","error"); }
-});
+    function deleteAllKeys() {
+      if (keysData.length === 0) {
+        showToast("No keys available to remove.", true);
+        return;
+      }
+      openConfirmModal(
+        "Remove All Keys",
+        `Delete all ${keysData.length} keys?`,
+        () => {
+          const all = keysData.map((k) => k.key);
+          keysData = [];
+          latestGeneratedRecord = null;
+          lastBatchKeys = [];
+          saveKeysLocal();
+          all.forEach((k) => deleteKeyFromFirebase(k));
+          updateLatestKeyPanel();
+          renderAll();
+          showToast("Success: All Keys Removed!");
+        }
+      );
+    }
 
-$("deleteAllKeysBtn").addEventListener("click",async()=>{
-  if(!Object.keys(keyCache).length){ showToast("NO KEYS TO DELETE","error"); return; }
-  if(!confirm("Permanently DELETE ALL keys from Firebase?")){ hideToast(); return; }
-  const backup=keyCache, allKeys=Object.keys(keyCache);
-  keyCache={}; renderKeys();
-  showToast("SUCCESS: ALL KEYS DELETED");
-  try{
-    await mutate(async()=>{
-      await Promise.all(allKeys.map(k=>db(`revoked_keys/${encodeURIComponent(String(k).trim().toUpperCase())}`,"PUT",true)));
-      await db("keys","DELETE");
+    // =========================================================================
+    // STATS & LIST RENDERING
+    // =========================================================================
+    function renderStats() {
+      const total = keysData.length;
+      const active = keysData.filter((k) => k.active).length;
+      const disabled = total - active;
+      const revenue = keysData.reduce((acc, k) => acc + (Number(k.amount) || 0), 0);
+
+      document.getElementById("statTotalKeys").textContent = total;
+      document.getElementById("statActiveKeys").textContent = active;
+      document.getElementById("statDisabledKeys").textContent = disabled;
+      document.getElementById("statRevenue").textContent = `₹${revenue}`;
+    }
+
+    function renderKeysList() {
+      const container = document.getElementById("keysListContainer");
+      if (!container) return;
+
+      const query = (document.getElementById("searchKeyInput").value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("filterStatusSelect").value || "ALL";
+
+      const filtered = keysData.filter((item) => {
+        if (statusFilter === "ACTIVE" && !item.active) return false;
+        if (statusFilter === "DISABLED" && item.active) return false;
+        if (!query) return true;
+        return (
+          (item.key || "").toLowerCase().includes(query) ||
+          (item.plan_title || "").toLowerCase().includes(query) ||
+          String(item.amount || "").includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="espresso-3d-box p-6 text-center text-xs sm:text-sm text-[#fef9c3]/80">
+            No keys found. Tap <strong class="text-[#fef08a]">GENERATE KEY NOW</strong> to create a key!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      filtered.forEach((item) => {
+        const isUnlimited = item.device_limit === "unlimited";
+        const boundText = item.bound_device
+          ? item.bound_device
+          : (Array.isArray(item.bound_devices) && item.bound_devices.length > 0
+              ? `${item.bound_devices.length} bound`
+              : "Unbound");
+
+        const card = document.createElement("div");
+        card.className = "espresso-3d-box p-3.5 sm:p-4 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono-code text-sm sm:text-base font-extrabold text-[#fef08a]">${item.key}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                item.active
+                  ? "bg-emerald-950 text-emerald-300 border border-emerald-400/50"
+                  : "bg-red-950 text-red-300 border border-red-400/50"
+              }">
+                ${item.active ? "● ACTIVE" : "○ DEACTIVATED"}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-[#3d1b04] text-[#fde047] border border-[#fef08a]/35">
+                ${isUnlimited ? "♾️ UNLIMITED" : "📱 1 DEVICE"}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-mono-code">
+              <span class="px-2.5 py-1 rounded-lg bg-[#241003] text-[#fef08a] font-bold border border-[#fef08a]/30">
+                ₹${item.amount} • ${item.duration_label || item.days + "d"}
+              </span>
+              <span class="text-[11px] text-[#fef9c3]/80">${formatRemaining(item.expiry || 0)}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#fef08a]/15 text-[11px] text-[#fef9c3]/85">
+            <div>
+              Plan: <strong class="text-[#fef9c3]">${item.plan_title}</strong> • Device: <span class="font-mono-code text-[#fde047]">${boundText}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-action="copy" data-key="${item.key}" class="btn-amber-3d px-2.5 py-1.5 text-[10px] font-extrabold uppercase">
+                📋 Copy
+              </button>
+              <button type="button" data-action="toggle" data-key="${item.key}" class="btn-gold-3d px-2.5 py-1.5 text-[10px] font-black uppercase">
+                ${item.active ? "Deactivate" : "Activate"}
+              </button>
+              <button type="button" data-action="limit" data-key="${item.key}" class="btn-amber-3d px-2.5 py-1.5 text-[10px] font-extrabold uppercase">
+                ${isUnlimited ? "1 Device" : "Unlimited"}
+              </button>
+              <button type="button" data-action="unbind" data-key="${item.key}" class="btn-amber-3d px-2.5 py-1.5 text-[10px] font-extrabold uppercase">
+                🔓 Unbind
+              </button>
+              <button type="button" data-action="delete" data-key="${item.key}" class="btn-crimson-3d px-2.5 py-1.5 text-[10px] font-extrabold uppercase">
+                🗑 Remove
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderKeysList();
+    }
+
+    // =========================================================================
+    // CRISP POINTER PRESS FEEDBACK & EVENT BINDINGS
+    // =========================================================================
+    function bindButtonPressFeedback() {
+      document.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest("button");
+        if (btn) btn.classList.add("is-pressed");
+      });
+      const clearPressed = () => {
+        document.querySelectorAll("button.is-pressed").forEach((b) => b.classList.remove("is-pressed"));
+      };
+      document.addEventListener("pointerup", clearPressed);
+      document.addEventListener("pointercancel", clearPressed);
+      window.addEventListener("blur", clearPressed);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      init3DBubblesBackground();
+      bindButtonPressFeedback();
+      loadKeysLocal();
+
+      // Login controls
+      document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
+      document.getElementById("togglePassVisibilityBtn").addEventListener("click", () => {
+        const inp = document.getElementById("adminPasswordInput");
+        inp.type = inp.type === "password" ? "text" : "password";
+      });
+
+      // Device limit selector
+      document.querySelectorAll(".device-limit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setDeviceLimitSelection(btn.getAttribute("data-limit"));
+        });
+      });
+
+      // Generate key
+      document.getElementById("generateKeyBtn").addEventListener("click", handleGenerateKeys);
+
+      // Latest key panel buttons
+      document.getElementById("copyLatestKeyBtn").addEventListener("click", () => {
+        if (latestGeneratedRecord && latestGeneratedRecord.key) {
+          copyTextToClipboard(latestGeneratedRecord.key, `Success: Copied ${latestGeneratedRecord.key}!`);
+        } else {
+          showToast("Generate a key first!", true);
+        }
+      });
+
+      document.getElementById("quickToggleLatestBtn").addEventListener("click", () => {
+        if (latestGeneratedRecord && latestGeneratedRecord.key) {
+          toggleKeyActive(latestGeneratedRecord.key);
+        } else {
+          showToast("No generated key to toggle!", true);
+        }
+      });
+
+      document.getElementById("copyAllBatchBtn").addEventListener("click", () => {
+        if (lastBatchKeys.length > 0) {
+          copyTextToClipboard(lastBatchKeys.join("\n"), `Success: Copied ${lastBatchKeys.length} keys!`);
+        }
+      });
+
+      // Filter & Delete All
+      document.getElementById("searchKeyInput").addEventListener("input", renderKeysList);
+      document.getElementById("filterStatusSelect").addEventListener("change", renderKeysList);
+      document.getElementById("clearAllKeysBtn").addEventListener("click", deleteAllKeys);
+
+      // Delegated key list actions
+      document.getElementById("keysListContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const keyStr = btn.getAttribute("data-key");
+        if (!action || !keyStr) return;
+
+        if (action === "copy") copyTextToClipboard(keyStr, `Success: Copied ${keyStr}!`);
+        else if (action === "toggle") toggleKeyActive(keyStr);
+        else if (action === "limit") toggleKeyDeviceLimit(keyStr);
+        else if (action === "unbind") unbindKeyDevice(keyStr);
+        else if (action === "delete") deleteSingleKey(keyStr);
+      });
+
+      // Modal actions
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (typeof cb === "function") cb();
+      });
+
+      // Auto-open dashboard if already logged in during session
+      try {
+        if (sessionStorage.getItem(STORAGE_AUTH_FLAG) === "1") {
+          completeAdminLoginSuccess();
+        }
+      } catch (e) {}
     });
-  }catch(e){ console.error(e); keyCache=backup; renderKeys(); showToast("DELETE ALL FAILED","error"); }
-});
-
-async function saveForceUpdate(enabled){
-  const url=$("updateUrlInput").value.trim();
-  const message=$("updateMsgInput").value.trim()||"New update available. Download to continue.";
-  if(enabled && !/^https?:\/\/\S+/i.test(url)){showToast("VALID APK LINK DAALEIN","error");return;}
-  const now=Date.now();
-  const prevState=$("updateState").textContent;
-  const okText=enabled?"SUCCESS: FORCE UPDATE ENABLED":"SUCCESS: FORCE UPDATE DISABLED";
-  $("updateState").textContent=okText; showToast(okText);
-  try{
-    await mutate(()=>Promise.all([
-      db("app_update","PUT",{force_update:enabled,apk_url:url,message,updated_at:now}),
-      db("app_config","PATCH",{update_active:enabled,update_removed:!enabled,force_update:enabled,apk_url:url,update_message:message,updated_at:now})
-    ]));
-  }catch(error){console.error(error);$("updateState").textContent=prevState;showToast("UPDATE SAVE FAILED","error");}
-}
-$("enableUpdateBtn").addEventListener("click",()=>saveForceUpdate(true));
-$("disableUpdateBtn").addEventListener("click",()=>saveForceUpdate(false));
-
-async function loadUpdateConfig(){
-  try{
-    const [data,cfg]=await Promise.all([db("app_update"),db("app_config")]);
-    const enabled=Boolean((data && data.force_update) || (cfg && cfg.update_active && !cfg.update_removed));
-    const url=(data && data.apk_url) || (cfg && cfg.apk_url) || "";
-    const msg=(data && data.message) || (cfg && cfg.update_message) || "";
-    $("updateUrlInput").value=url;
-    $("updateMsgInput").value=msg;
-    $("updateState").textContent=enabled?"FORCE UPDATE ENABLED":"FORCE UPDATE DISABLED";
-  }catch(error){$("updateState").textContent="UPDATE CONFIG LOAD FAILED";console.error(error);}
-}
-
-function duration(ms){
-  if(ms<=0)return "0d 0h 0m 0s";
-  let seconds=Math.floor(ms/1000);
-  const days=Math.floor(seconds/86400);seconds%=86400;
-  const hours=Math.floor(seconds/3600);seconds%=3600;
-  const minutes=Math.floor(seconds/60);seconds%=60;
-  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-}
-function dateText(timestamp){
-  if(!timestamp)return "Not recorded";
-  return new Date(Number(timestamp)).toLocaleString();
-}
-
-function isInvalidOrOrphanKeyEntry(keyName, info){
-  if(!info || typeof info !== "object") return true;
-  if(KEY_FIELD_NAMES.has(String(keyName || "").trim().toLowerCase())) return true;
-  const hasKeyStructure =
-    Object.prototype.hasOwnProperty.call(info, "expiry") ||
-    Object.prototype.hasOwnProperty.call(info, "created_at") ||
-    Object.prototype.hasOwnProperty.call(info, "days") ||
-    Object.prototype.hasOwnProperty.call(info, "duration_label") ||
-    Object.prototype.hasOwnProperty.call(info, "bound_id") ||
-    Object.prototype.hasOwnProperty.call(info, "key");
-  return !hasKeyStructure;
-}
-
-function getEffectiveKeyExpiry(info){
-  const exp = Number(info?.expiry) || 0;
-  if(exp > 0) return exp;
-  const created = Number(info?.created_at) || 0;
-  const days = Number(info?.days) || 0;
-  if(created > 0 && days > 0) return created + (days * 86400000);
-  return 0;
-}
-
-function isKeyExpired(info, now = Date.now()){
-  const expiry = getEffectiveKeyExpiry(info);
-  return expiry > 0 && now >= expiry;
-}
-
-function getEffectiveRequestExpiry(reqObj, linkedKeyInfo=null){
-  const exp = Number(reqObj?.expiry) || 0;
-  if(exp > 0) return exp;
-  const keyExp = getEffectiveKeyExpiry(linkedKeyInfo);
-  if(keyExp > 0) return keyExp;
-  const days = Number(reqObj?.days) || 0.5;
-  const baseTime = Number(reqObj?.approved_at || reqObj?.created_at) || 0;
-  if(baseTime > 0 && days > 0) return baseTime + (days * 86400000);
-  return 0;
-}
-
-function isRequestExpired(reqObj, linkedKeyInfo=null, now=Date.now()){
-  const exp = getEffectiveRequestExpiry(reqObj, linkedKeyInfo);
-  return exp > 0 && now >= exp;
-}
-
-function tickTimers(){
-  const now=Date.now();
-  document.querySelectorAll("#keysList [data-tick]").forEach(el=>{
-    if(el.dataset.tick==="rem"){ const exp=Number(el.dataset.exp)||0; el.textContent=exp>0?duration(exp-now):"NO EXPIRY"; }
-    else{ const c=Number(el.dataset.created)||0; el.textContent=c?duration(Math.max(0,now-c)):"UNKNOWN"; }
-  });
-}
-
-function renderKeys(){
-  if(!isAuthenticated()) return;
-  const container=$("keysList"), now=Date.now();
-  const entries=[];
-  for(const [key,info] of Object.entries(keyCache)){
-    const normKey = String(key || "").trim().toUpperCase();
-    if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
-      deleteExpiredKey(key);
-      continue;
-    }
-    entries.push([key, info]);
-  }
-  if(!entries.length){ setHTML(container,'<div class="empty">No active keys found.</div>'); return; }
-  const html=entries.map(([key,info])=>{
-    const active=info.active!==false && info.status!=="disabled";
-    const created=Number(info.created_at)||0, expiry=getEffectiveKeyExpiry(info);
-    const hasExpiry=expiry>0;
-    const boundId=String(info.bound_id||"").trim()||"PENDING";
-    const boundDev=String(info.bound_device||"").trim();
-    const devStatus=boundDev ? `BOUND DEVICE: ${boundDev}` : "WAITING FOR FIRST DEVICE LOGIN";
-    const encoded=encodeURIComponent(key);
-    return `<article class="key-item">
-      <div class="key-top">
-        <div class="key-code">${safeText(key)}</div>
-        <span class="badge ${active?"badge-on":"badge-off"}">${active?"ACTIVE":"DISABLED"}</span>
-      </div>
-      <div class="id-box">ASSIGNED ID: ${safeText(boundId)}<br>${safeText(devStatus)}</div>
-      <div class="meta">Created: ${safeText(dateText(created))}<br>Expires: ${hasExpiry?safeText(dateText(expiry)):"Never"}</div>
-      <div class="timer">
-        <div class="remaining"><span class="timer-label">TIME REMAINING</span><span class="timer-value" data-tick="rem" data-exp="${expiry}"></span></div>
-        <div><span class="timer-label">TIME ELAPSED</span><span class="timer-value" data-tick="el" data-created="${created}"></span></div>
-      </div>
-      <div class="key-actions">
-        <button class="btn btn-blue" data-action="copy" data-key="${safeText(encoded)}">COPY KEY</button>
-        <button class="btn btn-teal" data-action="copyid" data-key="${safeText(encoded)}">COPY ID</button>
-        <button class="btn btn-purple" data-action="unbind" data-key="${safeText(encoded)}">RESET / NEW ID</button>
-        <button class="btn btn-green" data-action="activate" data-key="${safeText(encoded)}">ACTIVATE</button>
-        <button class="btn btn-orange" data-action="deactivate" data-key="${safeText(encoded)}">DEACTIVATE</button>
-        <button class="btn btn-red" data-action="remove" data-key="${safeText(encoded)}">REMOVE</button>
-      </div>
-    </article>`;
-  }).join("");
-  setHTML(container,html);
-  tickTimers();
-}
-
-async function deleteExpiredKey(key){
-  if(pendingDeletes.has(key)) return;
-  pendingDeletes.add(key);
-  const normKey = String(key || "").trim().toUpperCase();
-  delete keyCache[key];
-  try{
-    await db(`keys/${encodeURIComponent(key)}`,"DELETE");
-    if(normKey){
-      for(const [reqId, r] of Object.entries(requestsCache)){
-        if(String(r?.key || "").trim().toUpperCase() === normKey){
-          delete requestsCache[reqId];
-          await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
-        }
-      }
-      renderPaymentRequests();
-    }
-  }catch(error){
-    console.error("Expired key deletion failed:",key,error);
-    $("lastRefresh").textContent="Delete failed — check Firebase Rules";
-  }finally{
-    pendingDeletes.delete(key);
-  }
-}
-
-async function deleteExpiredRequest(reqId, reqObj){
-  const lockId = `req:${reqId}`;
-  if(pendingDeletes.has(lockId)) return;
-  pendingDeletes.add(lockId);
-  const linkedKey = String(reqObj?.key || "").trim().toUpperCase();
-  delete requestsCache[reqId];
-  try{
-    await db(`payment_requests/${encodeURIComponent(reqId)}`,"DELETE");
-    if(linkedKey){
-      delete keyCache[linkedKey];
-      await db(`keys/${encodeURIComponent(linkedKey)}`,"DELETE");
-      renderKeys();
-    }
-  }catch(error){
-    console.error("Expired request deletion failed:",reqId,error);
-  }finally{
-    pendingDeletes.delete(lockId);
-  }
-}
-
-async function keyAction(action,key){
-  const path=`keys/${encodeURIComponent(key)}`;
-  try{
-    if(action==="copy"){await copyText(key,"KEY COPIED");return;}
-    if(action==="copyid"){
-      const cur=keyCache[key]||{};
-      await copyText(String(cur.bound_id||"").trim(),"ID COPIED");
-      return;
-    }
-    const cur=keyCache[key];
-    if(action!=="remove"){
-      if(!cur){renderKeys();showToast("KEY DOES NOT EXIST — REMOVED","error");return;}
-      if(isKeyExpired(cur, Date.now())){deleteExpiredKey(key);renderKeys();showToast("KEY EXPIRED AND DELETED","error");return;}
-    }
-    if(action==="remove"){
-      if(!confirm(`Permanently remove key ${key} from keys and payment requests?`)){hideToast();return;}
-      const backupReqs={...requestsCache}, backupKey=cur;
-      showToast("SUCCESS: KEY REMOVED EVERYWHERE");
-      try{ await mutate(()=>purgeKeyEverywhere(key)); }
-      catch(e){ if(backupKey) keyCache[key]=backupKey; requestsCache=backupReqs; revokedSet.delete(String(key).trim().toUpperCase()); renderKeys(); renderPaymentRequests(); throw e; }
-      return;
-    }
-    let patch, okMsg;
-    if(action==="unbind"){
-      if(!confirm(`Reset device binding and assign new ID for ${key}?`)){hideToast();return;}
-      const newId=generateBindingId();
-      patch={bound_device:"",bound_id:newId,device_bound_at:0}; okMsg=`SUCCESS: DEVICE RESET • ${newId}`;
-    }else if(action==="activate"){
-      patch={active:true,status:"active"}; okMsg="SUCCESS: KEY ACTIVATED";
-    }else if(action==="deactivate"){
-      patch={active:false,status:"disabled"}; okMsg="SUCCESS: KEY DEACTIVATED";
-    }else return;
-    const backup=cur;
-    keyCache[key]={...cur,...patch}; renderKeys();       // instant UI
-    showToast(okMsg);                                     // instant message
-    try{ await mutate(()=>db(path,"PATCH",patch)); }
-    catch(e){ keyCache[key]=backup; renderKeys(); throw e; }
-  }catch(error){console.error(error);showToast("ACTION FAILED — CHECK DATABASE RULES","error");}
-}
-$("keysList").addEventListener("click",e=>{
-  const button=e.target.closest("button[data-action]");if(!button)return;
-  const key=decodeURIComponent(button.dataset.key);
-  keyAction(button.dataset.action,key);
-});
-
-// ==================== PAYMENT REQUESTS APPROVAL ====================
-function renderPaymentRequests(){
-  if(!isAuthenticated()) return;
-  const box=$("paymentRequestsList"), now=Date.now();
-  const validEntries=[];
-  for(const [reqId, r] of Object.entries(requestsCache)){
-    if(!r || typeof r !== "object") continue;
-    const linkedKey = String(r?.key || "").trim().toUpperCase();
-    const linkedKeyInfo = linkedKey ? keyCache[linkedKey] : null;
-    const keyMissingAfterApprove =
-      Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
-
-    if(keyMissingAfterApprove || isRequestExpired(r, linkedKeyInfo, now)){
-      deleteExpiredRequest(reqId, r);
-      continue;
-    }
-    validEntries.push([reqId, r]);
-  }
-
-  const list=validEntries.sort((a,b)=>Number(b[1]?.created_at||0)-Number(a[1]?.created_at||0));
-  if(!list.length){
-    setHTML(box,'<div class="empty">Abhi tak koi active user payment request nahi hai.</div>');
-    return;
-  }
-  setHTML(box,list.map(([reqId,r])=>{
-    const st=String(r?.status||"PENDING").toUpperCase();
-    const isApproved=(st==="APPROVED" || st==="SUCCESS") && Boolean(r?.key);
-    const badgeCls=isApproved?"badge-on":"badge-pending";
-    const badgeTxt=isApproved?"APPROVED":"PENDING";
-    const utrVal=String(r?.utr||"-").trim();
-    const upiNameVal=String(r?.payer_name||r?.upi_name||"-").trim();
-    const linkedKey = String(r?.key || "").trim().toUpperCase();
-    const expTime = getEffectiveRequestExpiry(r, linkedKey ? keyCache[linkedKey] : null);
-    const encReqId=encodeURIComponent(reqId);
-    return `<article class="key-item">
-      <div class="key-top">
-        <div class="key-code">UTR: ${safeText(utrVal)} • ₹${safeText(r?.amount||"0")}</div>
-        <span class="badge ${badgeCls}">${badgeTxt}</span>
-      </div>
-      <div class="id-box">
-        <div class="detail-row">
-          <span><b>UTR ID:</b> ${safeText(utrVal)}</span>
-          <button type="button" class="detail-copy-btn" data-req-action="copyutr" data-req-id="${safeText(encReqId)}">COPY UTR</button>
-        </div>
-        <div class="detail-row">
-          <span><b>UPI NAME:</b> ${safeText(upiNameVal)}</span>
-          <button type="button" class="detail-copy-btn" data-req-action="copyname" data-req-id="${safeText(encReqId)}">COPY NAME</button>
-        </div>
-        <div class="detail-row">
-          <span><b>PLAN:</b> ${safeText(r?.plan_title||r?.duration_label||"VIP")}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>DEVICE:</b> ${safeText(r?.device_id||"-")}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>KEY:</b> ${isApproved ? safeText(r.key) : "WAITING FOR YOUR APPROVAL"}</span>
-        </div>
-        <div class="detail-row">
-          <span><b>PLAN EXPIRES:</b> ${expTime ? safeText(dateText(expTime)) : "ON APPROVAL"}</span>
-        </div>
-      </div>
-      <div class="meta">Submitted: ${safeText(dateText(r?.created_at))}</div>
-      <div class="req-actions">
-        ${isApproved
-          ? `<button class="btn btn-blue" data-req-action="copykey" data-req-id="${safeText(encReqId)}">COPY KEY</button>`
-          : `<button class="btn btn-green" data-req-action="approve" data-req-id="${safeText(encReqId)}">APPROVE &amp; GEN KEY</button>`}
-        <button class="btn btn-red" data-req-action="delete" data-req-id="${safeText(encReqId)}">${isApproved ? "REJECT & REMOVE KEY" : "DELETE REQUEST"}</button>
-      </div>
-    </article>`;
-  }).join(""));
-}
-
-async function approvePaymentRequest(reqId){
-  const r=requestsCache[reqId];
-  if(!r){ showToast("REQUEST NOT FOUND","error"); return; }
-  const days=Number(r.days)||0.5;
-  const lbl=String(r.duration_label || (days===0.5 ? "12H" : `${days}D`)).trim();
-  let key=randomKeyString(lbl);
-  while(keyCache[key]) key=randomKeyString(lbl);
-  const now=Date.now(), expiry=now + (days * 86400000), assignedId=generateBindingId();
-  const keyObj={
-    key,active:true,status:"active",days,duration_label:lbl,
-    bound_id:assignedId,bound_device:"",device_bound_at:0,
-    utr:String(r.utr||""),payer_name:String(r.payer_name||r.upi_name||""),
-    created_at:now,expiry
-  };
-  const reqPatch={status:"APPROVED",key,bound_id:assignedId,days,expiry,approved_at:now};
-  const backupReq=r;
-  keyCache[key]=keyObj; requestsCache[reqId]={...r,...reqPatch};   // instant UI
-  renderKeys(); renderPaymentRequests();
-  showToast(`SUCCESS: APPROVED • KEY: ${key}`);
-  try{
-    await mutate(async()=>{
-      await db(`keys/${encodeURIComponent(key)}`,"PUT",keyObj);
-      await db(`payment_requests/${encodeURIComponent(reqId)}`,"PATCH",reqPatch);
-    });
-  }catch(err){
-    console.error(err);
-    delete keyCache[key]; requestsCache[reqId]=backupReq;
-    db(`keys/${encodeURIComponent(key)}`,"DELETE").catch(()=>{});
-    renderKeys(); renderPaymentRequests();
-    showToast("APPROVE FAILED — CHECK FIREBASE RULES","error");
-  }
-}
-
-$("paymentRequestsList").addEventListener("click",async e=>{
-  const btn=e.target.closest("button[data-req-action]");
-  if(!btn) return;
-  const act=btn.dataset.reqAction;
-  const reqId=decodeURIComponent(btn.dataset.reqId);
-  const reqObj=requestsCache[reqId]||{};
-  try{
-    if(act==="approve"){
-      btn.disabled=true; btn.textContent="APPROVING...";
-      await approvePaymentRequest(reqId);
-      if(btn.isConnected){ btn.disabled=false; btn.textContent="APPROVE & GEN KEY"; }
-    }else if(act==="copyutr"){
-      await copyText(String(reqObj.utr||"").trim(),"UTR COPIED");
-    }else if(act==="copyname"){
-      await copyText(String(reqObj.payer_name||reqObj.upi_name||"").trim(),"UPI NAME COPIED");
-    }else if(act==="copykey"){
-      await copyText(String(reqObj.key||"").trim(),"KEY COPIED");
-    }else if(act==="delete"){
-      const linkedKey=String(reqObj.key||"").trim();
-      const confirmMsg=linkedKey
-        ? `Reject & permanently delete request + revoke key (${linkedKey}) from both places?`
-        : "Delete this payment request?";
-      if(!confirm(confirmMsg)){ hideToast(); return; }
-      const backupReqs={...requestsCache}, backupKeys={...keyCache};
-      showToast(linkedKey ? "SUCCESS: REMOVED FROM REQUESTS & KEYS" : "SUCCESS: REQUEST DELETED");
-      try{ await mutate(()=>purgeRequestEverywhere(reqId, reqObj)); }
-      catch(err){ requestsCache=backupReqs; keyCache=backupKeys; renderKeys(); renderPaymentRequests(); throw err; }
-    }
-  }catch(err){
-    console.error(err);
-    if(btn.isConnected && btn.disabled){ btn.disabled=false; btn.textContent="APPROVE & GEN KEY"; }
-    showToast("REQUEST ACTION FAILED","error");
-  }
-});
-
-async function syncAllCollections(){
-  if(!isAuthenticated()) return;
-  if(isSyncing || inFlight>0){ syncAgain=true; return; }
-  isSyncing = true;
-  const startEpoch = epoch;
-  try{
-    const [revData, rawKeys, rawReqs] = await Promise.all([
-      db("revoked_keys"),
-      db("keys"),
-      db("payment_requests")
-    ]);
-    if(epoch!==startEpoch){ syncAgain=true; return; }   // something changed meanwhile, retry fresh
-
-    const nextRevoked = new Set();
-    if(revData && typeof revData === "object"){
-      for(const [rk, val] of Object.entries(revData)){
-        if(val) nextRevoked.add(String(rk).trim().toUpperCase());
-      }
-    }
-    revokedSet = nextRevoked;
-
-    const now = Date.now();
-    const keepKeys = {};
-    if(rawKeys && typeof rawKeys === "object"){
-      for(const [key, info] of Object.entries(rawKeys)){
-        const normKey = String(key || "").trim().toUpperCase();
-        if(revokedSet.has(normKey) || isInvalidOrOrphanKeyEntry(key, info) || isKeyExpired(info, now)){
-          await deleteExpiredKey(key);
-        }else{
-          keepKeys[key] = info || {};
-        }
-      }
-    }
-    keyCache = keepKeys;
-
-    const keepReqs = {};
-    if(rawReqs && typeof rawReqs === "object"){
-      for(const [reqId, r] of Object.entries(rawReqs)){
-        if(!r || typeof r !== "object") continue;
-        const linkedKey = String(r?.key || "").trim().toUpperCase();
-        const linkedKeyInfo = linkedKey ? keepKeys[linkedKey] : null;
-        const keyGoneOrExpired =
-          Boolean(linkedKey) && (revokedSet.has(linkedKey) || !linkedKeyInfo || isKeyExpired(linkedKeyInfo, now));
-
-        if(keyGoneOrExpired || isRequestExpired(r, linkedKeyInfo, now)){
-          await deleteExpiredRequest(reqId, r);
-        }else{
-          keepReqs[reqId] = r;
-        }
-      }
-    }
-    requestsCache = keepReqs;
-
-    renderKeys();
-    renderPaymentRequests();
-    $("lastRefresh").textContent = "Synced " + new Date().toLocaleTimeString();
-  }catch(error){
-    console.error(error);
-    $("keysList").innerHTML='<div class="empty">Keys load nahi hui. Internet aur Firebase Database Rules check karein.</div>';
-    $("paymentRequestsList").innerHTML='<div class="empty">Payment requests load nahi hui.</div>';
-  }finally{
-    isSyncing = false;
-    if(syncAgain && inFlight===0){ syncAgain=false; setTimeout(syncAllCollections,60); }
-  }
-}
-
-async function startPanel(){
-  if(!isAuthenticated()) return showLoginScreen("");
-  await Promise.all([loadUpdateConfig(), loadButtonConfigs(), syncAllCollections()]);
-  clearInterval(refreshTimer);
-  clearInterval(clockTimer);
-  refreshTimer=setInterval(syncAllCollections, 10000);
-  clockTimer=setInterval(()=>{
-    renderKeys();
-    renderPaymentRequests();
-  }, 1000);
-}
-
-// ==================== INSTANT FEEDBACK (every button) ====================
-const RIPPLE_SEL=".btn,.menu-tab,.vip-unlock-btn,.vip-show-btn,.detail-copy-btn";
-document.addEventListener("pointerdown",e=>{
-  const b=e.target.closest(RIPPLE_SEL);
-  if(!b || b.disabled) return;
-  const r=b.getBoundingClientRect(), size=Math.max(r.width,r.height)*1.3;
-  const sp=document.createElement("span"); sp.className="ripple";
-  sp.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
-  b.appendChild(sp); setTimeout(()=>sp.remove(),600);
-  if(navigator.vibrate){ try{navigator.vibrate(12);}catch(_){} }
-},{passive:true});
-
-// the moment a button is tapped a message appears; the real result replaces it
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button.btn, button.detail-copy-btn");
-  if(!b || b.disabled) return;
-  if(b.closest("#daysGroup") || b.closest("#menuTabs")) return;
-  const label=(b.textContent||"").replace(/\s+/g," ").trim().slice(0,30);
-  if(label) showToast("⚡ "+label+" ...","pending");
-},true);
-
-if(isAuthenticated()){
-  unlockRajPanel(true);
-}else{
-  showLoginScreen("");
-}
-</script>
+  </script>
 </body>
 </html>
